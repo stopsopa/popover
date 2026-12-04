@@ -1,25 +1,47 @@
+import { createQueryParams } from "../queryparams/core/queryParams.ts";
+import { createLocationStore } from "../queryparams/core/locationStore.ts";
+
 import drag, { getStyle } from "./drag/drag.js";
+import { dragConfig } from "./urlState.ts";
 
 /**
  * Only for the demo pages (drag.js): the box has to be position: absolute.
- * It is dragged by its [data-drag-handle], or by itself when there is none.
+ * It is dragged by any of its [data-drag-handle] elements, or by itself when there is none.
+ *
+ * data-drag="name": the position is kept in the url (?d=name.130.100), written when the box is
+ * dropped. The name has to be unique on the page and the same in both flavours of the demo.
  */
+const store = createLocationStore(createQueryParams(dragConfig));
+
 const bound = new WeakSet<Element>();
+
+function place(box: HTMLElement) {
+  const position = store.getParams().boxes[box.dataset.drag || ""];
+  if (position) {
+    box.style.left = `${position[0]}px`;
+    box.style.top = `${position[1]}px`;
+  }
+}
 
 export function dragBox(box: HTMLElement) {
   if (bound.has(box)) return;
   bound.add(box);
-  drag(
-    box.querySelector<HTMLElement>("[data-drag-handle]") || box,
-    (x, y) => {
-      box.style.left = `${x}px`;
-      box.style.top = `${y}px`;
-    },
-    () => {
-      const s = getStyle(box);
-      return { x: parseInt(s.left, 10) || 0, y: parseInt(s.top, 10) || 0 };
-    },
-  );
+  place(box); // url -> box
+  const listener = (x: number, y: number, type: string) => {
+    box.style.left = `${x}px`;
+    box.style.top = `${y}px`;
+    // box -> url, once: when it is dropped
+    if (type === "mouseup" && box.dataset.drag) {
+      store.setParam("boxes", { ...store.getParams().boxes, [box.dataset.drag]: [x, y] });
+    }
+  };
+  const fetch = () => {
+    const s = getStyle(box);
+    return { x: parseInt(s.left, 10) || 0, y: parseInt(s.top, 10) || 0 };
+  };
+  // a box can have several handles (one can be covered by a popover)
+  const handles = box.querySelectorAll<HTMLElement>("[data-drag-handle]");
+  (handles.length ? [...handles] : [box]).forEach((handle) => drag(handle, listener, fetch));
 }
 
 /** makes every [data-drag] element inside of root draggable */

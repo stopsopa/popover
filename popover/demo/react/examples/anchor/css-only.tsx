@@ -17,7 +17,7 @@ export default function CssOnly() {
         }
       `}</style>
 
-      <Draggable style={{ left: 30, top: 40 }}>
+      <Draggable name="ship" style={{ left: 30, top: 40 }}>
         <span id="anc-ship" data-drag-handle>
           ⚓ drag me
         </span>

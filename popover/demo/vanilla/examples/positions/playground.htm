@@ -13,45 +13,82 @@
 </p>
 
 <div class="stage">
-  <div class="dragbox" data-drag style="left: 130px; top: 100px">
+  <div class="dragbox" data-drag="press" style="left: 130px; top: 100px">
     <span data-drag-handle>⠿ drag</span>
     <button id="pos-button" popovertarget="pos-press">press</button>
+    <span data-drag-handle>⠿ drag</span>
   </div>
   <div id="pos-press" popover="manual" data-popover>
-    popover="manual"
+    <div class="editable" id="pos-press-text" contenteditable="plaintext-only"></div>
     <button popovertarget="pos-press" popovertargetaction="hide">Close</button>
   </div>
 
-  <div class="dragbox" data-drag style="left: 470px; top: 100px; border-color: forestgreen">
+  <div class="dragbox" data-drag="hover" style="left: 470px; top: 100px; border-color: forestgreen">
     <span data-drag-handle>⠿ drag</span>
     <span class="target" popovertarget="pos-hover" data-popover-hover>hover (a span)</span>
+    <span data-drag-handle>⠿ drag</span>
   </div>
-  <div id="pos-hover" popover="manual" data-popover>shown on hover, <a href="#playground">a link</a></div>
+  <div id="pos-hover" popover="manual" data-popover>
+    <div class="editable" id="pos-hover-text" contenteditable="plaintext-only"></div>
+    <a href="#playground">a link</a>
+  </div>
 </div>
 
-<ace-editor id="pos-code" lang="html" readonly></ace-editor>
+<div class="code">
+  <div class="cue"><span>not live: written by the grid above, edits are not run</span></div>
+  <ace-editor id="pos-code" lang="html"></ace-editor>
+</div>
 
 <script type="module">
-  const positions = [
-    ["topleft", "top-left", "top", "top-right", "topright"],
-    ["left-top", "cover-top-left", "cover-top", "cover-top-right", "right-top"],
-    ["left", "cover-left", "center", "cover-right", "right"],
-    ["left-bottom", "cover-bottom-left", "cover-bottom", "cover-bottom-right", "right-bottom"],
-    ["bottomleft", "bottom-left", "bottom", "bottom-right", "bottomright"],
-  ].flat();
+  // state of this playground lives in the url: ?p=right&o=30&l=1
+  import { createQueryParams } from "../../queryparams/core/queryParams.js";
+  import { createLocationStore } from "../../queryparams/core/locationStore.js";
+  import { playgroundConfig, positions } from "../urlState.js";
+
+  const store = createLocationStore(createQueryParams(playgroundConfig));
 
   const radios = document.getElementById("pos-radios");
+  const offset = document.getElementById("pos-offset");
+  const lock = document.getElementById("pos-lock");
+  const button = document.getElementById("pos-button");
   const popovers = [document.getElementById("pos-press"), document.getElementById("pos-hover")];
 
   radios.innerHTML = positions
     .map((p) => `<label><input type="radio" name="position" value="${p}" />${p}</label>`)
     .join("");
 
-  function setPosition(position) {
+  // contenteditable texts of the two popovers
+  const texts = { press: document.getElementById("pos-press-text"), hover: document.getElementById("pos-hover-text") };
+
+  for (const [name, element] of Object.entries(texts)) {
+    element.addEventListener("input", () => store.setParam(name, element.textContent));
+  }
+
+  // controls -> url
+  radios.addEventListener("change", (e) => store.setParam("position", e.target.value));
+  offset.addEventListener("input", () => store.setParam("offset", Number(offset.value)));
+  lock.addEventListener("change", () => store.setParam("lock", lock.checked));
+
+  // url -> page
+  function render() {
+    const { position, offset: px, lock: locked, press, hover } = store.getParams();
+
+    // only when different: setting it would move the caret while typing
+    if (texts.press.textContent !== press) texts.press.textContent = press;
+    if (texts.hover.textContent !== hover) texts.hover.textContent = hover;
+
+    radios.querySelector(`[value="${position}"]`).checked = true;
+    offset.value = px;
+    lock.checked = locked;
+    document.getElementById("pos-offset-value").textContent = `${px}px`;
+    document.body.style.overflowX = locked ? "hidden" : "";
+
     popovers.forEach((popover) => {
       popover.classList.remove(...positions);
       popover.classList.add(position);
+      popover.style.setProperty("--popover-offset", `${px}px`);
     });
+
     document.getElementById("pos-code").value = `<link rel="stylesheet" href="popover.css" />
 
 <button popovertarget="mypopover">anchor</button>
@@ -59,19 +96,16 @@
 <div id="mypopover" popover data-popover class="${position}">content</div>`;
   }
 
-  radios.addEventListener("change", (e) => setPosition(e.target.value));
-  radios.querySelector('[value="top"]').checked = true;
-  setPosition("top");
+  store.subscribe(render);
+  render();
 
-  document.getElementById("pos-offset").addEventListener("input", (e) => {
-    popovers.forEach((popover) => popover.style.setProperty("--popover-offset", `${e.target.value}px`));
-    document.getElementById("pos-offset-value").textContent = `${e.target.value}px`;
-  });
+  // open whenever this tab is visible. source: the button it is anchored to
+  function open() {
+    if (button.offsetParent) {
+      popovers[0].showPopover({ source: button });
+    }
+  }
 
-  document.getElementById("pos-lock").addEventListener("change", (e) => {
-    document.body.style.overflowX = e.target.checked ? "hidden" : "";
-  });
-
-  // open from the start. source: the button it is anchored to
-  popovers[0].showPopover({ source: document.getElementById("pos-button") });
+  document.addEventListener("vanilla-tabs:change", open);
+  open();
 </script>

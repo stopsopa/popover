@@ -6,6 +6,9 @@
  *   demo/vanilla/    raw html pages, their example fragments (.htm) and transpiled .js
  *   demo/*.js|css    registry of the demos and helpers shared by the vanilla pages
  *   demo/drag/       drag.js
+ *   queryparams/     url state library (https://github.com/stopsopa/queryParams), its .js files
+ *   demo/tabs/       vanilla-tabs (https://github.com/stopsopa/tabs)
+ *   gcp-css.css      look of the frame of the pages (navigation, texts)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -29,6 +32,9 @@ function copy(relative: string, filter: (name: string) => boolean = () => true, 
 const web = (name: string) => /\.(html?|js|css)$/.test(name);
 
 copy("lib");
+copy("gcp-css.css");
+copy("queryparams", web);
+copy("demo/tabs", web);
 copy("demo/vanilla", web);
 copy("demo/drag", web);
 copy("demo", web, false);

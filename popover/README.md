@@ -31,6 +31,11 @@ without any build step.
 - `demo/react/<slug>.html` + `demo/react/examples/<slug>/<name>.tsx` - React. Every example is a component:
   `main.tsx` renders it and shows its source (`?raw`) next to it.
 
+Every page is a row of tabs (`demo/tabs/`, vanilla-tabs): "About" + one tab per example. The open tab and the
+state of the grid of positions are kept in the url (`queryparams/`, config in `demo/urlState.ts`), so the links
+"the same in React" / "the same in native JS" open the other flavour in the same state. In the native JS flavour
+examples without an inline `<script>` are live: editing the code updates the example.
+
 To add an example: add it to `demo/demos.ts` and create the two files with the same name.
 
 Vite builds the homepage and the React pages. The native JS pages and `lib/` are copied to `dist/` as they are

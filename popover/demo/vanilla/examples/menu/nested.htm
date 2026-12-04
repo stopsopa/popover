@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<style>
+  #men-main,
+  #men-sub {
+    --popover-offset: 0px;
+    padding: 4px;
+  }
+  #men-main > *,
+  #men-sub > * {
+    display: block;
+    padding: 4px 12px;
+  }
+</style>
+
+<button popovertarget="men-main">Menu</button>
+
+<div id="men-main" popover data-popover class="bottom-left">
+  <a href="#men-home">Home</a>
+  <button popovertarget="men-sub" popovertargetaction="show" interestfor="men-sub">Pizza &gt;</button>
+  <div id="men-sub" popover data-popover class="right-top">
+    <a href="#men-margherita">Margherita</a>
+    <a href="#men-pepperoni">Pepperoni</a>
+    <a href="#men-vegan">Vegan</a>
+  </div>
+  <a href="#men-music">Music</a>
+</div>
+
+<script type="module">
+  const main = document.getElementById("men-main");
+
+  main.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      main.hidePopover(); // the submenu is its child: it goes too
+    }
+  });
+</script>

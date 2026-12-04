@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<style>
+  /* closed (also: where the exit ends) */
+  #sty-anim {
+    opacity: 0;
+    scale: 0.8;
+    transition:
+      opacity 0.3s,
+      scale 0.3s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  /* open */
+  #sty-anim:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  /* where the entry starts from */
+  @starting-style {
+    #sty-anim:popover-open {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+</style>
+
+<button popovertarget="sty-anim">Toggle the popover</button>
+
+<div id="sty-anim" popover data-popover class="right">fades in and out</div>

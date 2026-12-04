@@ -1,0 +1,39 @@
+import "../../../../lib/popover.css";
+
+import Draggable from "../../Draggable.tsx";
+
+function Toolbar({ left }: { left: number }) {
+  return (
+    <Draggable style={{ left, top: 70 }}>
+      <span data-drag-handle>||||</span>
+      <button interestfor="tip-b">
+        <b>B</b>
+      </button>
+      <button interestfor="tip-i">
+        <i>I</i>
+      </button>
+      <button interestfor="tip-u">
+        <u>U</u>
+      </button>
+    </Draggable>
+  );
+}
+
+export default function Toolbars() {
+  return (
+    <>
+      <Toolbar left={30} />
+      <Toolbar left={200} />
+
+      <span popover="auto" id="tip-b" data-popover className="bottom">
+        Bold
+      </span>
+      <span popover="auto" id="tip-i" data-popover>
+        Italic
+      </span>
+      <span popover="auto" id="tip-u" data-popover>
+        Underline
+      </span>
+    </>
+  );
+}

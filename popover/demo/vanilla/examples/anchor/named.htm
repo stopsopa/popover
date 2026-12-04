@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<style>
+  #anc-field {
+    anchor-name: --anc-field;
+  }
+  #anc-named {
+    position-anchor: --anc-field;
+  }
+</style>
+
+<input id="anc-field" placeholder="the popover sticks to me" />
+<button popovertarget="anc-named">Toggle (I am not the anchor)</button>
+
+<div id="anc-named" popover data-popover class="bottom-left">anchored to the input, by name</div>

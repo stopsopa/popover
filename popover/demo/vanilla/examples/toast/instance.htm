@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="../../lib/toast/toast.css" />
+
+<button id="toa-open">open</button>
+<button id="toa-close">instance.close()</button>
+
+<script type="module">
+  import toast from "../../lib/toast/toast.js";
+
+  let instance;
+
+  document.getElementById("toa-open").addEventListener("click", () => {
+    instance?.close();
+
+    instance = toast("I stay until <code>close()</code> is called", {
+      timeout: 0,
+      closeButton: false,
+    });
+  });
+
+  document.getElementById("toa-close").addEventListener("click", async () => {
+    await instance?.close(); // resolved when the exit animation ends
+  });
+</script>

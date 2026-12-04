@@ -65,6 +65,11 @@ type Ctx = {
   configDir: string;
 };
 
+// vite project with the demos lives in popover/
+const DEV_PORT = "5183"; // xx dev
+const PROD_PORT = "4184"; // xx prod
+const PAGES_BASE_PATH = "/popover/"; // GitHub Pages serve a project from /<name of the repository>/
+
 export default (setup: Commands, ctx: Ctx): Commands => {
   return {
     help: {
@@ -76,7 +81,14 @@ cat <<EEE
 
   🐙 GitHub: $(git ls-remote --get-url origin | awk '{\$1=\$1};1' | tr -d '\\n' | sed -E 's/git@github\\.com:([^/]+)\\/(.+)\\.git/https:\\/\\/github.com\\/\\1\\/\\2/g')
 
--- DEV NOTES --
+  demos of the Popover API (vite project in popover/):
+    xx dev        http://localhost:${DEV_PORT}/                  vite dev mode + transpile watch
+    xx build      popover/dist/                           what would be published
+    xx prod       http://localhost:${PROD_PORT}${PAGES_BASE_PATH}          static files from popover/dist/, like GitHub Pages
+    xx typecheck  tsc -b
+
+  the library:    popover/lib/popover.css  popover/lib/popover.ts  popover/lib/toast/
+  the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
 EEE
 
@@ -84,6 +96,92 @@ EEE
       description: "Status of all things",
       source: false,
       confirm: false,
+    },
+    [`dev`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/popover"
+
+# .js files next to .ts (lib, demo, demo/vanilla) for the pages using native ESM
+node scripts/transpile.ts
+
+node scripts/transpile.ts --watch &
+WATCH_PID="\${!}"
+trap 'kill "\${WATCH_PID}" 2> /dev/null' EXIT
+
+cat <<EEE
+
+  ${GREEN}http://localhost:${DEV_PORT}/${RESET}
+
+EEE
+
+# port: DEV_PORT, read in vite.config.ts
+DEV_PORT="${DEV_PORT}" ./node_modules/.bin/vite "\${@}"
+`,
+      description: `local server in vite dev mode + transpile watch on port ${DEV_PORT}  (extra arguments go to vite)`,
+    },
+    [`build`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/popover"
+
+# transpile + typecheck + vite build + copy of lib/ and demo/vanilla to dist/
+npm run build
+
+cat <<EEE
+
+  ${GREEN}popover/dist/ is ready${RESET} - serve it with: xx prod
+
+EEE
+`,
+      description: `build entire site to popover/dist/ (transpile, typecheck, vite build, assemble)`,
+    },
+    [`prod`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/popover"
+
+npm run build
+
+# GitHub Pages would serve this project from a subdirectory: https://stopsopa.github.io${PAGES_BASE_PATH}
+# so serve dist/ the same way: plain static files (no vite) under PAGES_BASE_PATH
+DIR="${PAGES_BASE_PATH}"
+DIR="\${DIR#/}"
+DIR="\${DIR%/}"
+ROOT="\$(mktemp -d)"
+trap 'rm -rf "\${ROOT}"' EXIT
+ln -s "\$(pwd)/dist" "\${ROOT}/\${DIR}"
+
+cat <<EEE
+
+  ${GREEN}http://localhost:${PROD_PORT}/\${DIR}/${RESET}
+
+EEE
+
+python3 -m http.server "${PROD_PORT}" --bind 127.0.0.1 --directory "\${ROOT}"
+`,
+      description: `build + plain static server of popover/dist/ on port ${PROD_PORT} under ${PAGES_BASE_PATH}, like GitHub Pages`,
+    },
+    [`typecheck`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}/popover"
+
+# tsconfig.json -> tsconfig.app.json  (browser code: lib/, demo/)
+#               -> tsconfig.node.json (node code: scripts/, vite.config.ts)
+./node_modules/.bin/tsc -b "\${@}"
+
+cat <<EEE
+
+  ${GREEN}🎉 All valid!${RESET}
+
+EEE
+`,
+      description: `typecheck entire TypeScript codebase in popover/: library, demos, scripts, configs  (extra arguments go to tsc -b)`,
     },
     [`server`]: {
       command: `

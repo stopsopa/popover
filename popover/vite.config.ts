@@ -1,0 +1,33 @@
+import fs from "node:fs";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+/**
+ * Vite builds: the homepage and the React demos (multi page - every demo is a real html file).
+ *
+ * Vanilla demos (demo/vanilla) and the library (lib/) are NOT processed by Vite build:
+ * scripts/assemble.ts copies them to dist/ as they are (native ES modules, no bundler).
+ *
+ * Ports: DEV_PORT / PROD_PORT are defined in ../xx.ts (xx dev, xx prod).
+ */
+const reactPages = fs
+  .readdirSync("demo/react")
+  .filter((name) => name.endsWith(".html"))
+  .map((name) => `demo/react/${name}`);
+
+export default defineConfig({
+  base: "./",
+  plugins: [react()],
+  server: {
+    port: Number(process.env.DEV_PORT || 5183),
+    strictPort: true,
+  },
+  optimizeDeps: {
+    entries: reactPages,
+  },
+  build: {
+    rollupOptions: {
+      input: ["index.html", ...reactPages],
+    },
+  },
+});

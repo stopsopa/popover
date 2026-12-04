@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<button id="met-ev-button" popovertarget="met-ev">Open the popover</button>
+
+<div id="met-ev" popover data-popover class="right">close me any way you like</div>
+
+<pre id="met-ev-log" class="log"></pre>
+
+<script type="module">
+  const popover = document.getElementById("met-ev");
+  const button = document.getElementById("met-ev-button");
+  const log = document.getElementById("met-ev-log");
+
+  popover.addEventListener("beforetoggle", (e) => {
+    log.prepend(`beforetoggle  ${e.oldState} -> ${e.newState}\n`);
+  });
+
+  popover.addEventListener("toggle", (e) => {
+    log.prepend(`toggle        ${e.oldState} -> ${e.newState}\n`);
+    button.textContent = e.newState === "open" ? "Close the popover" : "Open the popover";
+  });
+</script>

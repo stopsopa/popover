@@ -1,0 +1,19 @@
+<style>
+  #anc-ship {
+    anchor-name: --anc-ship;
+  }
+  #anc-flag {
+    position: absolute;
+    position-anchor: --anc-ship;
+    left: calc(anchor(right) + 8px);
+    top: anchor(top);
+    background: gold;
+    padding: 2px 8px;
+  }
+</style>
+
+<div class="dragbox" data-drag style="left: 30px; top: 40px">
+  <span id="anc-ship" data-drag-handle>⚓ drag me</span>
+</div>
+
+<div id="anc-flag">no popover, only CSS</div>

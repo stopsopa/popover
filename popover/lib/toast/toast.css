@@ -1,0 +1,91 @@
+/*
+  toast.css - look of toast.ts (toast.js). Everything can be tuned with the custom properties below.
+*/
+[popover].toast-host {
+  --toast-gap: 8px;
+  --toast-edge: 16px;
+  --toast-width: 320px;
+  --toast-duration: 0.25s;
+
+  /* reset of the default look of [popover]: it is only an invisible column in the corner */
+  inset: auto var(--toast-edge) var(--toast-edge) auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  width: min(var(--toast-width), calc(100vw - 2 * var(--toast-edge)));
+  /* lets height: auto be animated to 0 when a toast closes (ignored by browsers without it) */
+  interpolate-size: allow-keywords;
+}
+/* display only when open: "display: flex" directly on [popover] would make it visible always */
+[popover].toast-host:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--toast-gap);
+}
+.toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-left: 4px solid var(--toast-color, #1a73e8);
+  background: #323232;
+  color: #fff;
+  font: 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition:
+    opacity var(--toast-duration),
+    translate var(--toast-duration),
+    height var(--toast-duration),
+    padding var(--toast-duration),
+    margin var(--toast-duration);
+}
+/* enter: the state the transition starts from when the toast is added */
+@starting-style {
+  .toast {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+/* exit: class added by close(), the element is removed when the transition ends */
+.toast.toast-closing {
+  opacity: 0;
+  translate: 40px 0;
+  height: 0;
+  padding-block: 0;
+  margin-top: calc(-1 * var(--toast-gap));
+}
+.toast-success {
+  --toast-color: #34a853;
+}
+.toast-warning {
+  --toast-color: #fbbc04;
+}
+.toast-error {
+  --toast-color: #ea4335;
+}
+.toast-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast-close {
+  all: unset;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.7;
+}
+.toast-close:hover,
+.toast-close:focus-visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}

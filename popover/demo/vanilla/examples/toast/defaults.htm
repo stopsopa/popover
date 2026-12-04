@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="../../lib/toast/toast.css" />
+
+<label>
+  toast.defaults.timeout
+  <input type="number" id="toa-timeout" value="3000" step="500" min="0" />
+</label>
+<button id="toa-default">toast()</button>
+
+<script type="module">
+  import toast from "../../lib/toast/toast.js";
+
+  document.getElementById("toa-timeout").addEventListener("input", (e) => {
+    toast.defaults.timeout = Number(e.target.value);
+  });
+
+  document.getElementById("toa-default").addEventListener("click", () => {
+    toast(`closes after ${toast.defaults.timeout} ms`);
+  });
+</script>

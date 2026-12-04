@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+<script type="module" src="../../lib/popover.js"></script>
+
+<p>A <span class="target" popovertarget="anc-span" tabindex="0">span</span> in the middle of a sentence.</p>
+
+<table border="1">
+  <tr>
+    <td>a cell</td>
+    <td class="target" popovertarget="anc-td" tabindex="0">a cell with a popover</td>
+  </tr>
+</table>
+
+<div id="anc-span" popover data-popover>anchored to the span</div>
+<div id="anc-td" popover data-popover class="right">
+  anchored to the td
+  <button popovertarget="anc-td" popovertargetaction="hide">Close</button>
+</div>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>popover - demos</title>
+    <link rel="stylesheet" href="./demo/demo.css" />
+    <style>
+      @media print {
+        github-ribbon {
+          display: none;
+        }
+      }
+    </style>
+    <script
+      src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <github-ribbon link="https://github.com/stopsopa/popover" type="right" color="#679d2c"
+      >Fork me on GitHub</github-ribbon
+    >
+    <div class="home">
+      <h1>popover</h1>
+      <p>
+        The native Popover API and CSS anchor positioning, step by step: from two HTML attributes to menus and toasts.
+        Every demo exists in two flavours with the same behaviour: plain HTML / JavaScript (native ES modules, no
+        bundler) and React. The code shown next to each example is the file which runs.
+      </p>
+      <p>
+        Read them in order: each page adds one thing to the previous one. Declarative HTML first, JavaScript only when
+        attributes are not enough.
+      </p>
+
+      <table id="demos">
+        <thead>
+          <tr>
+            <th>Demo</th>
+            <th>React</th>
+            <th>Native JS</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>What is in the box</h2>
+      <ul>
+        <li>
+          <a href="./lib/popover.css"><code>lib/popover.css</code></a> - the main product: <code>data-popover</code> +
+          a class places a popover around its anchor and flips it when there is no room. No JavaScript.
+        </li>
+        <li>
+          <a href="./lib/popover.js"><code>lib/popover.js</code></a> - optional, load it and it works:
+          <code>popovertarget</code> on any element (not only buttons) and <code>data-popover-hover</code>.
+        </li>
+        <li>
+          <a href="./lib/toast/toast.js"><code>lib/toast/toast.js</code></a> +
+          <a href="./lib/toast/toast.css"><code>toast.css</code></a> - toasts on top of
+          <code>popover="manual"</code>.
+        </li>
+      </ul>
+
+      <h2>Browsers</h2>
+      <p>
+        Popover API: every current browser. CSS anchor positioning (what popover.css needs): Chrome / Edge 125+, Safari
+        26+, Firefox 147+. <code>interestfor</code>: Chrome / Edge 142+, elsewhere through a polyfill which these pages
+        load on their own. Check
+        <a href="https://caniuse.com/css-anchor-positioning" target="_blank">caniuse: anchor positioning</a> and
+        <a href="https://caniuse.com/mdn-html_elements_button_interestfor" target="_blank">caniuse: interestfor</a>
+        for the current state.
+      </p>
+
+      <p>
+        <a href="https://github.com/stopsopa/popover" target="_blank">Repository</a> |
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" target="_blank">MDN: Popover API</a> |
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning" target="_blank"
+          >MDN: CSS anchor positioning</a
+        >
+      </p>
+    </div>
+    <script type="module" src="./demo/home.ts"></script>
+  </body>
+</html>

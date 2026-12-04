@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="../../lib/toast/toast.css" />
+
+<button data-toast="info">info</button>
+<button data-toast="success">success</button>
+<button data-toast="warning">warning</button>
+<button data-toast="error">error</button>
+
+<script type="module">
+  import toast from "../../lib/toast/toast.js";
+
+  document.querySelectorAll("[data-toast]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.toast;
+
+      toast(`This is <b>${type}</b>`, { type });
+    });
+  });
+</script>

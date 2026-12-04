@@ -1,0 +1,550 @@
+/**
+ * Registry of the demos: the order, titles and texts. One source for the homepage and for both
+ * flavours of every demo (native JS: demo/vanilla/page.ts, React: demo/react/Page.tsx).
+ *
+ * The code of an example lives in two files with the same name:
+ *   demo/vanilla/examples/<slug>/<name>.htm     plain html, injected to the page and shown as it is
+ *   demo/react/examples/<slug>/<name>.tsx       React component, rendered and shown as it is
+ */
+export type Example = {
+  name: string;
+  title: string;
+  /** html */
+  text: string;
+  /** false: the example shows its code on its own (default true: the file is shown next to it) */
+  code?: boolean;
+  /** min height of the live area in px, for examples with draggable (position: absolute) elements */
+  height?: number;
+};
+
+export type Demo = {
+  slug: string;
+  title: string;
+  /** one line for the homepage */
+  summary: string;
+  /** html */
+  intro: string;
+  examples: Example[];
+};
+
+export const github = "https://github.com/stopsopa/popover";
+
+/** link to a file / directory of this project on GitHub */
+export const sourceUrl = (path: string) => `${github}/tree/main/popover/${path}`;
+
+const mdn = "https://developer.mozilla.org/en-US/docs/Web";
+
+export const demos: Demo[] = [
+  {
+    slug: "positions",
+    title: "Positions: popover.css",
+    summary: "The grid of 25 classes which place a popover around its anchor, with automatic flipping.",
+    intro: `
+<p>
+  <code>popover.css</code> is the product of this whole study. Add the attribute <code>data-popover</code> to an
+  element with <code>[popover]</code> and one class from the grid below, and the popover is placed next to the
+  element which opened it. Without <code>data-popover</code> no rule of popover.css applies: the attribute is the
+  switch between "positioned by popover.css" and "plain native popover".
+</p>
+<p>
+  When there is no room on the chosen side the popover flips to the opposite one
+  (<code>position-try: flip-block, flip-inline</code>).
+</p>`,
+    examples: [
+      {
+        name: "playground",
+        title: "The grid",
+        code: false,
+        text: `
+<p>
+  Choose a class, then <strong>drag the boxes</strong> towards the edges of the window: the popover follows its
+  anchor and flips when it would not fit. The left box works in press mode (a <code>&lt;button&gt;</code>, only
+  "Close" closes it), the right one in hover mode (a <code>&lt;span&gt;</code>, handled by popover.js).
+  Classes with the grey background (<code>cover-*</code> and <code>center</code>) put the popover over the anchor.
+</p>`,
+      },
+      {
+        name: "minimal",
+        title: "All you need",
+        text: `
+<p>
+  One stylesheet, <code>data-popover</code> and a class. Without a class the popover goes to <code>top</code>.
+  Everything else here is the native Popover API: no JavaScript.
+</p>`,
+      },
+      {
+        name: "offset",
+        title: "Distance from the anchor",
+        text: `
+<p>
+  The gap is the custom property <code>--popover-offset</code> (default <code>10px</code>). Set it on one popover,
+  on a group, or on <code>:root</code> for the whole page.
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "declarative",
+    title: "Show and hide without JavaScript",
+    summary: "popover, popovertarget, popovertargetaction, auto vs manual, a close button inside.",
+    intro: `
+<p>
+  The base of everything: two attributes. <code>popover</code> on the element which is hidden until asked for, and
+  <code>popovertarget="id"</code> on a <code>&lt;button&gt;</code> which controls it. The browser does the rest:
+  the popover is rendered in the top layer (above everything, no z-index), <kbd>Esc</kbd> and a click outside
+  close it ("light dismiss"), focus is handled.
+  <a href="${mdn}/API/Popover_API" target="_blank">MDN: Popover API</a>
+</p>`,
+    examples: [
+      {
+        name: "toggle",
+        title: "The simplest popover",
+        text: `
+<p>
+  Press the button again, click outside or press <kbd>Esc</kbd> to close. Clicking <em>inside</em> does not close
+  it, so the user can work with its content. With no CSS the browser puts it in the middle of the window.
+</p>`,
+      },
+      {
+        name: "actions",
+        title: "Show only, hide only",
+        text: `
+<p>
+  <code>popovertargetaction</code> is <code>toggle</code> by default. <code>show</code> and <code>hide</code> do
+  only one thing. Any number of buttons can point to the same popover.
+</p>`,
+      },
+      {
+        name: "close-button",
+        title: "A button inside closes it",
+        text: `
+<p>
+  The "hide" button can be anywhere, also inside the popover it closes. Both buttons point to the same id, the
+  inner one only has <code>popovertargetaction="hide"</code>.
+</p>`,
+      },
+      {
+        name: "auto",
+        title: 'popover (= popover="auto"): one at a time',
+        text: `
+<p>
+  <code>popover</code> without a value means <code>popover="auto"</code>: light dismiss, and opening one closes
+  the others. Show #1, then #2.
+</p>`,
+      },
+      {
+        name: "positioned",
+        title: "One step further: next to its button",
+        text: `
+<p>
+  The same as "A button inside closes it" plus popover.css: <code>data-popover</code> and a class. Still no
+  JavaScript. The rest of the demos use it wherever the place of the popover matters.
+</p>`,
+      },
+      {
+        name: "manual",
+        title: 'popover="manual": you are in control',
+        text: `
+<p>
+  No light dismiss, no <kbd>Esc</kbd>, and it does not close other popovers: both can be open at once. Only a
+  button (the toggle or "Close") or JavaScript closes it.
+</p>`,
+      },
+      {
+        name: "open-only",
+        title: "Opens with the button, closes only from inside",
+        text: `
+<p>
+  <code>popover="manual"</code> plus <code>popovertargetaction="show"</code> on the outer button: pressing it
+  again does nothing, the only way out is the button in the popover.
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "hover",
+    title: "Show on hover",
+    summary: "interestfor (native) next to data-popover-hover (popover.js): what is the difference.",
+    intro: `
+<p>Two ways to open a popover when the mouse is over an element:</p>
+<table class="compare">
+  <thead>
+    <tr><th></th><th><code>interestfor="id"</code></th><th><code>popovertarget="id" data-popover-hover</code></th></tr>
+  </thead>
+  <tbody>
+    <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <code>lib/popover.js</code></td></tr>
+    <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Other browsers need the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a> (these pages load it when needed)</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
+    <tr><td>on which elements</td><td><code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;area&gt;</code></td><td>any element</td></tr>
+    <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover only</td></tr>
+    <tr><td>delays</td><td>CSS: <code>interest-delay-start</code>, <code>interest-delay-end</code></td><td>the attribute: <code>data-popover-hover="show:hide"</code> in ms (default <code>300:500</code>)</td></tr>
+    <tr><td>click on the element</td><td>free for something else (the link navigates, the button does its job)</td><td>a <code>&lt;button&gt;</code> also toggles the popover natively, unless <code>popovertargetaction="show"</code></td></tr>
+    <tr><td>extras</td><td>events <code>interest</code> / <code>loseinterest</code>, <code>:interest-source</code>, <code>:interest-target</code></td><td>none</td></tr>
+  </tbody>
+</table>
+<p>
+  In both the popover stays open while the mouse is over the popover itself, so its content can be used.
+  Rule of thumb: <code>interestfor</code> for buttons and links, <code>data-popover-hover</code> when the anchor
+  is something else, or when hover has to work everywhere without a polyfill.
+</p>`,
+    examples: [
+      {
+        name: "interestfor",
+        title: "interestfor: native",
+        text: `<p>No <code>popovertarget</code> at all. Hover the button or reach it with <kbd>Tab</kbd>.</p>`,
+      },
+      {
+        name: "data-popover-hover",
+        title: "data-popover-hover: popover.js",
+        text: `
+<p>
+  <code>popovertarget</code> says which popover, <code>data-popover-hover</code> says "on hover". The script is
+  loaded once per page and binds itself: nothing to call.
+</p>`,
+      },
+      {
+        name: "side-by-side",
+        title: "Next to each other, with content to interact with",
+        text: `
+<p>
+  Move the mouse from the button into the popover: it stays. The "Close" button is the same declarative one in
+  both. Try also the keyboard: only the left one opens on focus.
+</p>`,
+      },
+      {
+        name: "delays",
+        title: "Delays",
+        text: `<p>One second to show, two to hide: in CSS for <code>interestfor</code>, in the attribute for popover.js.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "tooltips",
+    title: "Tooltips",
+    summary: "Two draggable toolbars sharing three tooltips, tooltip on press, and popover=\"hint\".",
+    intro: `
+<p>
+  A tooltip is a small popover placed by popover.css. It can open on hover (<code>interestfor</code>) or on
+  press (<code>popovertarget</code>). All anchors on this page are buttons, so nothing but HTML and CSS is
+  needed.
+</p>`,
+    examples: [
+      {
+        name: "toolbar",
+        title: "Hover mode: many buttons, shared tooltips",
+        height: 150,
+        text: `
+<p>
+  Two toolbars, six buttons, only three popovers: every tooltip serves two buttons and is placed next to the one
+  which is hovered. Drag the toolbars by <code>||||</code> to the edges of the window. After the first tooltip
+  shows up the neighbours open without delay (rule <code>:has(&gt; :interest-source)</code> at the end of
+  popover.css). <code>data-drag</code> belongs to this page only (drag.js), not to the solution.
+</p>`,
+      },
+      {
+        name: "click",
+        title: "Press mode",
+        text: `
+<p>
+  The same tooltip opened by a press: <code>popovertarget</code> in place of <code>interestfor</code>. Closed by
+  another press, a click outside or <kbd>Esc</kbd>.
+</p>`,
+      },
+      {
+        name: "hint",
+        title: 'popover="hint": a tooltip which does not close other popovers',
+        text: `
+<p>
+  A tooltip with <code>popover</code> (auto) closes every other auto popover when it shows up.
+  <code>popover="hint"</code> is made for tooltips: it leaves auto popovers alone (only another hint closes it).
+  Press button 1, then hover 2a and 2b.
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "anchors",
+    title: "Anchors which are not buttons",
+    summary: "<a>, <span>, <td>: where the native attributes stop and what popover.js adds.",
+    intro: `
+<p>
+  This is where declarative HTML ends natively: <code>popovertarget</code> works only on
+  <code>&lt;button&gt;</code> and <code>&lt;input&gt;</code>, <code>interestfor</code> only on buttons and links.
+  On a <code>&lt;span&gt;</code> both are ignored.
+</p>
+<p>
+  <code>lib/popover.js</code> removes that limit and keeps the markup declarative: load it once and
+  <code>popovertarget</code> works on any element (click), with <code>data-popover-hover</code> also on hover.
+  The popover is anchored to the element, so the classes of popover.css work as with a button. What the script
+  does inside is two lines shown in <a href="./methods.html">Methods and events</a>.
+</p>`,
+    examples: [
+      {
+        name: "link",
+        title: "<a>: interestfor works natively",
+        text: `
+<p>
+  A link can not have <code>popovertarget</code>, but it can have <code>interestfor</code>: a preview on hover
+  with no JavaScript, and the click still follows the link.
+</p>`,
+      },
+      {
+        name: "span-click",
+        title: "<span> and <td>: press mode with popover.js",
+        text: `
+<p>
+  The same attributes as on a button. <code>tabindex="0"</code> makes the element reachable with the keyboard,
+  then <kbd>Enter</kbd> and <kbd>Space</kbd> work too. Light dismiss and <kbd>Esc</kbd> are still native.
+</p>`,
+      },
+      {
+        name: "span-hover",
+        title: "<span>: hover mode with popover.js",
+        text: `<p>Add <code>data-popover-hover</code>. A click toggles it as well, the button inside closes it.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "styling",
+    title: "::backdrop and :popover-open",
+    summary: "Dim the page behind, style only the open state, animate entry and exit.",
+    intro: `
+<p>
+  Two CSS hooks come with the Popover API:
+  <a href="${mdn}/CSS/::backdrop" target="_blank"><code>::backdrop</code></a>, a box covering the whole window
+  right under the popover, and
+  <a href="${mdn}/CSS/:popover-open" target="_blank"><code>:popover-open</code></a>, which matches a popover only
+  while it is shown.
+</p>`,
+    examples: [
+      {
+        name: "backdrop",
+        title: "::backdrop",
+        text: `
+<p>
+  The page behind looks blocked but it is not: a popover is never modal, the first click outside closes it and
+  the page can be scrolled. For a real modal use <code>&lt;dialog&gt;</code> and <code>showModal()</code>.
+</p>`,
+      },
+      {
+        name: "popover-open",
+        title: ":popover-open",
+        text: `
+<p>
+  Most useful for <code>display</code>: <code>[popover] { display: flex }</code> would override the browser's
+  <code>display: none</code> and the popover would be visible always. Limit it to <code>:popover-open</code>.
+  Together with <code>:has()</code> the state can also be seen from outside: here the button is highlighted while
+  its popover is open.
+</p>`,
+      },
+      {
+        name: "animation",
+        title: "Animated entry and exit",
+        text: `
+<p>
+  A popover jumps between <code>display: none</code> and the top layer, which normally can not be animated. Three
+  pieces make it work: <code>@starting-style</code> (where the entry starts from), and
+  <code>display</code> and <code>overlay</code> in the transition with <code>allow-discrete</code> (keep it
+  rendered, in the top layer, until the exit ends).
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "anchor",
+    title: "CSS anchor positioning and anchor-scope",
+    summary: "What popover.css is made of: anchor(), the implicit anchor, named anchors, anchor-scope.",
+    intro: `
+<p>
+  The Popover API (show / hide, top layer) and
+  <a href="${mdn}/CSS/CSS_anchor_positioning" target="_blank">CSS anchor positioning</a> (place one element
+  relative to another) are separate features. Each works alone, and they meet in one place: a popover opened by
+  a button gets that button as its <strong>implicit anchor</strong>, no names needed. popover.css is built on
+  exactly that.
+</p>`,
+    examples: [
+      {
+        name: "css-only",
+        title: "Anchor positioning without any popover",
+        height: 110,
+        text: `
+<p>
+  Two unrelated elements tied with a name: <code>anchor-name</code> on one, <code>position-anchor</code> on the
+  other, which has to be <code>position: absolute</code> or <code>fixed</code>. Drag the anchor.
+</p>`,
+      },
+      {
+        name: "implicit",
+        title: "Popover + implicit anchor",
+        text: `
+<p>
+  No names: <code>anchor()</code> refers to the button which opened the popover. The default
+  <code>inset: 0; margin: auto</code> of <code>[popover]</code> (which centers it) has to be removed first.
+  This is what popover.css does behind <code>class="bottom-left"</code>.
+  <code>position-anchor: auto</code> is needed since Chrome 151, see the comment in popover.css.
+</p>`,
+      },
+      {
+        name: "named",
+        title: "Popover anchored to another element than its button",
+        text: `
+<p>
+  A named anchor overrides the implicit one. popover.css still does the positioning, you only choose what it is
+  relative to.
+</p>`,
+      },
+      {
+        name: "scope",
+        title: "anchor-scope",
+        text: `
+<p>
+  A repeated component uses the same anchor name in every copy. Names are global, so every positioned element
+  finds the <em>last</em> anchor with that name: all three labels pile up in the last row. Tick the checkbox:
+  <code>anchor-scope</code> on the row makes the name visible only inside of that row.
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "methods",
+    title: "Methods and events",
+    summary: "showPopover(), hidePopover(), togglePopover(), beforetoggle, toggle, interest: when attributes are not enough.",
+    intro: `
+<p>The attributes cover "a button was pressed". JavaScript is needed in three situations:</p>
+<table class="compare">
+  <thead><tr><th>you need</th><th>reach for</th></tr></thead>
+  <tbody>
+    <tr><td>to open or close from something which is not a press of a button: a keyboard shortcut, a timer, the end of a request, an element which is not a button</td><td><code>showPopover()</code>, <code>hidePopover()</code>, <code>togglePopover()</code></td></tr>
+    <tr><td>to know that the state changed: update another element, load the content, remember it</td><td>event <code>toggle</code> (after), <code>beforetoggle</code> (before)</td></tr>
+    <tr><td>to refuse opening</td><td><code>event.preventDefault()</code> in <code>beforetoggle</code></td></tr>
+  </tbody>
+</table>
+<p>
+  They are the same switch the attributes use, so both can be mixed freely: a popover opened by
+  <code>showPopover()</code> is closed by a declarative "Close" button, light dismiss and <kbd>Esc</kbd>.
+</p>`,
+    examples: [
+      {
+        name: "methods",
+        title: "The three methods",
+        text: `
+<p>
+  The same as <code>popovertargetaction="show | hide | toggle"</code>, called from code. And one thing no
+  attribute can do: <kbd>Alt</kbd> + <kbd>P</kbd> toggles it.
+</p>`,
+      },
+      {
+        name: "source",
+        title: "{ source }: anchor it to any element",
+        text: `
+<p>
+  A popover opened from code has no implicit anchor, so popover.css has nothing to position it against.
+  <code>source</code> gives it one: the same relation <code>&lt;button popovertarget&gt;</code> creates. These
+  few lines are the core of popover.js. It is <code>popover="manual"</code> on purpose: with "auto" the press of
+  a non-button is a click outside, the browser closes the popover and this handler opens it again. popover.js
+  takes care of that.
+</p>`,
+      },
+      {
+        name: "events",
+        title: "beforetoggle and toggle",
+        text: `
+<p>
+  Both carry <code>oldState</code> and <code>newState</code> (<code>"open"</code> / <code>"closed"</code>) and
+  fire no matter what changed the state: button, click outside, <kbd>Esc</kbd>, a method. Here
+  <code>toggle</code> keeps the label of the button in sync.
+</p>`,
+      },
+      {
+        name: "prevent",
+        title: "beforetoggle can refuse to open",
+        text: `<p>Only opening can be cancelled, closing can not.</p>`,
+      },
+      {
+        name: "lazy",
+        title: "Content loaded when it opens",
+        text: `<p><code>beforetoggle</code> is the place to prepare the content: it runs before the popover is rendered.</p>`,
+      },
+      {
+        name: "interest",
+        title: "interest and loseinterest",
+        text: `
+<p>
+  Events of <code>interestfor</code>, fired on the <em>target</em> (the popover). <code>event.source</code> is the
+  element which got the interest. Experimental: Chrome / Edge 142+.
+</p>`,
+      },
+    ],
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    summary: "A small toast component on top of popover=\"manual\": toast(message, options), instance.close().",
+    intro: `
+<p>
+  A separate little project: <code>lib/toast/toast.js</code> + <code>lib/toast/toast.css</code>. All toasts live
+  in one container with <code>popover="manual"</code>: the top layer puts them above everything
+  (<code>&lt;dialog&gt;</code> and other popovers included) with no z-index, and "manual" means no light dismiss
+  and no closing of other popovers. Entry and exit are CSS transitions (<code>@starting-style</code>), the
+  countdown waits while the mouse is over a toast.
+</p>
+<p>
+  A string is inserted as HTML: for text coming from the user pass a node,
+  <code>toast(document.createTextNode(text))</code>.
+</p>`,
+    examples: [
+      {
+        name: "basic",
+        title: "toast(message, { type })",
+        text: `<p>Closes itself after <code>toast.defaults.timeout</code> (3000 ms), or with the × button.</p>`,
+      },
+      {
+        name: "instance",
+        title: "instance.close()",
+        text: `
+<p>
+  <code>timeout: 0</code> keeps the toast until <code>close()</code> is called. <code>close()</code> plays the
+  exit animation and returns a promise resolved when the toast is gone.
+</p>`,
+      },
+      {
+        name: "defaults",
+        title: "Global defaults",
+        text: `<p><code>toast.defaults</code> holds the options used when a call does not give them: <code>timeout</code>, <code>type</code>, <code>closeButton</code>.</p>`,
+      },
+    ],
+  },
+  {
+    slug: "menu",
+    title: "Menus",
+    summary: "Nested popovers: a menu with submenus, raw and then polished (burger, any depth).",
+    intro: `
+<p>
+  Everything from the previous pages together. The rule which makes menus possible: an auto popover placed
+  <strong>inside</strong> another popover (in the DOM) is its child. Opening it does not close the parent, and
+  closing the parent closes the whole branch.
+</p>`,
+    examples: [
+      {
+        name: "nested",
+        title: "Nested popovers",
+        text: `
+<p>
+  Only buttons, so no library script. The submenu opens on press (<code>popovertarget</code> with
+  <code>popovertargetaction="show"</code>) and on hover or focus (<code>interestfor</code>) of the same button. The script has one job: a click on a link closes the
+  whole menu, and hiding the parent is enough for that.
+</p>`,
+      },
+      {
+        name: "menu",
+        title: "Burger menu, any depth",
+        text: `
+<p>
+  Rows which open a submenu are <code>&lt;li popovertarget&gt;</code>, handled by popover.js. Every level is
+  <code>class="right-top"</code>, and near the right edge of the window a level flips to the left by itself. The
+  burger turns into × with CSS only (<code>:has(+ :popover-open)</code>). The look is in
+  <code>demo/menu.css</code>.
+</p>`,
+      },
+    ],
+  },
+];

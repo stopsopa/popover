@@ -1,0 +1,55 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+<script type="module" src="../../lib/popover.js"></script>
+<link rel="stylesheet" href="../menu.css" />
+
+<button class="burger" popovertarget="men-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+
+<ul id="men-menu" class="menu bottom-left" popover data-popover>
+  <li><a href="#men-one">one</a></li>
+  <li popovertarget="men-s1" tabindex="0">
+    submenu 1
+    <ul id="men-s1" class="menu right-top" popover data-popover>
+      <li><a href="#men-1-one">one</a></li>
+      <li><a href="#men-1-two">two</a></li>
+    </ul>
+  </li>
+  <li><a href="#men-two">two</a></li>
+  <li popovertarget="men-s2" tabindex="0">
+    submenu 2
+    <ul id="men-s2" class="menu right-top" popover data-popover>
+      <li><a href="#men-2-one">one</a></li>
+      <li popovertarget="men-s3" tabindex="0">
+        submenu 3, a longer one
+        <ul id="men-s3" class="menu right-top" popover data-popover>
+          <li><a href="#men-3-one">one</a></li>
+          <li popovertarget="men-s4" tabindex="0">
+            submenu 4
+            <ul id="men-s4" class="menu right-top" popover data-popover>
+              <li><a href="#men-4-one">one</a></li>
+              <li><a href="#men-4-two">two</a></li>
+            </ul>
+          </li>
+          <li><a href="#men-3-two">two</a></li>
+        </ul>
+      </li>
+      <li popovertarget="men-s5" tabindex="0">
+        submenu 5
+        <ul id="men-s5" class="menu right-top" popover data-popover>
+          <li><a href="#men-5-one">one</a></li>
+          <li><a href="#men-5-two">two</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<script type="module">
+  const menu = document.getElementById("men-menu");
+
+  // a click on a link closes the whole tree
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      menu.hidePopover();
+    }
+  });
+</script>

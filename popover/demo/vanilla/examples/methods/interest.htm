@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<button interestfor="met-int">first</button>
+<button interestfor="met-int">second</button>
+
+<div id="met-int" popover="hint" data-popover>the target</div>
+
+<pre id="met-int-log" class="log"></pre>
+
+<script type="module">
+  const popover = document.getElementById("met-int");
+  const log = document.getElementById("met-int-log");
+
+  popover.addEventListener("interest", (e) => {
+    log.prepend(`interest      source: ${e.source.textContent}\n`);
+  });
+
+  popover.addEventListener("loseinterest", (e) => {
+    log.prepend(`loseinterest  source: ${e.source.textContent}\n`);
+  });
+</script>

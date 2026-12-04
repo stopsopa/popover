@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<button popovertarget="met-lazy">What time is it?</button>
+
+<div id="met-lazy" popover data-popover class="right"></div>
+
+<script type="module">
+  const popover = document.getElementById("met-lazy");
+
+  popover.addEventListener("beforetoggle", async (e) => {
+    if (e.newState !== "open") return;
+    popover.textContent = "loading...";
+    await new Promise((resolve) => setTimeout(resolve, 700)); // stands for fetch()
+    popover.textContent = `It is ${new Date().toLocaleTimeString()}`;
+  });
+</script>

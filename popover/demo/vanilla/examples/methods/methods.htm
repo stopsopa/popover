@@ -1,0 +1,23 @@
+<button id="met-show">showPopover()</button>
+<button id="met-hide">hidePopover()</button>
+<button id="met-toggle">togglePopover()</button>
+
+<div id="met-pop" popover="manual">
+  Opened from JavaScript
+  <button popovertarget="met-pop" popovertargetaction="hide">Close</button>
+</div>
+
+<script type="module">
+  const popover = document.getElementById("met-pop");
+
+  document.getElementById("met-show").addEventListener("click", () => popover.showPopover());
+  document.getElementById("met-hide").addEventListener("click", () => popover.hidePopover());
+  document.getElementById("met-toggle").addEventListener("click", () => popover.togglePopover());
+
+  // Alt + P
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey && e.code === "KeyP") {
+      popover.togglePopover();
+    }
+  });
+</script>

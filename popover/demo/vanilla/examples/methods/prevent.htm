@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="../../lib/popover.css" />
+
+<label><input type="checkbox" id="met-agree" /> I agree</label>
+<button popovertarget="met-prev">Toggle the popover</button>
+
+<div id="met-prev" popover data-popover class="right">Thank you for agreeing</div>
+
+<script type="module">
+  const popover = document.getElementById("met-prev");
+  const agree = document.getElementById("met-agree");
+
+  popover.addEventListener("beforetoggle", (e) => {
+    if (e.newState === "open" && !agree.checked) {
+      e.preventDefault();
+    }
+  });
+</script>

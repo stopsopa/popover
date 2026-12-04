@@ -1,0 +1,29 @@
+import "../../../../lib/popover.css";
+import "../../../../lib/popover.ts";
+
+export default function Delays() {
+  return (
+    <>
+      <style>{`
+        #hov-slow {
+          interest-delay-start: 1s;
+          interest-delay-end: 2s;
+        }
+      `}</style>
+
+      <button id="hov-slow" interestfor="hov-d1">
+        interestfor
+      </button>
+      <button popoverTarget="hov-d2" data-popover-hover="1000:2000">
+        data-popover-hover="1000:2000"
+      </button>
+
+      <div id="hov-d1" popover="auto" data-popover className="bottom">
+        1s to show, 2s to hide
+      </div>
+      <div id="hov-d2" popover="manual" data-popover className="bottom">
+        1s to show, 2s to hide
+      </div>
+    </>
+  );
+}

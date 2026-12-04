@@ -5,6 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>popover - demos</title>
+    <link rel="stylesheet" href="./gcp-css.css" />
     <link rel="stylesheet" href="./demo/demo.css" />
     <style>
       @media print {
@@ -22,12 +23,13 @@
     <github-ribbon link="https://github.com/stopsopa/popover" type="right" color="#679d2c"
       >Fork me on GitHub</github-ribbon
     >
-    <div class="home">
+    <div class="home gcp-css">
       <h1>popover</h1>
       <p>
         The native Popover API and CSS anchor positioning, step by step: from two HTML attributes to menus and toasts.
         Every demo exists in two flavours with the same behaviour: plain HTML / JavaScript (native ES modules, no
-        bundler) and React. The code shown next to each example is the file which runs.
+        bundler) and React. The code shown next to each example is the file which runs. In the native JS flavour the
+        editors marked green are live: edit the HTML and the example follows.
       </p>
       <p>
         Read them in order: each page adds one thing to the previous one. Declarative HTML first, JavaScript only when

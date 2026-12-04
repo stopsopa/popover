@@ -6,8 +6,8 @@ document.querySelector("#demos tbody")!.innerHTML = demos
     (demo, i) => `
 <tr>
   <td><strong>${i + 1}. ${demo.title}</strong><br /><small></small></td>
-  <td><a href="./demo/react/${demo.slug}.html" data-testid="react-${demo.slug}">React</a></td>
-  <td><a href="./demo/vanilla/${demo.slug}.html" data-testid="vanilla-${demo.slug}">Native JS</a></td>
+  <td><a href="./demo/react/${demo.slug}.html" class="gcp-css" data-testid="react-${demo.slug}">React</a></td>
+  <td><a href="./demo/vanilla/${demo.slug}.html" class="gcp-css" data-testid="vanilla-${demo.slug}">Native JS</a></td>
 </tr>`,
   )
   .join("");

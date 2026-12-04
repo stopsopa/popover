@@ -2,9 +2,9 @@ import "../../../../lib/popover.css";
 
 import Draggable from "../../Draggable.tsx";
 
-function Toolbar({ left }: { left: number }) {
+function Toolbar({ name, left }: { name: string; left: number }) {
   return (
-    <Draggable style={{ left, top: 70 }}>
+    <Draggable name={name} style={{ left, top: 70 }}>
       <span data-drag-handle>||||</span>
       <button interestfor="tip-b">
         <b>B</b>
@@ -22,8 +22,8 @@ function Toolbar({ left }: { left: number }) {
 export default function Toolbars() {
   return (
     <>
-      <Toolbar left={30} />
-      <Toolbar left={200} />
+      <Toolbar name="toolbar-1" left={30} />
+      <Toolbar name="toolbar-2" left={200} />
 
       <span popover="auto" id="tip-b" data-popover className="bottom">
         Bold

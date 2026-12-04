@@ -2,7 +2,9 @@
  * Registry of the demos: the order, titles and texts. One source for the homepage and for both
  * flavours of every demo (native JS: demo/vanilla/page.ts, React: demo/react/Page.tsx).
  *
- * The code of an example lives in two files with the same name:
+ * The code of an example lives in two files with the same name. In the native JS flavour examples
+ * without an inline <script> are "live": editing the code updates the example (demo/vanilla/page.ts).
+ *
  *   demo/vanilla/examples/<slug>/<name>.htm     plain html, injected to the page and shown as it is
  *   demo/react/examples/<slug>/<name>.tsx       React component, rendered and shown as it is
  */
@@ -57,10 +59,12 @@ export const demos: Demo[] = [
         code: false,
         text: `
 <p>
-  Choose a class, then <strong>drag the boxes</strong> towards the edges of the window: the popover follows its
+  Choose a class, then <strong>drag the boxes</strong> (a handle on each side, one can be covered by the popover) towards the edges of the window: the popover follows its
   anchor and flips when it would not fit. The left box works in press mode (a <code>&lt;button&gt;</code>, only
   "Close" closes it), the right one in hover mode (a <code>&lt;span&gt;</code>, handled by popover.js).
   Classes with the grey background (<code>cover-*</code> and <code>center</code>) put the popover over the anchor.
+  The texts in both popovers are editable: type (also <kbd>Enter</kbd>) to see how a popover of another size is
+  placed. Everything you set here is kept in the url.
 </p>`,
       },
       {

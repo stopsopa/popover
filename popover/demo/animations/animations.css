@@ -1,0 +1,313 @@
+/*
+  Look of the animations (./README.md): the icon in a cell, the preview popover, the classes of the svg scenes.
+  Loaded by ./preview.ts and ./gallery.ts.
+*/
+
+/* ---- the icon: top right corner of the cell with the name ---- */
+td.has-anim {
+  position: relative;
+  padding-right: 32px;
+}
+/* td.has-anim in the selectors: stronger than gcp-css.css, which styles every <button> of its scope */
+td.has-anim button.anim-icon.anim-icon {
+  all: unset;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #1a73e8;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, background 0.15s;
+}
+td.has-anim button.anim-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+td.has-anim button.anim-icon.anim-icon:is(:hover, :focus-visible, :active, [aria-pressed="true"]) {
+  opacity: 1;
+  background: #e8f0fe;
+  box-shadow: none;
+}
+/* the one which is playing */
+td.has-anim button.anim-icon.anim-icon[aria-pressed="true"] {
+  background: #1a73e8;
+  color: #fff;
+}
+td.has-anim button.anim-icon.anim-icon:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 1px;
+}
+
+/* ---- the preview: a manual popover glued to the right edge of the window, centered vertically ---- */
+.anim-preview {
+  /* [popover] is centered by default (inset: 0, margin: auto): keep the vertical part, pin it to the right */
+  inset: 0 0 0 auto;
+  margin: auto 0;
+  width: min(380px, 90vw);
+  box-sizing: border-box;
+  padding: 12px 14px 14px;
+  border: 1px solid #dadce0;
+  border-right: 0;
+  border-radius: 10px 0 0 10px;
+  background: #fff;
+  color: #3c4043;
+  box-shadow: -6px 6px 24px rgb(60 64 67 / 0.25);
+  font-size: 13px;
+  line-height: 1.4;
+
+  /* slides in from the edge */
+  opacity: 0;
+  translate: 24px 0;
+  transition:
+    opacity 0.2s,
+    translate 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+/*
+  dragged away from the edge (preview.ts sets left / top): placed by its top left corner, so it grows to the
+  right and down. Its bottom right corner resizes it
+*/
+.anim-preview.anim-moved {
+  inset: auto;
+  margin: 0;
+  border-right: 1px solid #dadce0;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgb(60 64 67 / 0.3);
+  resize: horizontal;
+  overflow: auto;
+  min-width: 240px;
+  max-width: 95vw;
+}
+.anim-preview:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .anim-preview:popover-open {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+.anim-preview header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+/* the grip + the title: what the preview is dragged by (touch-action: none comes from [data-drag-handle]) */
+.anim-preview .anim-handle {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: move;
+  user-select: none;
+  background: none;
+  padding: 0;
+  height: auto;
+}
+.anim-preview .anim-handle svg {
+  flex: none;
+  width: 10px;
+  height: 16px;
+  color: #9aa0a6;
+}
+.anim-preview button.anim-dock {
+  all: unset;
+  display: none;
+  padding: 0 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 24px;
+  color: #1a73e8;
+  cursor: pointer;
+}
+.anim-preview.anim-moved button.anim-dock {
+  display: block;
+}
+.anim-preview button.anim-dock:is(:hover, :focus-visible) {
+  background: #e8f0fe;
+}
+.anim-preview h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.anim-preview button.anim-close {
+  all: unset;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 18px;
+  line-height: 24px;
+  color: #5f6368;
+  cursor: pointer;
+}
+.anim-preview button.anim-close:is(:hover, :focus-visible) {
+  background: #f1f3f4;
+}
+.anim-preview p {
+  margin: 8px 0 0;
+}
+.anim-preview .anim-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.anim-preview .anim-speed input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  accent-color: #1a73e8;
+}
+.anim-preview .anim-speed output {
+  width: 3em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.anim-preview small {
+  display: block;
+  margin-top: 6px;
+  color: #80868b;
+}
+/* the row whose animation is playing */
+tr.anim-active > td {
+  background: #f1f6fe;
+}
+.anim-stage {
+  aspect-ratio: 320 / 220;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+}
+
+/* ---- the scenes ---- */
+svg.anim {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+}
+/* an element of the page: card, input, row */
+.anim .a-box {
+  fill: #fff;
+  stroke: #dadce0;
+}
+/* the invoker */
+.anim .a-btn {
+  fill: #1a73e8;
+}
+/* the floating thing */
+.anim .a-pop {
+  fill: #fff;
+  stroke: #1a73e8;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 2px 3px rgb(60 64 67 / 0.3));
+}
+/* dark variant of the floating thing (tooltip, toast) */
+.anim .a-pop-dark {
+  fill: #3c4043;
+  filter: drop-shadow(0 2px 3px rgb(60 64 67 / 0.3));
+}
+/* bars standing for text */
+.anim .a-line {
+  fill: #dadce0;
+}
+.anim .a-line-dark {
+  fill: #9aa0a6;
+}
+.anim .a-line-inv {
+  fill: #fff;
+  opacity: 0.85;
+}
+/* fills */
+.anim .a-accent {
+  fill: #1a73e8;
+}
+.anim .a-soft {
+  fill: #e8f0fe;
+}
+.anim .a-ok {
+  fill: #188038;
+}
+.anim .a-warn {
+  fill: #f9ab00;
+}
+.anim .a-danger {
+  fill: #d93025;
+}
+/* the page dimmed (::backdrop) */
+.anim .a-dim {
+  fill: #202124;
+  opacity: 0.4;
+}
+/* strokes: guides, arrows, outlines (fill: none) */
+.anim .a-stroke {
+  fill: none;
+  stroke: #1a73e8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anim .a-stroke-muted {
+  fill: none;
+  stroke: #9aa0a6;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anim .a-dashed {
+  stroke-dasharray: 4 3;
+}
+.anim .a-label {
+  font-size: 11px;
+  fill: #3c4043;
+  user-select: none;
+}
+.anim .a-label-inv {
+  fill: #fff;
+}
+.anim .a-label-muted {
+  fill: #80868b;
+}
+.anim .a-label-accent {
+  fill: #1a73e8;
+}
+.anim .a-label-small {
+  font-size: 9px;
+}
+.anim .a-mono {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.anim .a-cursor .a-arrow {
+  fill: #202124;
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.anim .a-cursor .a-ripple {
+  fill: #1a73e8;
+  opacity: 0;
+}
+
+/* ---- ./index.html: all animations on one page (development only) ---- */
+.anim-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.anim-gallery figure {
+  margin: 0;
+}
+.anim-gallery figcaption {
+  font-size: 13px;
+  margin-top: 4px;
+}

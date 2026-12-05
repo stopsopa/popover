@@ -3,14 +3,16 @@ import { createLocationStore } from "../queryparams/core/locationStore.ts";
 
 import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
 
+import { icon, preview } from "./animations/preview.ts";
 import { demos } from "./demos.ts";
 import { glossary, patterns, useCases } from "./useCases.ts";
-import { guideConfig, pageConfig } from "./urlState.ts";
+import { guideConfig, pageConfig, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
 
 /**
  * The guide page (../guide.html): tabs Glossary | UI components | Use cases, texts from ./useCases.ts.
- * In the url: the open tab (?t=1) and the flavour the demo links open (?f=react).
+ * In the url: the open tab (?t=1), the flavour the demo links open (?f=react), the animation playing in the
+ * preview of "UI components" and its speed (?an=toast&sp=0.4).
  */
 const store = createLocationStore(
   createQueryParams({ ...pageConfig, ...guideConfig }),
@@ -87,7 +89,7 @@ page.innerHTML = `
     <div class="guide gcp-css">
       <p>
         The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
-        these demos build them.
+        these demos build them. Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
       </p>
       <table class="compare">
         <thead>
@@ -98,7 +100,7 @@ page.innerHTML = `
             .map(
               (pattern) => `
           <tr>
-            <td><strong>${escape(pattern.name)}</strong></td>
+            <td class="has-anim"><strong>${escape(pattern.name)}</strong>${icon(pattern.name)}</td>
             <td>${pattern.aka.map(escape).join(", ")}</td>
             <td>${pattern.text}</td>
             <td>${pattern.how}</td>
@@ -129,6 +131,13 @@ page.innerHTML = `
 `;
 
 urlBar(page.querySelector<HTMLElement>("#url-bar")!);
+
+// the popover playing the animation of the pressed icon (./animations/README.md), its state in the url
+const renderPreview = preview({
+  get: () => store.getParams(),
+  set: (update) => store.setParams(update),
+  speed: SPEED,
+});
 
 /** a[data-to="slug/name"] (+ data-use) -> url of that tab of the demo in the chosen flavour */
 function links() {
@@ -163,7 +172,10 @@ tabsElement.addEventListener("vanilla-tabs:change", (event) => {
   const { parent, index } = (
     event as CustomEvent<{ parent: Element; index: number }>
   ).detail;
-  if (parent === tabsElement) store.setParam("tab", index);
+  // the preview belongs to the tab "UI components": leaving the tab closes it
+  if (parent === tabsElement) {
+    store.setParams(index === 1 ? { tab: index } : { tab: index, anim: "" });
+  }
 });
 
 page.querySelector(".guide-flavour")!.addEventListener("change", (event) => {
@@ -179,6 +191,7 @@ function render() {
   )!.checked = true;
   vanillaTabs.activeByIndex(tabsElement, openTab());
   links();
+  renderPreview();
 }
 
 vanillaTabs.autoenable();

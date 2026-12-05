@@ -14,6 +14,10 @@
  *                   Two keys: the two flavours show different code, each page restores its own.
  *   ?u2=... ?v2=... code of "Use it in your project" of example 2 edited: native JS (u), React (v)
  *   ?f=react        guide page (guide.html): flavour of the demo links           (demo/guide.ts)
+ *   ?an=toast       ... the animation playing in the preview of "UI components"  (demo/animations/preview.ts)
+ *   ?sp=0.4         ... and the speed of the animations: 0.2, 0.4 ... 6 (1 = normal, default 5)
+ *   ?ap=40.120      ... and where that preview was dragged to: left.top of its top left corner (none: docked
+ *                   to the right edge of the window)
  *   ?s2=1           example 2 shows its variant (the checkbox above it, Example.variant in demos.ts)
  *   ?k2=left,3000   values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
  */
@@ -60,7 +64,43 @@ export const guideConfig = {
     decode: (value: string) =>
       value === "react" ? ("react" as const) : ("vanilla" as const),
   },
+  // slug of the animation open in the preview, "" = closed
+  anim: {
+    default: "",
+    key: "an",
+    encode: (value: string) => value,
+    decode: (value: string) => (/^[a-z0-9-]+$/.test(value) ? value : ""),
+  },
+  speed: {
+    default: 5 as number, // SPEED.initial (declared below)
+    key: "sp",
+    encode: (value: number) => String(value),
+    decode: (value: string) => clampSpeed(Number(value)),
+  },
+  // top left corner of the preview after it was dragged, null = docked to the right edge
+  pos: {
+    default: null as [number, number] | null,
+    key: "ap",
+    encode: (value: [number, number] | null) => (value ? value.join(".") : ""),
+    decode: (value: string) => {
+      const match = /^(-?\d+)\.(-?\d+)$/.exec(value);
+      return match
+        ? ([Number(match[1]), Number(match[2])] as [number, number])
+        : null;
+    },
+  },
 };
+
+/** speeds of the animations: 0.2, 0.4 ... 1 ... 6. initial: what a visitor starts with (guideConfig.speed) */
+export const SPEED = { min: 0.2, max: 6, step: 0.2, initial: 5 };
+
+export function clampSpeed(value: number) {
+  if (!Number.isFinite(value)) return SPEED.initial;
+  const steps = Math.round(value / SPEED.step);
+  return Number(
+    Math.min(SPEED.max, Math.max(SPEED.min, steps * SPEED.step)).toFixed(1),
+  );
+}
 
 export const playgroundConfig = {
   position: {

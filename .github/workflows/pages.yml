@@ -5,7 +5,9 @@ name: pages
 #
 # One time setup: repository Settings -> Pages -> Source: "GitHub Actions"
 #
-# Locally all the steps below run in one go: xx build  (npm run build in popover/)
+# Locally all the steps below run in one go: xx build  (pnpm run build in popover/)
+#
+# Package manager: pnpm (version from "packageManager" in popover/package.json), never npm
 
 on:
   push:
@@ -32,34 +34,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: popover/package.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: popover/package-lock.json
+          cache: pnpm
+          cache-dependency-path: popover/pnpm-lock.yaml
 
       - name: install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       # popover/skills/popover/*.js and *.d.ts are committed (the skill is installed straight from the repository):
       # fail when somebody changed a .ts file of the skill and did not commit what it generates
       - name: committed files of the skill are up to date (.js, .d.ts)
-        run: npm run transpile:check
+        run: pnpm run transpile:check
 
       - name: transpile (skill .js + .d.ts, glue of the native JS demo pages)
-        run: npm run transpile
+        run: pnpm run transpile
 
       - name: typecheck
-        run: npm run typecheck
+        run: pnpm run typecheck
 
       - name: lint
-        run: npm run lint
+        run: pnpm run lint
 
       - name: vite build (homepage + React demos)
-        run: npm run build:vite
+        run: pnpm run build:vite
 
       - name: assemble (copy skill + native JS demos to dist/)
-        run: npm run assemble
+        run: pnpm run assemble
 
       # dist/ without what the pages don't need: sources and docs of the skill, source maps, dotfiles
       - name: clean before artifact

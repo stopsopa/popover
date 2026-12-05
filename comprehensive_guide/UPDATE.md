@@ -36,7 +36,7 @@ A [tag](https://github.com/stopsopa/popover/tags) lets users install an exact ve
 - There is nothing to re-publish. skills.sh does not hold a copy of the skill to replace - [GitHub](https://github.com/stopsopa/popover) is the source of truth.
 - Every new `npx skills add stopsopa/popover` clones the repo at that moment, so it gets the newest commit right away.
 - The [page on skills.sh](https://www.skills.sh/stopsopa/popover/popover) shows content taken from the GitHub repo. It may lag behind a little; the docs do not say how often it refreshes. The install counter is not reset.
-- The "version" of a skill is simply the **[git commit](https://github.com/stopsopa/popover/commits/main)**. `metadata.version` in [`SKILL.md`](https://github.com/stopsopa/popover/blob/main/skills/popover/SKILL.md) is only a label for humans - bump it if you like, but the CLI ignores it.
+- The "version" of a skill is simply the **[git commit](https://github.com/stopsopa/popover/commits/main)**. `metadata.version` in [`SKILL.md`](https://github.com/stopsopa/popover/blob/main/popover/skills/popover/SKILL.md) is only a label for humans - bump it if you like, but the CLI ignores it.
 - Don't rename the skill folder or `name:` in an update. For the CLI and skills.sh that is a different skill (new page, counter from zero, users' updates stop working).
 
 ---

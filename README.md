@@ -15,7 +15,7 @@ positioning**: no positioning library, no z-index, no JavaScript math. It is two
 Links:
 
 - Demo: https://stopsopa.github.io/popover/
-- The skill (all its files): [skills/popover/](skills/popover/), instructions in [SKILL.md](skills/popover/SKILL.md)
+- The skill (all its files): [popover/skills/popover/](popover/skills/popover/), instructions in [SKILL.md](popover/skills/popover/SKILL.md)
 - skills.sh: https://www.skills.sh/stopsopa/popover
 - Dev notes: [DEV.md](DEV.md), the demo project: [popover/README.md](popover/README.md)
 

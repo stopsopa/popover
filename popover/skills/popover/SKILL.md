@@ -334,7 +334,7 @@ clearly and at once:
 
 - which file and what exactly to change (a diff or the new code),
 - why: the use case and how to reproduce the problem,
-- where: https://github.com/stopsopa/popover, `skills/popover/`. Edit the `.ts`, never the generated `.js` / `.d.ts`
+- where: https://github.com/stopsopa/popover, `popover/skills/popover/`. Edit the `.ts`, never the generated `.js` / `.d.ts`
   (`npm run transpile` in `popover/` regenerates them).
 
 Patching the local copy to unblock the work is fine, as long as it is announced this way.

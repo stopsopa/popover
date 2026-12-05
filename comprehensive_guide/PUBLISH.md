@@ -16,7 +16,7 @@ There is **no "publish" command, no account and no form** (see the [official FAQ
 
 In your repo create `skills/<skill-name>/SKILL.md` (or let the CLI make a template: [`npx skills init <skill-name>`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)). Full authoring guide: [creating-skills.md](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md).
 
-This repo ([browse on GitHub](https://github.com/stopsopa/popover/tree/main/skills/popover)):
+This repo ([browse on GitHub](https://github.com/stopsopa/popover/tree/main/popover/skills/popover)):
 
 ```
 skills/
@@ -25,7 +25,7 @@ skills/
     popover.css
 ```
 
-Minimum content of `SKILL.md` (real one: [SKILL.md](https://github.com/stopsopa/popover/blob/main/skills/popover/SKILL.md)):
+Minimum content of `SKILL.md` (real one: [SKILL.md](https://github.com/stopsopa/popover/blob/main/popover/skills/popover/SKILL.md)):
 
 ```md
 ---

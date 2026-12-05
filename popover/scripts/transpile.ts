@@ -10,7 +10,6 @@
  *
  *   skills/popover/   x.js + x.d.ts, COMMITTED: the skill is installed straight from the repository
  *                         (npx skills add ...), its files have to be usable without any build step.
- *                         (skills/ is a symlink to ../skills)
  *   demo/, demo/vanilla/  x.js only, gitignored: glue of the native JS demo pages
  */
 import fs from "node:fs";
@@ -83,7 +82,6 @@ function declarations(): boolean {
   });
 
   const result = program.emit(undefined, (fileName, text) => {
-    // the compiler gives the real path (../skills/...): name it as the source, through the symlink
     const file = path.join(skill, path.basename(fileName));
     output.set(file, header(file.replace(/\.d\.ts$/, ".ts")) + text);
   });

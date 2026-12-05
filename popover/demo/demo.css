@@ -138,6 +138,57 @@ kbd {
   font-size: 17px;
   margin-top: 28px;
 }
+/* homepage: "Start here" block pointing to the guide (cards: demo/home.ts) */
+.home .start-here {
+  margin: 16px 0 24px;
+  padding: 16px 18px 18px;
+  border: 1px solid #c6dafc;
+  border-radius: 8px;
+  background: #f4f8fe;
+}
+.home .start-here h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.home .start-here > p {
+  margin: 0 0 14px;
+}
+.start-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.start-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.start-card:hover,
+.start-card:focus-visible {
+  border-color: #1a73e8;
+  box-shadow: 0 1px 6px rgb(26 115 232 / 25%);
+  outline: none;
+}
+.start-card strong {
+  color: #1a73e8;
+  font-size: 16px;
+}
+.start-card small {
+  color: #5f6368;
+}
+.start-card span {
+  margin-top: 4px;
+  font-size: 14px;
+}
 
 /* ── pieces used by the examples ── */
 

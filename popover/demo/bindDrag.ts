@@ -1,11 +1,11 @@
 import { createQueryParams } from "../queryparams/core/queryParams.ts";
 import { createLocationStore } from "../queryparams/core/locationStore.ts";
 
-import drag, { getStyle } from "./drag/drag.js";
+import drag, { getStyle } from "./drag.ts";
 import { dragConfig } from "./urlState.ts";
 
 /**
- * Only for the demo pages (drag.js): the box has to be position: absolute.
+ * Only for the demo pages (drag.ts): the box has to be position: absolute. Mouse, touch and pen.
  * It is dragged by any of its [data-drag-handle] elements, or by itself when there is none.
  *
  * data-drag="name": the position is kept in the url (?d=name.130.100), written when the box is
@@ -31,7 +31,7 @@ export function dragBox(box: HTMLElement) {
     box.style.left = `${x}px`;
     box.style.top = `${y}px`;
     // box -> url, once: when it is dropped
-    if (type === "mouseup" && box.dataset.drag) {
+    if (type === "end" && box.dataset.drag) {
       store.setParam("boxes", { ...store.getParams().boxes, [box.dataset.drag]: [x, y] });
     }
   };

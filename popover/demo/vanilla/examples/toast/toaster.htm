@@ -4,7 +4,12 @@
   a toaster with its own defaults (any number of them on a page). Attributes: position, timeout, intent,
   max-toasts. Property .defaults: any option of show(), wins over the attributes
 -->
-<popover-toaster id="toa-mine" position="bottom-left" timeout="8000" max-toasts="3"></popover-toaster>
+<popover-toaster
+  id="toa-mine"
+  position="bottom-left"
+  timeout="8000"
+  max-toasts="3"
+></popover-toaster>
 
 <button id="toa-mine-show">toaster.show()</button>
 <button id="toa-global">change defaults of all toasters</button>
@@ -23,6 +28,9 @@
   // the module defaults: below the settings of every toaster (built in: top-right, 5000 ms, intent "none")
   document.getElementById("toa-global").addEventListener("click", () => {
     defaults.intent = "primary";
-    toaster.show({ message: 'defaults.intent = "primary": used by every toaster which does not set its own' });
+    toaster.show({
+      message:
+        'defaults.intent = "primary": used by every toaster which does not set its own',
+    });
   });
 </script>

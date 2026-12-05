@@ -172,6 +172,8 @@ kbd {
     6px 6px #f1f3f4;
 }
 [data-drag-handle] {
+  /* touch screens: the finger drags the box instead of scrolling the page */
+  touch-action: none;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
@@ -359,4 +361,11 @@ a.broken {
   min-width: 70px;
   font-weight: 500;
   color: #3c4043;
+}
+
+/* touch screens: grips wide enough for a finger */
+@media (pointer: coarse) {
+  [data-drag-handle]:empty {
+    width: 28px;
+  }
 }

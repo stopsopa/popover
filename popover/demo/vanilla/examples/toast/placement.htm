@@ -1,26 +1,16 @@
 <link rel="stylesheet" href="../../skills/popover-api/toast.css" />
 
-<div class="gcp-css toa-controls">
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-top-left" value="top-left" /><label for="toa-pos-top-left">top-left</label></div>
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-top" value="top" /><label for="toa-pos-top">top</label></div>
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-top-right" value="top-right" checked /><label for="toa-pos-top-right">top-right</label></div>
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-bottom-left" value="bottom-left" /><label for="toa-pos-bottom-left">bottom-left</label></div>
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-bottom" value="bottom" /><label for="toa-pos-bottom">bottom</label></div>
-  <div class="radio-wrapper"><input type="radio" name="toa-pos" id="toa-pos-bottom-right" value="bottom-right" /><label for="toa-pos-bottom-right">bottom-right</label></div>
-  <div class="input-wrapper">
-    <input type="number" id="toa-timeout" value="5000" step="1000" min="0" placeholder=" " />
-    <label for="toa-timeout">timeout (ms, 0: never)</label>
-  </div>
-</div>
 <button id="toa-place">show()</button>
 
 <script type="module">
   import { show } from "../../skills/popover-api/toast.js";
 
-  // per toast: position and timeout win over the defaults of the toaster
+  // per toast: position and timeout win over the defaults of the toaster (the radios above write them here)
   document.getElementById("toa-place").addEventListener("click", () => {
-    const position = document.querySelector("[name=toa-pos]:checked").value;
-    const timeout = Number(document.getElementById("toa-timeout").value);
-    show({ message: `${position}, ${timeout ? `${timeout} ms` : "until dismissed"}`, position, timeout });
+    show({
+      message: "Placed by its options",
+      position: knob("position"),
+      timeout: knob("timeout"),
+    });
   });
 </script>

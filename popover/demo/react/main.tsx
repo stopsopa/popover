@@ -68,7 +68,7 @@ const examples = await Promise.all(
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ToasterContextProvider position="top-right">
+    <ToasterContextProvider position="top-right" theme="light">
       <Page demo={demo} examples={examples} />
     </ToasterContextProvider>
   </StrictMode>,

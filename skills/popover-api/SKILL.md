@@ -5,7 +5,7 @@ license: GPL-2.0-only
 metadata:
   author: stopsopa
   version: "1.2"
-  website: https://github.com/stopsopa/skill-popover-api
+  website: https://github.com/stopsopa/popover
 ---
 
 <files>
@@ -280,6 +280,8 @@ There is nothing to call and no class to add, it binds itself with event delegat
 In React (any bundler): `import "./popover.css"; import "./popover.js";` once in the entry file.
 
 Prefer the native `interestfor` for hover on `<button>` and `<a href>` (it also reacts to keyboard focus), use `data-popover-hover` for other elements.
+Hover menus of any depth work: put each submenu inside of its row (`<li popovertarget data-popover-hover>` + `<ul popover>` inside),
+moving from a row into its submenu, any level deep, keeps all the levels above open.
 
 When the popover is opened from your own code, pass the anchor so the classes of popover.css have something to position against:
 
@@ -317,8 +319,14 @@ Look of the snackbar of the Google Cloud console, API of the Toaster of Blueprin
 
 Options: `message`, `html`, `intent` ("none" | "primary" | "success" | "warning" | "danger"), `icon`, `action`
 (one or an array of `{ text, onClick, dismiss }`), `timeout` (ms, 0: never), `position` ("top-left" | "top" |
-"top-right" | "bottom-left" | "bottom" | "bottom-right"), `closeButton`, `pauseOnHover`, `onDismiss(expired)`,
-`onRemove()`, `key`, `className`.
+"top-right" | "bottom-left" | "bottom" | "bottom-right"), `theme`, `colors`, `closeButton`, `pauseOnHover`,
+`onDismiss(expired)`, `onRemove()`, `key`, `className`.
+
+Colors: `theme` "light" (default), "dark", "auto" (light or dark as the system), "tinted" (background in the color
+of the intent), "accent" (a stripe of that color), "brand" (filled blue), or your own:
+`.toast[data-theme="mine"] { --toast-background: ...; --toast-color: ...; --toast-action: ...; }` + `theme: "mine"`.
+`colors` sets single ones over the theme: `{ background, color, border, action, hover, primary, success, warning,
+danger, accent }` (the custom properties `--toast-<name>`). Both are settings like the others (below).
 
 Where the settings come from, the first one which gives it wins:
 
@@ -326,7 +334,7 @@ Where the settings come from, the first one which gives it wins:
 2. the toaster: `<popover-toaster position="bottom-left" timeout="8000" max-toasts="3">` (its `.defaults`
    property: any option), or the props of `<ToasterContextProvider>`
 3. `defaults` exported by toast.js: every toaster of the page
-4. built in: position "top-right", timeout 5000, intent "none", close button, pause on hover
+4. built in: position "top-right", timeout 5000, theme "light", intent "none", close button, pause on hover
 
 The module functions use `<popover-toaster default>` of the page or one they create. Other toasters: call their
 methods (`element.show()`, `.dismiss(key)`, `.clear()`, `.getToasts()`).
@@ -341,7 +349,12 @@ import {
 } from "./ToasterContextProvider.tsx";
 
 createRoot(root).render(
-  <ToasterContextProvider position="top-right" timeout={5000} maxToasts={5}>
+  <ToasterContextProvider
+    position="top-right"
+    timeout={5000}
+    maxToasts={5}
+    theme="dark"
+  >
     <App />
   </ToasterContextProvider>,
 );

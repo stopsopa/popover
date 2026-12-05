@@ -281,7 +281,7 @@ for (const [i, example] of demo.examples.entries()) {
     i + 1,
   );
 
-  // the radios above the example: values written into its code, kept in the url (?k2=left~3000)
+  // the radios above the example: values written into its code, kept in the url (?k2=left,3000)
   const knobStore = createLocationStore(
     createQueryParams(knobsConfig, codeKey),
     i + 1,

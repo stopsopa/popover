@@ -15,7 +15,7 @@
  *   ?u2=... ?v2=... code of "Use it in your project" of example 2 edited: native JS (u), React (v)
  *   ?f=react        guide page (guide.html): flavour of the demo links           (demo/guide.ts)
  *   ?s2=1           example 2 shows its variant (the checkbox above it, Example.variant in demos.ts)
- *   ?k2=left~3000   values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
+ *   ?k2=left,3000   values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
  */
 export const positions = [
   ["topleft", "top-left", "top", "top-right", "topright"],
@@ -112,7 +112,7 @@ export const dragConfig = {
     encode: (value: Boxes) =>
       Object.entries(value)
         .map(([name, [left, top]]) => `${name}.${left}.${top}`)
-        .join("~"),
+        .join(","),
     decode: (value: string) => {
       const boxes: Boxes = {};
       for (const part of value.split("~")) {
@@ -163,7 +163,7 @@ export const variantConfig = {
   },
 };
 
-/** radios of an example with knobs (Example.knobs, ./knobs.ts): k1, k2 ... values joined with ~ */
+/** radios of an example with knobs (Example.knobs, ./knobs.ts): k1, k2 ... values joined with , */
 export const knobsConfig = {
   knobs: {
     default: "",

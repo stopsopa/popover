@@ -12,7 +12,10 @@
 
   document.querySelectorAll("[data-intent]").forEach((button) => {
     button.addEventListener("click", () => {
-      show({ message: `Intent: ${button.dataset.intent}`, intent: button.dataset.intent });
+      show({
+        message: `Intent: ${button.dataset.intent}`,
+        intent: button.dataset.intent,
+      });
     });
   });
 

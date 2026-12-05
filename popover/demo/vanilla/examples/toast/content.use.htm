@@ -16,7 +16,9 @@
 
     const node = document.createElement("div");
     node.innerHTML = `Session expires soon <button>Extend</button>`;
-    node.querySelector("button").addEventListener("click", () => console.log("extend"));
+    node
+      .querySelector("button")
+      .addEventListener("click", () => console.log("extend"));
     show({ message: node, intent: "warning", timeout: 0 });
   });
 </script>

@@ -4,6 +4,7 @@ import "../../../../skills/popover-api/popover.css";
 import "../../../../skills/popover-api/popover.ts"; // popovertarget + data-popover-hover on <li>
 import "interestfor"; // polyfill: always load it, where interestfor is native it does nothing
 import "../../../menu.css";
+import { useKnobs } from "../../knobs.tsx";
 
 type Item = { label: string; items?: Item[] };
 type Top = { label: string; items?: Item[]; align: "left" | "right" };
@@ -90,6 +91,7 @@ function List({
 }
 
 export default function Menubar() {
+  const knob = useKnobs();
   // a click on a link closes the whole branch: the top level dropdown it is in
   const onClick = (e: MouseEvent<HTMLElement>) => {
     const target = e.target as Element;
@@ -128,7 +130,8 @@ export default function Menubar() {
               id={id}
               items={items}
               className={align === "left" ? "bottom-left" : "bottom-right"}
-              side={align === "left" ? "right-top" : "left-top"}
+              // right-top / left-top: the side of the submenus and of the arrows of their rows (demo/menu.css)
+              side={align === "left" ? `${knob("side")}-top` : "left-top"}
             />,
           ];
         })}

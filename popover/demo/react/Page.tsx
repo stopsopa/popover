@@ -46,7 +46,7 @@ const { useQueryParams: useCode } = createUseQueryParams(
   codeKey,
 );
 
-// radios of an example with knobs: ?k2=left~3000
+// radios of an example with knobs: ?k2=left,3000
 const { useQueryParams: useKnobParams } = createUseQueryParams(
   knobsConfig,
   codeKey,

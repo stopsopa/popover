@@ -15,5 +15,6 @@ export const KnobsContext = createContext<KnobValues>({});
 
 export function useKnobs() {
   const values = useContext(KnobsContext);
-  return <T extends string | number = string>(name: string): T => values[name] as T;
+  return <T extends string | number | boolean = string>(name: string): T =>
+    values[name] as T;
 }

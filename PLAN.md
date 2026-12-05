@@ -7,7 +7,7 @@ Live: https://stopsopa.github.io/popover/ - repository: https://github.com/stops
 Two products in one repository:
 
 1. **The skill `popover`** (`popover/skills/popover/`): teaches a coding agent to build tooltips, dropdowns, menus,
-   toasts with the native Popover API and CSS anchor positioning. Its core is one stylesheet, `popover.css`
+   toasts, modals with the native Popover API and CSS anchor positioning. Its core is one stylesheet, `popover.css`
    (`data-popover` + a class like `bottom-left`), plus optional helpers.
 2. **The demo site** (`popover/`): every feature of those APIs and of the skill, step by step, each example in
    two flavours: **native JS** (plain html, no bundler) and **React**. It is the proof that the skill works and
@@ -43,7 +43,8 @@ popover/                  THE PROJECT (vite, node >= 24)
   guide.html              guide: glossary / UI components / use cases (demo/guide.ts)
   gcp-css.css             look of forms and buttons of the frame (https://github.com/stopsopa/gcp-css)
   skills/popover/         THE SKILL: SKILL.md, popover.css, popover.ts, toast.ts, toast.css,
-                          ToasterContextProvider.tsx, popover-react.d.ts (+ generated .js, .d.ts)
+                          ToasterContextProvider.tsx, modal.ts, PopoverModal.tsx, popover-react.d.ts
+                          (+ generated .js, .d.ts)
   queryparams/            url state library (https://github.com/stopsopa/queryParams), copied
   scripts/transpile.ts    .ts -> .js next to the source, file by file, no bundling
   scripts/assemble.ts     copies to dist/ what Vite does not build
@@ -124,8 +125,8 @@ guide (guide.html)                      tabs, flavour of the links chosen with r
                   rows, range: speed)
   Use cases       a situation -> the solution, each step a link to the exact example
 
-demo page (demo/<flavour>/<slug>.html)  10 demos: positions, declarative, hover, tooltips, anchors,
-                                        styling, anchor, methods, toast, menu
+demo page (demo/<flavour>/<slug>.html)  11 demos: positions, declarative, hover, tooltips, anchors,
+                                        styling, anchor, methods, toast, menu, modal
   url bar (the current url + copy)
   title, flavour, link "the same in React / native JS" (carries the whole state)
   tabs: About | 1. example | 2. example ...
@@ -148,7 +149,7 @@ same thing as components.
 | Edited code     | kept in the url, compressed. "reset the code" removes it                                                                                                                                             | `urlState.ts` (`h` `x` `u` `v`)                |
 | Use it          | second editor: the minimal version for the user's project, with what to load / import                                                                                                                | `<name>.use.htm`, `<name>.use.tsx`             |
 | Variant         | a checkbox swaps the whole file: `<name>.<variant>.htm` / `.tsx`                                                                                                                                     | `Example.variant`                              |
-| Knobs           | radios write values into the code: `{{name}}` in html, `knob("name")` in JS / TSX. The code shown always has the chosen values; native JS runs exactly that code, React reads them with `useKnobs()` | `Example.knobs`, `knobs.ts`, `react/knobs.tsx` |
+| Knobs           | radios (text, number, boolean) write values into the code: `{{name}}` in html, `knob("name")` in JS / TSX. The code shown always has the chosen values; native JS runs exactly that code, React reads them with `useKnobs()` | `Example.knobs`, `knobs.ts`, `react/knobs.tsx` |
 | Draggable boxes | `data-drag="name"` + `[data-drag-handle]` / `<Draggable name>`: to show flipping at the edges. Demo only, not part of the solution                                                                   | `drag.ts`, `bindDrag.ts`                       |
 | Height          | room for absolutely positioned boxes                                                                                                                                                                 | `Example.height`                               |
 | No code         | the example shows its code itself (the grid of positions)                                                                                                                                            | `Example.code: false`                          |
@@ -160,7 +161,7 @@ settings), so reload, back / forward and sharing a link restore the exact state,
 ## 7. Rules when changing the demos
 
 1. **A new example**: an entry in `demos.ts` + four files with the same name: `.htm`, `.tsx`, `.use.htm`,
-   `.use.tsx`. Same ids and texts in both flavours; ids prefixed per demo (`men-`, `toa-`, `anc-` ...), unique
+   `.use.tsx`. Same ids and texts in both flavours; ids prefixed per demo (`men-`, `toa-`, `anc-`, `mod-` ...), unique
    on the page (all examples of a page are in the DOM at once).
 2. **The guide follows**: every new example / feature / use case gets its entry in `useCases.ts`. A link to an
    example which does not exist is shown red and struck through on the guide: check it.
@@ -184,6 +185,8 @@ settings), so reload, back / forward and sharing a link restore the exact state,
 | `popover.ts`                 | `popovertarget` on any element, `data-popover-hover` (nested levels stay open)     |
 | `toast.ts` + `toast.css`     | `<popover-toaster>`, `show()` -> instance; themes, positions, 3 levels of defaults |
 | `ToasterContextProvider.tsx` | React provider + `useToaster()`                                                    |
+| `modal.ts`                   | `<popover-modal>`: backdrop, Esc, width, animations, slots. Look in its shadow DOM |
+| `PopoverModal.tsx`           | React `<Modal>`: renders `<popover-modal>`, attribute = prop                       |
 | `popover-react.d.ts`         | types of the attributes for React + TypeScript                                     |
 
 Install: `npx skills add stopsopa/popover`. Details for users of the skill are in `SKILL.md`, not here.

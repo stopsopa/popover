@@ -1,0 +1,36 @@
+<button id="mod-ev-show">Open from code</button>
+<pre id="mod-ev-log">events:</pre>
+
+<popover-modal class="gcp-css" id="mod-ev" header="Edit profile" width="420px" light-dismiss>
+  <label>
+    <input type="checkbox" id="mod-ev-dirty" />
+    unsaved changes: Esc, × and the backdrop are refused
+  </label>
+
+  <button slot="footer" class="secondary" id="mod-ev-close">Close from code</button>
+</popover-modal>
+
+<script type="module">
+  import "../../skills/popover/modal.js";
+
+  const modal = document.getElementById("mod-ev");
+  const dirty = document.getElementById("mod-ev-dirty");
+  const log = document.getElementById("mod-ev-log");
+
+  // methods: show(), close(), toggle(). Property: modal.open
+  document.getElementById("mod-ev-show").addEventListener("click", () => modal.show());
+
+  // close() does not ask: no "close" event
+  document.getElementById("mod-ev-close").addEventListener("click", () => modal.close());
+
+  // Esc, × and the backdrop ask first. reason: "escape" | "close-button" | "backdrop"
+  modal.addEventListener("close", (event) => {
+    log.textContent += `\nclose: ${event.detail.reason}${dirty.checked ? " (refused)" : ""}`;
+    if (dirty.checked) event.preventDefault(); // stays open
+  });
+
+  // native event of every popover: after it opened / closed, whatever did it
+  modal.addEventListener("toggle", (event) => {
+    log.textContent += `\ntoggle: ${event.newState}`;
+  });
+</script>

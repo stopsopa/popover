@@ -396,3 +396,8 @@ a.broken {
     width: 28px;
   }
 }
+
+/* <popover-modal> (skills/popover/modal.js): its content stays out of the page until the element is defined */
+popover-modal:not(:defined) {
+  display: none;
+}

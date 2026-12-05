@@ -1,0 +1,27 @@
+<!-- once per page: popover.css (for the dropdown) and modal.js from the popover skill, copied to ./popover/ -->
+<link rel="stylesheet" href="./popover/popover.css" />
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="edit">Edit</button>
+
+<popover-modal id="edit" header="Edit the file">
+  <!-- popovers inside work as everywhere -->
+  <button popovertarget="actions">More actions</button>
+  <div id="actions" popover data-popover class="bottom-left">...</div>
+
+  <!-- opens the second modal above this one -->
+  <button slot="footer" popovertarget="confirm">Delete ...</button>
+</popover-modal>
+
+<!-- put it after the first one, not inside of it. Esc closes the one opened last -->
+<popover-modal id="confirm" header="Are you sure?" width="320px">
+  <button slot="footer" popovertarget="confirm" popovertargetaction="hide">No</button>
+  <button slot="footer" id="yes">Yes</button>
+</popover-modal>
+
+<script type="module">
+  document.getElementById("yes").addEventListener("click", () => {
+    document.getElementById("confirm").close();
+    document.getElementById("edit").close();
+  });
+</script>

@@ -1,0 +1,20 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="terms">Terms of service</button>
+
+<!-- nothing to set: content higher than the window scrolls, header and footer stay in place -->
+<popover-modal id="terms" header="Terms of service">
+  <p>A very long text ...</p>
+
+  <button slot="footer" popovertarget="terms" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>
+
+<style>
+  /* optional: the space around the content (default 16px 24px) */
+  #terms {
+    --modal-padding: 24px;
+  }
+</style>

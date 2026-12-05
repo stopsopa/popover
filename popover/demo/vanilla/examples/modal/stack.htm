@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="../../skills/popover/popover.css" />
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<button popovertarget="mod-first">Open the modal</button>
+
+<popover-modal class="gcp-css" id="mod-first" header="Edit the file">
+  <!-- a popover inside of a modal: positioned by popover.css, Esc closes it before the modal -->
+  <button popovertarget="mod-menu">More actions</button>
+  <div id="mod-menu" popover data-popover class="bottom-left">
+    A dropdown inside of the modal
+  </div>
+
+  <!-- a modal opened from a modal: above it -->
+  <button slot="footer" class="secondary" popovertarget="mod-second">Delete ...</button>
+  <button slot="footer" class="secondary" popovertarget="mod-first" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>
+
+<popover-modal
+  class="gcp-css"
+  id="mod-second"
+  header="Are you sure?"
+  width="320px"
+  animation="slide-down"
+>
+  <p>Esc closes only this one.</p>
+
+  <button slot="footer" class="secondary" popovertarget="mod-second" popovertargetaction="hide">
+    No
+  </button>
+  <button slot="footer" class="secondary" popovertarget="mod-second" popovertargetaction="hide">
+    Yes
+  </button>
+</popover-modal>

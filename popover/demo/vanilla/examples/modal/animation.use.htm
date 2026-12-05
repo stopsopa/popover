@@ -1,0 +1,16 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="my-modal">Open the modal</button>
+
+<!-- animation: none (default), scale, fade, slide-up, slide-down -->
+<popover-modal id="my-modal" header="Hello" animation="slide-up">
+  Content
+</popover-modal>
+
+<style>
+  /* optional: how long it takes (default 0.25s), for one modal or for all */
+  popover-modal {
+    --modal-duration: 0.4s;
+  }
+</style>

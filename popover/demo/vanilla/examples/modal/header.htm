@@ -1,0 +1,17 @@
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<button popovertarget="mod-header">Open the modal</button>
+
+<popover-modal class="gcp-css" id="mod-header" width="400px" close-button="{{close}}">
+  <!-- markup instead of the header="text" attribute -->
+  <span slot="header">
+    🛡️ <em>A very long title</em> which wraps to the next lines and leaves the
+    place of the × button on the right alone
+  </span>
+
+  <p>close-button="{{close}}"</p>
+
+  <button slot="footer" class="secondary" popovertarget="mod-header" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>

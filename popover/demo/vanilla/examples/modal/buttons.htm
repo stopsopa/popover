@@ -1,0 +1,24 @@
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<button popovertarget="mod-buttons">Open the modal</button>
+
+<popover-modal
+  class="gcp-css"
+  id="mod-buttons"
+  header="Import contacts"
+  buttons="{{buttons}}"
+>
+  <p>
+    buttons="{{buttons}}". Everything with slot="footer" goes to the footer, in
+    the order written.
+  </p>
+
+  <span slot="footer">Step 2 of 3</span>
+  <!-- one element = one group: "between" puts the text on the left and the group on the right -->
+  <span slot="footer">
+    <!-- no popovertarget: this button does not close the modal -->
+    <button class="secondary">Back</button>
+    <button class="secondary" popovertarget="mod-buttons" popovertargetaction="hide">Cancel</button>
+    <button class="secondary" popovertarget="mod-buttons" popovertargetaction="hide">Next</button>
+  </span>
+</popover-modal>

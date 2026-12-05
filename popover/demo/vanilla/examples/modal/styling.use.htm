@@ -1,0 +1,31 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/. No stylesheet to load -->
+<script type="module" src="./popover/modal.js"></script>
+
+<style>
+  /* all modals of the page. One modal: #my-modal { ... } */
+  :root {
+    --modal-background: #fff;
+    --modal-color: #202124;
+    --modal-border: #dadce0;
+    --modal-radius: 8px;
+    --modal-shadow: 0 24px 38px 3px rgb(0 0 0 / 0.14);
+    --modal-padding: 16px 24px; /* around the content */
+    --modal-width: 500px; /* default of the width attribute */
+    --modal-margin: 24px; /* kept free around the modal */
+    --modal-backdrop: rgb(32 33 36 / 0.5);
+    --modal-blur: 3px; /* 0px: no blur */
+    --modal-duration: 0.25s;
+  }
+
+  /* what the properties do not cover: parts - dialog, header, close, body, footer, backdrop */
+  popover-modal::part(header) {
+    font-size: 20px;
+  }
+  popover-modal::part(footer) {
+    background: #f8f9fa;
+  }
+</style>
+
+<button popovertarget="my-modal">Open the modal</button>
+
+<popover-modal id="my-modal" header="Styled">Content</popover-modal>

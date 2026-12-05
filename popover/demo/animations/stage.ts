@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 
+import { fadeMarks } from "./kit.ts";
 import { HEIGHT, WIDTH, type Animation } from "./types.ts";
 
 export type Mounted = {
@@ -37,6 +38,8 @@ export function mount(
         ...svg.querySelectorAll<T>(selector),
       ],
     });
+    // the marks left by the presses (kit.ts click()) fade out
+    fadeMarks(tl);
   }, svg);
 
   return {

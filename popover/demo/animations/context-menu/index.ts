@@ -71,7 +71,8 @@ export default {
   `,
   play({ tl, gsap, $, $$ }) {
     const pointer = $(".a-cursor");
-    const ripple = $(".a-ripple");
+    // the colour of a press (and of the mark it leaves): css color of the pointer
+    const ripple = pointer;
     const menuAt = $(".menu");
     const menuIn = $(".menu-in");
     const badgeAt = $(".badge");
@@ -88,7 +89,7 @@ export default {
     gsap.set(menuAt, { x: FIRST.x, y: FIRST.y });
     gsap.set(badgeAt, badgeXY(FIRST));
     gsap.set(badgeIn, { y: 4 });
-    gsap.set(ripple, { fill: RIGHT });
+    gsap.set(ripple, { color: RIGHT });
 
     const open = { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" };
     const close = { opacity: 0, scale: 0.6, duration: 0.12, ease: "power2.in" };
@@ -96,7 +97,7 @@ export default {
     /** the right click at p: the ripple, the badge, returns the label of the moment of the press */
     const rightClick = (p: { x: number; y: number }, name: string) => {
       tl.addLabel(name, "+=0.15")
-        .set(ripple, { fill: RIGHT }, name)
+        .set(ripple, { color: RIGHT }, name)
         .set(badgeAt, badgeXY(p), name)
         .to(badgeIn, { opacity: 1, y: 0, duration: 0.15 }, name)
         .to(badgeIn, { opacity: 0, y: 4, duration: 0.2 }, `${name}+=1.1`);
@@ -123,7 +124,7 @@ export default {
       .to(menuIn, open, "two+=0.14")
       // 3. a plain click somewhere else closes it
       .to(pointer, { ...REST, duration: 0.7, ease: "power2.inOut" }, "two+=1.6")
-      .set(ripple, { fill: LEFT });
+      .set(ripple, { color: LEFT });
     click(tl, pointer, "+=0.1");
     tl.to(menuIn, close, "<0.05").to(
       selSecond,

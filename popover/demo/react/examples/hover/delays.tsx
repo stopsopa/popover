@@ -1,5 +1,6 @@
 import "../../../../skills/popover-api/popover.css";
 import "../../../../skills/popover-api/popover.ts";
+import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
 export default function Delays() {
   return (
@@ -8,6 +9,9 @@ export default function Delays() {
         #hov-slow {
           interest-delay-start: 1s;
           interest-delay-end: 2s;
+          /* the same for the polyfill, it reads custom properties */
+          --interest-delay-start: 1s;
+          --interest-delay-end: 2s;
         }
       `}</style>
 

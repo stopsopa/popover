@@ -1,16 +1,32 @@
-import toast from "../../../../skills/popover-api/toast.ts";
-import "../../../../skills/popover-api/toast.css";
+import { useToaster } from "../../../../skills/popover-api/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
+import type { Intent } from "../../../../skills/popover-api/ToasterContextProvider.tsx";
 
-const types = ["info", "success", "warning", "error"] as const;
+const intents: Intent[] = ["none", "primary", "success", "warning", "danger"];
 
 export default function Basic() {
+  const { show } = useToaster();
+
   return (
     <>
-      {types.map((type) => (
-        <button key={type} data-toast={type} onClick={() => toast(`This is <b>${type}</b>`, { type })}>
-          {type}
+      {intents.map((intent) => (
+        <button
+          key={intent}
+          onClick={() => show({ message: `Intent: ${intent}`, intent })}
+        >
+          {intent}
         </button>
       ))}
+      <button
+        onClick={() =>
+          show({
+            message:
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut eu arcu tempus, aliquam neque vitae, tempus lacus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
+            intent: "primary",
+          })
+        }
+      >
+        a long message
+      </button>
     </>
   );
 }

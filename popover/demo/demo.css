@@ -168,7 +168,8 @@ kbd {
 [data-drag-handle]:empty {
   width: 18px;
   border-radius: 3px;
-  background: radial-gradient(circle, #80868b 1.2px, transparent 1.6px) center / 6px 6px #f1f3f4;
+  background: radial-gradient(circle, #80868b 1.2px, transparent 1.6px) center /
+    6px 6px #f1f3f4;
 }
 [data-drag-handle] {
   cursor: grab;
@@ -276,4 +277,86 @@ kbd {
 }
 .text alert-box ul {
   padding-left: 20px;
+}
+
+/* sub-tabs of the code of an example: "Code of this demo" | "Use it in your project" (?c=1) */
+.code-tabs {
+  min-width: 0;
+}
+.code-tabs > [data-tabs] > div {
+  padding: 0;
+}
+
+/* guide.html (demo/guide.ts) */
+.guide {
+  max-width: 1100px;
+}
+.guide .compare {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.guide td.links a {
+  display: block;
+  white-space: nowrap;
+}
+.guide-flavour {
+  --gcp-css-field-gap: 0px;
+  --gcp-css-font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-flavour .radio-wrapper {
+  column-gap: 6px;
+}
+.use-case h2 {
+  font-size: 16px;
+  margin: 20px 0 4px;
+}
+.use-case p {
+  margin: 4px 0;
+}
+/* a link of the guide to a demo or example which does not exist */
+a.broken {
+  color: #d93025;
+  text-decoration: line-through;
+}
+
+/* checkbox above an example switching to its variant (Example.variant in demos.ts, ?s2=1) */
+.variant {
+  --gcp-css-field-gap: 0px;
+  --gcp-css-font-size: 14px;
+  margin: 0 0 12px;
+}
+
+/* controls of the toast examples (gcp-css radios / input, only the layout here) */
+.toa-controls {
+  --gcp-css-field-gap: 0px;
+  --gcp-css-font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+/* knobs: radios above an example which change values in its code (knobs.ts) */
+.knobs {
+  --gcp-css-field-gap: 0px;
+  --gcp-css-font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.knob {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.knob-label {
+  min-width: 70px;
+  font-weight: 500;
+  color: #3c4043;
 }

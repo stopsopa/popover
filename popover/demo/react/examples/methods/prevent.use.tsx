@@ -9,7 +9,12 @@ export default function Example() {
   return (
     <>
       <label>
-        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I agree
+        <input
+          type="checkbox"
+          checked={agree}
+          onChange={(e) => setAgree(e.target.checked)}
+        />{" "}
+        I agree
       </label>
       <button popoverTarget="my-popover">Toggle the popover</button>
 

@@ -8,7 +8,6 @@ export default function Example() {
       <button popoverTarget="tip-help" aria-label="Help">
         ?
       </button>
-
       <span id="tip-help" popover="auto" data-popover className="right">
         At least 12 characters
       </span>

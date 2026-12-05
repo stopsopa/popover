@@ -1,13 +1,13 @@
-<!-- once per page: toast.css from the popover-api skill, copied to ./popover-api/ -->
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
 <link rel="stylesheet" href="./popover-api/toast.css" />
 
-<button id="my-save">Save</button>
+<button id="save">Save</button>
 
 <script type="module">
-  import toast from "./popover-api/toast.js";
+  import { show } from "./popover-api/toast.js";
 
-  // type: "info" (default), "success", "warning", "error". A string is inserted as HTML
-  document.getElementById("my-save").addEventListener("click", () => {
-    toast("Saved <b>successfully</b>", { type: "success" });
+  // intent: "none" (default), "primary", "success", "warning", "danger"
+  document.getElementById("save").addEventListener("click", () => {
+    show({ message: "Saved", intent: "success" });
   });
 </script>

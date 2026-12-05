@@ -58,3 +58,51 @@
 .menu li:hover:not(:has(li:hover)) {
   background: #e8f0fe;
 }
+
+/* "Menu bar" example (demo/vanilla/examples/menu/menubar.htm, demo/react/examples/menu/menubar.tsx) */
+.mbar-page {
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: #fff;
+  border-bottom: 1px solid #dadce0;
+}
+.mbar > a,
+.mbar > button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #3c4043;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mbar > button::after {
+  content: " ▾";
+  font-size: 0.8em;
+}
+.mbar > a:hover,
+.mbar > button:hover,
+.mbar > button:has(+ :popover-open) {
+  background: #e8f0fe;
+}
+.mbar > .mbar-logo {
+  margin-right: auto;
+  font-weight: 700;
+  color: #1a73e8;
+}
+.mbar-hero {
+  padding: 48px 24px;
+  background: linear-gradient(135deg, #1a73e8, #8ab4f8);
+  color: #fff;
+}
+.mbar-hero h1 {
+  margin: 0 0 8px;
+}

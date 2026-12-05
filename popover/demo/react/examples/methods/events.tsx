@@ -8,7 +8,9 @@ export default function Events() {
 
   return (
     <>
-      <button popoverTarget="met-ev">{open ? "Close the popover" : "Open the popover"}</button>
+      <button popoverTarget="met-ev">
+        {open ? "Close the popover" : "Open the popover"}
+      </button>
 
       <div
         id="met-ev"

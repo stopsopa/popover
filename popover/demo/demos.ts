@@ -1,3 +1,4 @@
+import type { Knob } from "./knobs.ts";
 /**
  * Registry of the demos: the order, titles and texts. One source for the homepage and for both
  * flavours of every demo (native JS: demo/vanilla/page.ts, React: demo/react/Page.tsx).
@@ -17,6 +18,13 @@ export type Example = {
   code?: boolean;
   /** min height of the live area in px, for examples with draggable (position: absolute) elements */
   height?: number;
+  /**
+   * a gcp-css checkbox above the example switching to a variant of its code: <name>.<variant.name>.htm / .tsx
+   * (checked, kept in the url: ?s2=1). The editor and the example always show the code of the chosen variant
+   */
+  variant?: { name: string; label: string };
+  /** radios above the example which change values in its code (see knobs.ts) */
+  knobs?: Knob[];
   /** native features this example presents, keys of `features` below: links to caniuse and MDN compat tables */
   compat?: Feature[];
 };
@@ -34,7 +42,8 @@ export type Demo = {
 export const github = "https://github.com/stopsopa/popover";
 
 /** link to a file / directory of this project on GitHub */
-export const sourceUrl = (path: string) => `${github}/tree/main/popover/${path}`;
+export const sourceUrl = (path: string) =>
+  `${github}/tree/main/popover/${path}`;
 
 const mdn = "https://developer.mozilla.org/en-US/docs/Web";
 
@@ -189,7 +198,8 @@ export const features = {
 
 export type Feature = keyof typeof features;
 
-const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const escape = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 /**
  * Html shown above an example, the same in both flavours: the explanation, and the browser support of
@@ -204,7 +214,9 @@ export function explanation(example: Example): string {
     })
     .join("");
   return `<alert-box type="note">${example.text}</alert-box>${
-    compat ? `<alert-box type="tip" alert="Browser support"><ul>${compat}</ul></alert-box>` : ""
+    compat
+      ? `<alert-box type="tip" alert="Browser support"><ul>${compat}</ul></alert-box>`
+      : ""
   }`;
 }
 
@@ -212,7 +224,8 @@ export const demos: Demo[] = [
   {
     slug: "positions",
     title: "Positions: popover.css",
-    summary: "The grid of 25 classes which place a popover around its anchor, with automatic flipping.",
+    summary:
+      "The grid of 25 classes which place a popover around its anchor, with automatic flipping.",
     intro: `
 <p>
   <code>popover.css</code> is the product of this whole study. Add the attribute <code>data-popover</code> to an
@@ -265,7 +278,8 @@ export const demos: Demo[] = [
   {
     slug: "declarative",
     title: "Show and hide without JavaScript",
-    summary: "popover, popovertarget, popovertargetaction, auto vs manual, a close button inside.",
+    summary:
+      "popover, popovertarget, popovertargetaction, auto vs manual, a close button inside.",
     intro: `
 <p>
   The base of everything: two attributes. <code>popover</code> on the element which is hidden until asked for, and
@@ -347,7 +361,8 @@ export const demos: Demo[] = [
   {
     slug: "hover",
     title: "Show on hover",
-    summary: "interestfor (native) next to data-popover-hover (popover.js): what is the difference.",
+    summary:
+      "interestfor (native) next to data-popover-hover (popover.js): what is the difference.",
     intro: `
 <p>Two ways to open a popover when the mouse is over an element:</p>
 <table class="compare">
@@ -356,10 +371,10 @@ export const demos: Demo[] = [
   </thead>
   <tbody>
     <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <a href="${github}/blob/main/skills/popover-api/popover.ts" target="_blank">popover.js</a></td></tr>
-    <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Other browsers need the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a> (these pages load it when needed)</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
+    <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Elsewhere the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a>: load it always, where the feature is native it does nothing. Every example below loads it, see "Use it in your project" for how to get the newest version</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
     <tr><td>on which elements</td><td><code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;area&gt;</code></td><td>any element</td></tr>
     <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover only</td></tr>
-    <tr><td>delays</td><td>CSS: <code>interest-delay-start</code>, <code>interest-delay-end</code></td><td>the attribute: <code>data-popover-hover="show:hide"</code> in ms (default <code>300:500</code>)</td></tr>
+    <tr><td>delays</td><td>CSS: <code>interest-delay-start</code>, <code>interest-delay-end</code> (the polyfill: <code>--interest-delay-start</code>, <code>--interest-delay-end</code>)</td><td>the attribute: <code>data-popover-hover="show:hide"</code> in ms (default <code>300:500</code>)</td></tr>
     <tr><td>click on the element</td><td>free for something else (the link navigates, the button does its job)</td><td>a <code>&lt;button&gt;</code> also toggles the popover natively, unless <code>popovertargetaction="show"</code></td></tr>
     <tr><td>extras</td><td>events <code>interest</code> / <code>loseinterest</code>, <code>:interest-source</code>, <code>:interest-target</code></td><td>none</td></tr>
   </tbody>
@@ -400,14 +415,15 @@ export const demos: Demo[] = [
         name: "delays",
         title: "Delays",
         compat: ["interestDelay"],
-        text: `<p>One second to show, two to hide: in CSS for <code>interestfor</code>, in the attribute for popover.js.</p>`,
+        text: `<p>One second to show, two to hide: in CSS for <code>interestfor</code> (the property, and the custom property of the same name for the polyfill), in the attribute for popover.js.</p>`,
       },
     ],
   },
   {
     slug: "tooltips",
     title: "Tooltips",
-    summary: "Two draggable toolbars sharing three tooltips, tooltip on press, and popover=\"hint\".",
+    summary:
+      'Two draggable toolbars sharing three tooltips, tooltip on press, and popover="hint".',
     intro: `
 <p>
   A tooltip is a small popover placed by popover.css. It can open on hover (<code>interestfor</code>) or on
@@ -454,7 +470,8 @@ export const demos: Demo[] = [
   {
     slug: "anchors",
     title: "Anchors which are not buttons",
-    summary: "<a>, <span>, <td>: where the native attributes stop and what popover.js adds.",
+    summary:
+      "<a>, <span>, <td>: where the native attributes stop and what popover.js adds.",
     intro: `
 <p>
   This is where declarative HTML ends natively: <code>popovertarget</code> works only on
@@ -472,34 +489,39 @@ export const demos: Demo[] = [
         name: "link",
         title: "<a>: interestfor works natively",
         compat: ["interestforA"],
+        height: 180,
         text: `
 <p>
   A link can not have <code>popovertarget</code>, but it can have <code>interestfor</code>: a preview on hover
-  with no JavaScript, and the click still follows the link.
+  with no JavaScript, and the click still follows the link. Drag the box by a grip on its side to the edges of the window: the popover follows its anchor and flips.
 </p>`,
       },
       {
         name: "span-click",
         title: "<span> and <td>: press mode with popover.js",
         compat: ["source"],
+        height: 230,
         text: `
 <p>
   The same attributes as on a button. <code>tabindex="0"</code> makes the element reachable with the keyboard,
   then <kbd>Enter</kbd> and <kbd>Space</kbd> work too. Light dismiss and <kbd>Esc</kbd> are still native.
+  Drag the box by a grip on its side to the edges of the window: the popover follows its anchor and flips.
 </p>`,
       },
       {
         name: "span-hover",
         title: "<span>: hover mode with popover.js",
         compat: ["source"],
-        text: `<p>Add <code>data-popover-hover</code>. A click toggles it as well, the button inside closes it.</p>`,
+        height: 160,
+        text: `<p>Add <code>data-popover-hover</code>. A click toggles it as well, the button inside closes it. Drag the box by a grip on its side to the edges of the window: the popover follows its anchor and flips.</p>`,
       },
     ],
   },
   {
     slug: "styling",
     title: "::backdrop and :popover-open",
-    summary: "Dim the page behind, style only the open state, animate entry and exit.",
+    summary:
+      "Dim the page behind, style only the open state, animate entry and exit.",
     intro: `
 <p>
   Two CSS hooks come with the Popover API:
@@ -548,7 +570,8 @@ export const demos: Demo[] = [
   {
     slug: "anchor",
     title: "CSS anchor positioning and anchor-scope",
-    summary: "What popover.css is made of: anchor(), the implicit anchor, named anchors, anchor-scope.",
+    summary:
+      "What popover.css is made of: anchor(), the implicit anchor, named anchors, anchor-scope.",
     intro: `
 <p>
   The Popover API (show / hide, top layer) and
@@ -595,11 +618,15 @@ export const demos: Demo[] = [
         name: "scope",
         title: "anchor-scope",
         compat: ["anchorScope"],
+        variant: {
+          name: "scoped",
+          label: ".anc-row { anchor-scope: --anc-row }",
+        },
         text: `
 <p>
   A repeated component uses the same anchor name in every copy. Names are global, so every positioned element
   finds the <em>last</em> anchor with that name: all three labels pile up in the last row. Tick the checkbox:
-  <code>anchor-scope</code> on the row makes the name visible only inside of that row.
+  the code gets <code>anchor-scope</code> on the row, which makes the name visible only inside of that row.
 </p>`,
       },
     ],
@@ -607,7 +634,8 @@ export const demos: Demo[] = [
   {
     slug: "methods",
     title: "Methods and events",
-    summary: "showPopover(), hidePopover(), togglePopover(), beforetoggle, toggle, interest: when attributes are not enough.",
+    summary:
+      "showPopover(), hidePopover(), togglePopover(), beforetoggle, toggle, interest: when attributes are not enough.",
     intro: `
 <p>The attributes cover "a button was pressed". JavaScript is needed in three situations:</p>
 <table class="compare">
@@ -684,47 +712,82 @@ export const demos: Demo[] = [
   {
     slug: "toast",
     title: "Toast",
-    summary: "A small toast component on top of popover=\"manual\": toast(message, options), instance.close().",
+    summary:
+      "Google Cloud console style toasts: a <popover-toaster> web component, show() / dismiss(), React provider.",
     intro: `
 <p>
   A separate little project: <a href="${github}/blob/main/skills/popover-api/toast.ts" target="_blank">toast.js</a>
-  + <a href="${github}/blob/main/skills/popover-api/toast.css" target="_blank">toast.css</a>. All toasts live
-  in one container with <code>popover="manual"</code>: the top layer puts them above everything
-  (<code>&lt;dialog&gt;</code> and other popovers included) with no z-index, and "manual" means no light dismiss
-  and no closing of other popovers. Entry and exit are CSS transitions (<code>@starting-style</code>), the
-  countdown waits while the mouse is over a toast.
+  + <a href="${github}/blob/main/skills/popover-api/toast.css" target="_blank">toast.css</a>, and for React
+  <a href="${github}/blob/main/skills/popover-api/ToasterContextProvider.tsx" target="_blank">ToasterContextProvider.tsx</a>.
+  The API follows the Toaster of Blueprint: <code>show(options)</code> returns an instance with
+  <code>update()</code> and <code>dismiss()</code>, plus <code>dismiss(key)</code>, <code>clear()</code>,
+  <code>getToasts()</code>. The look is the snackbar of the Google Cloud console.
 </p>
 <p>
-  A string is inserted as HTML: for text coming from the user pass a node,
-  <code>toast(document.createTextNode(text))</code>.
-</p>`,
+  The toasts live in a <code>&lt;popover-toaster&gt;</code> element with <code>popover="manual"</code>: the top
+  layer puts them above everything (<code>&lt;dialog&gt;</code> and other popovers included) with no z-index, and
+  "manual" means no light dismiss and no closing of other popovers. Entry and exit are CSS transitions
+  (<code>@starting-style</code>).
+</p>
+<table class="compare">
+  <thead><tr><th>setting (position, timeout, intent ...)</th><th>where</th></tr></thead>
+  <tbody>
+    <tr><td>1. one toast</td><td><code>show({ timeout: 0, position: "bottom" })</code></td></tr>
+    <tr><td>2. one toaster</td><td><code>&lt;popover-toaster position timeout max-toasts&gt;</code>, its <code>.defaults</code>, or the props of <code>&lt;ToasterContextProvider&gt;</code></td></tr>
+    <tr><td>3. every toaster of the page</td><td><code>import { defaults } from "toast.js"</code></td></tr>
+    <tr><td>4. built in</td><td>top-right, 5000 ms, intent "none", close button, pause on hover</td></tr>
+  </tbody>
+</table>`,
     examples: [
       {
         name: "basic",
-        title: "toast(message, { type })",
+        title: "show({ message, intent })",
         compat: ["popover", "startingStyle"],
-        text: `<p>Closes itself after <code>toast.defaults.timeout</code> (3000 ms), or with the × button.</p>`,
+        text: `<p>Intents: <code>none</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>: the icon and its color. The countdown waits while the mouse is over a toast.</p>`,
       },
       {
-        name: "instance",
-        title: "instance.close()",
+        name: "content",
+        title: "Text, HTML, your own buttons, actions",
         text: `
 <p>
-  <code>timeout: 0</code> keeps the toast until <code>close()</code> is called. <code>close()</code> plays the
-  exit animation and returns a promise resolved when the toast is gone.
+  <code>message</code> as a string is text: safe for anything typed by the user. <code>html</code> is markup.
+  <code>message</code> as a DOM node (native JS) or any React node (React, rendered with a portal) can hold your
+  own buttons with their handlers. <code>action</code> adds text buttons on the right, in the Google Cloud style.
 </p>`,
       },
       {
-        name: "defaults",
-        title: "Global defaults",
-        text: `<p><code>toast.defaults</code> holds the options used when a call does not give them: <code>timeout</code>, <code>type</code>, <code>closeButton</code>.</p>`,
+        name: "instance",
+        title: "instance.update(), dismiss(), keys, clear()",
+        text: `
+<p>
+  <code>timeout: 0</code> keeps the toast until it is dismissed. <code>update()</code> changes it in place, as does
+  <code>show()</code> with the <code>key</code> of a toast on the screen. <code>dismiss()</code> plays the exit
+  animation and returns a promise.
+</p>`,
+      },
+      {
+        name: "placement",
+        title: "Placement and timing of one toast",
+        text: `<p>Six positions, one stack each: toasts with different positions can be on the screen at once. Both options win over the defaults of the toaster.</p>`,
+      },
+      {
+        name: "toaster",
+        title: "Defaults of a toaster, defaults of all",
+        text: `
+<p>
+  Native JS: a <code>&lt;popover-toaster&gt;</code> element with attributes, and its methods. React: a
+  <code>&lt;ToasterContextProvider&gt;</code> with props (providers can be nested, <code>useToaster()</code> gives
+  the closest). This one: bottom-left, 8 seconds, at most 3 toasts. The page has its own provider too, in
+  <code>main.tsx</code>.
+</p>`,
       },
     ],
   },
   {
     slug: "menu",
     title: "Menus",
-    summary: "Nested popovers: a menu with submenus, raw and then polished (burger, any depth).",
+    summary:
+      "Nested popovers: a menu with submenus, raw and then polished (burger, any depth).",
     intro: `
 <p>
   Everything from the previous pages together. The rule which makes menus possible: an auto popover placed
@@ -747,12 +810,29 @@ export const demos: Demo[] = [
         name: "menu",
         title: "Burger menu, any depth",
         compat: ["popover", "has"],
+        height: 300,
         text: `
 <p>
   Rows which open a submenu are <code>&lt;li popovertarget&gt;</code>, handled by popover.js. Every level is
   <code>class="right-top"</code>, and near the right edge of the window a level flips to the left by itself. The
   burger turns into × with CSS only (<code>:has(+ :popover-open)</code>). The look is in
-  <code>demo/menu.css</code>.
+  <code>demo/menu.css</code>. Drag the burger by its grips to the right or bottom edge to see the levels flip.
+</p>`,
+      },
+      {
+        name: "menubar",
+        title: "Menu bar: dropdowns down, submenus sideways",
+        compat: ["popover", "interestforButton", "has"],
+        height: 340,
+        text: `
+<p>
+  The main horizontal menu of a site, above its hero section, made of the tricks of the two previous tabs.
+  <strong>Down</strong>: each top item is a <code>&lt;button popovertarget popovertargetaction="show" interestfor&gt;</code>
+  followed by its dropdown (<code>class="bottom-left"</code>): it opens on press, hover and focus, and opening
+  another one closes it (auto popovers which are not nested). <strong>Sideways</strong>: rows with
+  <code>&lt;li popovertarget data-popover-hover&gt;</code> hold the next level inside of them
+  (<code>class="right-top"</code>, any depth), opened on press or hover by popover.js. The last item opens to the left
+  (<code>bottom-right</code> + <code>left-top</code>), and any level flips by itself when there is no room.
 </p>`,
       },
     ],

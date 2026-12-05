@@ -1,10 +1,20 @@
 <link rel="stylesheet" href="../../skills/popover-api/popover.css" />
+<!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
+     No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
 
-Read about the
-<a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" target="_blank" interestfor="anc-link"
-  >Popover API</a
->
-on MDN.
+<!-- dragbox, data-drag: draggable boxes of the demo pages only (drag.js), not a part of the solution -->
+<div class="dragbox" data-drag="link" style="left: 30px; top: 40px">
+  <span data-drag-handle></span>
+  <span>
+    Read about the
+    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" target="_blank" interestfor="anc-link"
+      >Popover API</a
+    >
+    on MDN.
+  </span>
+  <span data-drag-handle></span>
+</div>
 
 <div id="anc-link" popover="hint" data-popover class="bottom-left">
   <strong>developer.mozilla.org</strong><br />

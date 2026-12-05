@@ -1,0 +1,74 @@
+<link rel="stylesheet" href="../../skills/popover-api/popover.css" />
+<script type="module" src="../../skills/popover-api/popover.js"></script>
+<!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
+     No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
+<link rel="stylesheet" href="../menu.css" />
+
+<header class="mbar-page">
+  <nav class="mbar" id="men-bar">
+    <a class="mbar-logo" href="#men-home">Acme</a>
+
+    <!-- down: press (popovertarget, action "show" so a press after hover doesn't close it) or hover / focus (interestfor) -->
+    <button popovertarget="men-products" popovertargetaction="show" interestfor="men-products">Products</button>
+    <ul id="men-products" class="menu bottom-left" popover data-popover>
+      <li><a href="#men-compute">Compute</a></li>
+      <!-- sideways: a row with a submenu inside of it, press or hover (popover.js) -->
+      <li popovertarget="men-storage" data-popover-hover tabindex="0">
+        Storage
+        <ul id="men-storage" class="menu right-top" popover data-popover>
+          <li><a href="#men-buckets">Buckets</a></li>
+          <li popovertarget="men-disks" data-popover-hover tabindex="0">
+            Disks
+            <ul id="men-disks" class="menu right-top" popover data-popover>
+              <li><a href="#men-ssd">SSD</a></li>
+              <li><a href="#men-hdd">HDD</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="#men-network">Networking</a></li>
+    </ul>
+
+    <button popovertarget="men-solutions" popovertargetaction="show" interestfor="men-solutions">Solutions</button>
+    <ul id="men-solutions" class="menu bottom-left" popover data-popover>
+      <li popovertarget="men-by-industry" data-popover-hover tabindex="0">
+        By industry
+        <ul id="men-by-industry" class="menu right-top" popover data-popover>
+          <li><a href="#men-retail">Retail</a></li>
+          <li><a href="#men-health">Healthcare</a></li>
+        </ul>
+      </li>
+      <li><a href="#men-startups">Startups</a></li>
+    </ul>
+
+    <a href="#men-pricing">Pricing</a>
+
+    <!-- the last one opens to the left: bottom-right + left-top (and every level flips by itself when there is no room) -->
+    <button popovertarget="men-docs" popovertargetaction="show" interestfor="men-docs">Docs</button>
+    <ul id="men-docs" class="menu bottom-right" popover data-popover>
+      <li><a href="#men-start">Quickstart</a></li>
+      <li popovertarget="men-api-reference" data-popover-hover tabindex="0">
+        API reference
+        <ul id="men-api-reference" class="menu left-top" popover data-popover>
+          <li><a href="#men-rest">REST</a></li>
+          <li><a href="#men-grpc">gRPC</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="mbar-hero">
+    <h1>Build faster</h1>
+    <p>The hero section of the page: the dropdowns cover it, nothing moves.</p>
+  </section>
+</header>
+
+<script type="module">
+  // a click on a link closes the whole branch: the top level dropdown it is in
+  document.getElementById("men-bar").addEventListener("click", (e) => {
+    if (e.target.closest("[popover] a")) {
+      e.target.closest("nav > [popover]").hidePopover();
+    }
+  });
+</script>

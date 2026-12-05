@@ -7,7 +7,12 @@ export default function Example() {
     <>
       <button popoverTarget="my-popover">Toggle</button>
 
-      <div id="my-popover" popover="manual" data-popover className="bottom-left">
+      <div
+        id="my-popover"
+        popover="manual"
+        data-popover
+        className="bottom-left"
+      >
         Stays open until closed
         <button popoverTarget="my-popover" popoverTargetAction="hide">
           Close

@@ -1,0 +1,18 @@
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/toast.css" />
+
+<!-- a toaster with its own defaults. Attributes: position, timeout, intent, max-toasts -->
+<popover-toaster id="alerts" position="bottom-left" timeout="8000" max-toasts="3"></popover-toaster>
+
+<script type="module">
+  import { defaults, show } from "./popover-api/toast.js";
+
+  // every toaster of the page, below their own settings (built in: top-right, 5000 ms)
+  defaults.timeout = 6000;
+
+  // this toaster: also its property .defaults (any option of show(), wins over the attributes)
+  document.getElementById("alerts").show({ message: "Disk almost full", intent: "warning" });
+
+  // the functions of the module use <popover-toaster default> of the page, or one they create
+  show({ message: "Hello" });
+</script>

@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="../../skills/popover-api/toast.css" />
+
+<button id="toa-text">text</button>
+<button id="toa-html">HTML</button>
+<button id="toa-node">your own buttons</button>
+<button id="toa-action">action</button>
+
+<pre id="toa-content-log" class="log"></pre>
+
+<script type="module">
+  import { show } from "../../skills/popover-api/toast.js";
+
+  const log = (text) => document.getElementById("toa-content-log").prepend(`${text}\n`);
+
+  // message: text, never interpreted as HTML (safe for input of the user)
+  document.getElementById("toa-text").addEventListener("click", () => {
+    show({ message: "<b>not bold</b>: text is shown as it is" });
+  });
+
+  // html: markup
+  document.getElementById("toa-html").addEventListener("click", () => {
+    show({ html: 'Saved to <b>reports/2026.pdf</b>, <a href="#content">open</a>', intent: "success" });
+  });
+
+  // message: any DOM node, listeners included
+  document.getElementById("toa-node").addEventListener("click", () => {
+    const node = document.createElement("div");
+    node.innerHTML = `Your session expires in 5 minutes <button>Extend</button> <button>Sign out</button>`;
+    const [extend, signOut] = node.querySelectorAll("button");
+    const toast = show({ message: node, intent: "warning", timeout: 0 });
+    extend.addEventListener("click", () => {
+      log("Extend clicked");
+      toast.update({ message: "Session extended", intent: "success", timeout: 3000 });
+    });
+    signOut.addEventListener("click", () => {
+      log("Sign out clicked");
+      toast.dismiss();
+    });
+  });
+
+  // action: a button on the right, dismisses the toast after onClick (dismiss: false keeps it)
+  document.getElementById("toa-action").addEventListener("click", () => {
+    show({
+      message: "3 files deleted",
+      action: { text: "Undo", onClick: () => log("Undo clicked") },
+      onDismiss: (expired) => log(`dismissed, expired: ${expired}`),
+    });
+  });
+</script>

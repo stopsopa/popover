@@ -75,13 +75,17 @@ function act(invoker, popover, wasOpen) {
 let pressed = null;
 function onPointerDown(event) {
     const found = customInvoker(event.target);
-    pressed = found ? { invoker: found.invoker, wasOpen: isOpen(found.popover) } : null;
+    pressed = found
+        ? { invoker: found.invoker, wasOpen: isOpen(found.popover) }
+        : null;
 }
 function onClick(event) {
     const found = customInvoker(event.target);
     if (!found)
         return;
-    const wasOpen = pressed?.invoker === found.invoker ? pressed.wasOpen : isOpen(found.popover);
+    const wasOpen = pressed?.invoker === found.invoker
+        ? pressed.wasOpen
+        : isOpen(found.popover);
     pressed = null;
     act(found.invoker, found.popover, wasOpen);
 }
@@ -90,64 +94,71 @@ function onKeyDown(event) {
         return;
     const found = customInvoker(event.target);
     // only when the invoker itself has focus. <a href> gets "click" from Enter on its own
-    if (!found || found.invoker !== event.target || found.invoker.matches("a[href]"))
+    if (!found ||
+        found.invoker !== event.target ||
+        found.invoker.matches("a[href]"))
         return;
     event.preventDefault();
     act(found.invoker, found.popover, isOpen(found.popover));
 }
-/** popovers which were shown by hover: popover -> the element it was shown for */
-const hovered = new WeakMap();
+/** popovers shown (or about to be shown) by hover: popover -> the element it is shown for */
+const hovered = new Map();
 function delays(invoker) {
-    const [s, h] = (invoker.getAttribute("data-popover-hover") || "").split(":").map((v) => parseInt(v, 10));
+    const [s, h] = (invoker.getAttribute("data-popover-hover") || "")
+        .split(":")
+        .map((v) => parseInt(v, 10));
     return { show: s >= 0 ? s : SHOW_DELAY, hide: h >= 0 ? h : HIDE_DELAY };
 }
-/** which hover group (invoker + its popover) the element belongs to */
-function hoverGroup(target) {
-    if (!(target instanceof Element))
-        return null;
-    const el = target.closest(`[popover], ${HOVER}`);
-    if (!el)
-        return null;
-    if (el.matches(HOVER)) {
-        const popover = popoverOf(el);
-        return popover ? { popover, invoker: el } : null;
-    }
-    return hovered.has(el) ? { popover: el } : null;
-}
+/**
+ * the pointer is "inside" while it is over the invoker or the popover, by DOM, not by the screen: a submenu
+ * placed inside of its row (or inside of the popover) counts, wherever the top layer shows it. So moving from
+ * a row to a row of its submenu, any level deep, never closes the levels above
+ */
+const inside = (node, popover, { invoker }) => node instanceof Node && (popover.contains(node) || invoker.contains(node));
 function onMouseOver(event) {
-    const group = hoverGroup(event.target);
-    if (!group)
+    // back inside: cancel the hiding
+    for (const [popover, state] of hovered) {
+        if (inside(event.target, popover, state))
+            clearTimeout(state.hideTimer);
+    }
+    // over an invoker (the innermost one): show its popover after the delay
+    const invoker = event.target instanceof Element
+        ? event.target.closest(HOVER)
+        : null;
+    const popover = invoker && popoverOf(invoker);
+    if (!invoker || !popover)
         return;
-    const { popover, invoker } = group;
     const state = hovered.get(popover);
-    clearTimeout(state?.timer);
-    if (!invoker || (isOpen(popover) && state?.invoker === invoker))
-        return; // over the popover, or already shown
+    if (state?.invoker === invoker && (isOpen(popover) || state.showTimer))
+        return; // shown / on its way
+    if (state)
+        clearTimeout(state.showTimer);
     const next = { invoker };
-    next.timer = setTimeout(() => {
+    next.showTimer = setTimeout(() => {
+        next.showTimer = undefined;
         if (!invoker.isConnected || !popover.isConnected)
             return;
-        hide(popover); // shown for another element: move it
+        if (isOpen(popover) && state?.invoker !== invoker)
+            hide(popover); // shown for another element: move it
         show(popover, invoker);
     }, delays(invoker).show);
     hovered.set(popover, next);
 }
 function onMouseOut(event) {
-    const group = hoverGroup(event.target);
-    if (!group)
-        return;
-    const { popover } = group;
-    // moving between the element and its popover (or inside of them) is not leaving
-    if (hoverGroup(event.relatedTarget)?.popover === popover)
-        return;
-    const state = hovered.get(popover);
-    if (!state)
-        return;
-    clearTimeout(state.timer);
-    state.timer = setTimeout(() => {
-        if (popover.isConnected)
-            hide(popover);
-    }, delays(state.invoker).hide);
+    for (const [popover, state] of hovered) {
+        // moving inside (also into a nested level) is not leaving
+        if (!inside(event.target, popover, state) ||
+            inside(event.relatedTarget, popover, state))
+            continue;
+        clearTimeout(state.showTimer);
+        state.showTimer = undefined;
+        clearTimeout(state.hideTimer);
+        state.hideTimer = setTimeout(() => {
+            hovered.delete(popover);
+            if (popover.isConnected)
+                hide(popover);
+        }, delays(state.invoker).hide);
+    }
 }
 if (typeof document !== "undefined" && !window.__popoverBound) {
     window.__popoverBound = true;

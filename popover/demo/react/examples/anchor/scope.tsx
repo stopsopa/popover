@@ -13,22 +13,13 @@ export default function Scope() {
           background: orange;
           padding: 0 6px;
         }
-        /* the checkbox switches the scoping on */
-        #anc-rows:has(#anc-scope:checked) .anc-row {
-          anchor-scope: --anc-row;
-        }
       `}</style>
 
-      <div id="anc-rows">
-        <label>
-          <input type="checkbox" id="anc-scope" /> anchor-scope: --anc-row
-        </label>
-        {[1, 2, 3].map((n) => (
-          <p className="anc-row" key={n}>
-            <span>⚓ anchor {n}</span> <em>positioned {n}</em>
-          </p>
-        ))}
-      </div>
+      {[1, 2, 3].map((n) => (
+        <p className="anc-row" key={n}>
+          <span>⚓ anchor {n}</span> <em>positioned {n}</em>
+        </p>
+      ))}
     </>
   );
 }

@@ -1,18 +1,19 @@
-<!-- once per page: toast.css from the popover-api skill, copied to ./popover-api/ -->
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
 <link rel="stylesheet" href="./popover-api/toast.css" />
 
-<button id="my-upload">Upload</button>
+<button id="upload">Upload</button>
 
 <script type="module">
-  import toast from "./popover-api/toast.js";
+  import { show, dismiss, clear, getToasts } from "./popover-api/toast.js";
 
-  document.getElementById("my-upload").addEventListener("click", async () => {
-    // timeout: 0 - stays until close() is called
-    const instance = toast("Uploading...", { timeout: 0, closeButton: false });
+  document.getElementById("upload").addEventListener("click", async () => {
+    // timeout: 0 - stays until dismissed
+    const toast = show({ message: "Uploading...", timeout: 0 });
 
-    await new Promise((resolve) => setTimeout(resolve, 2000)); // the upload
+    await fetch("/api/upload", { method: "POST" });
 
-    await instance.close(); // resolved when the exit animation ends
-    toast("Uploaded", { type: "success" });
+    toast.update({ message: "Uploaded", intent: "success", timeout: 3000 }); // in place
+    // toast.dismiss(); dismiss(toast.key); clear(); getToasts()
+    // show({ key: "upload", ... }) again: updates the toast with that key instead of adding one
   });
 </script>

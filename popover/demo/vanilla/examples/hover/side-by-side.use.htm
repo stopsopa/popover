@@ -2,12 +2,13 @@
 <link rel="stylesheet" href="./popover-api/popover.css" />
 <!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
 <script type="module" src="./popover-api/popover.js"></script>
-<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
-<script type="module">
-  if (!("interestForElement" in HTMLButtonElement.prototype)) {
-    await import("https://esm.sh/interestfor");
-  }
-</script>
+<!--
+  interestfor polyfill (https://github.com/mfreed7/interestfor), once per page. Always load it: where
+  interestfor is native (Chrome / Edge 142+) it does nothing. No version in the url = always the newest.
+  A local copy instead: curl -fsSLo interestfor.min.js https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js
+  (run it again to update)
+-->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
 
 <button interestfor="my-native">interestfor</button>
 <button popovertarget="my-js" data-popover-hover>data-popover-hover</button>

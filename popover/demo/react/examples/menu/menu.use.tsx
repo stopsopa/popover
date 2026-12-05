@@ -10,13 +10,36 @@ type Item = { label: string; href?: string; items?: Item[] };
 
 const items: Item[] = [
   { label: "one", href: "/one" },
-  { label: "submenu", items: [{ label: "one", href: "/sub-one" }, { label: "two", href: "/sub-two" }] },
+  {
+    label: "submenu",
+    items: [
+      { label: "one", href: "/sub-one" },
+      { label: "two", href: "/sub-two" },
+    ],
+  },
 ];
 
 /** one level: an auto popover inside of the row which opens it. Near the right edge it flips */
-function List({ id, items, className, onClick }: { id: string; items: Item[]; className: string; onClick?: (e: MouseEvent<HTMLUListElement>) => void }) {
+function List({
+  id,
+  items,
+  className,
+  onClick,
+}: {
+  id: string;
+  items: Item[];
+  className: string;
+  onClick?: (e: MouseEvent<HTMLUListElement>) => void;
+}) {
   return (
-    <ul id={id} className={className} popover="auto" data-popover onClick={onClick} style={{ listStyle: "none", padding: 4 }}>
+    <ul
+      id={id}
+      className={className}
+      popover="auto"
+      data-popover
+      onClick={onClick}
+      style={{ listStyle: "none", padding: 4 }}
+    >
       {items.map((item, i) =>
         item.items ? (
           <li key={i} popoverTarget={`${id}-${i}`} tabIndex={0}>

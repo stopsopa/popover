@@ -1,18 +1,26 @@
 <link rel="stylesheet" href="../../skills/popover-api/toast.css" />
 
-<button data-toast="info">info</button>
-<button data-toast="success">success</button>
-<button data-toast="warning">warning</button>
-<button data-toast="error">error</button>
+<button data-intent="none">none</button>
+<button data-intent="primary">primary</button>
+<button data-intent="success">success</button>
+<button data-intent="warning">warning</button>
+<button data-intent="danger">danger</button>
+<button id="toa-long">a long message</button>
 
 <script type="module">
-  import toast from "../../skills/popover-api/toast.js";
+  import { show } from "../../skills/popover-api/toast.js";
 
-  document.querySelectorAll("[data-toast]").forEach((button) => {
+  document.querySelectorAll("[data-intent]").forEach((button) => {
     button.addEventListener("click", () => {
-      const type = button.dataset.toast;
+      show({ message: `Intent: ${button.dataset.intent}`, intent: button.dataset.intent });
+    });
+  });
 
-      toast(`This is <b>${type}</b>`, { type });
+  document.getElementById("toa-long").addEventListener("click", () => {
+    show({
+      message:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut eu arcu tempus, aliquam neque vitae, tempus lacus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
+      intent: "primary",
     });
   });
 </script>

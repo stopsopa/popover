@@ -85,7 +85,7 @@ cat <<EEE
     xx dev        http://localhost:${DEV_PORT}/                  vite dev mode + transpile watch
     xx build      popover/dist/                           what would be published
     xx prod       http://localhost:${PROD_PORT}${PAGES_BASE_PATH}          static files from popover/dist/, like GitHub Pages
-    xx typecheck  tsc -b
+    xx type  tsc -b
 
   the skill:      skills/popover-api/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
                   the demos load the files from there (popover/skills -> ../skills)
@@ -106,7 +106,7 @@ cd "${ctx.configDir}/popover"
 
 # restarts a command whenever it exits on its own (crash), with exponential backoff, until Ctrl+C.
 # Stopping it terminates the whole process tree of the command. See the comment at the top of the file.
-RESPAWN="${ctx.configDir}/bash/respawn.sh"
+RESPAWN="${ctx.configDir}/bash/proc/respawn.sh"
 
 # .js (+ .d.ts for the skill) next to .ts (skills/popover-api, demo, demo/vanilla) for the pages using native ESM
 node scripts/transpile.ts
@@ -124,7 +124,7 @@ EEE
 # port: DEV_PORT, read in vite.config.ts
 DEV_PORT="${DEV_PORT}" /bin/bash "\${RESPAWN}" ./node_modules/.bin/vite "\${@}"
 `,
-      description: `local server in vite dev mode + transpile watch on port ${DEV_PORT}, both restarted when they crash (bash/respawn.sh)  (extra arguments go to vite)`,
+      description: `local server in vite dev mode + transpile watch on port ${DEV_PORT}, both restarted when they crash (bash/proc/respawn.sh)  (extra arguments go to vite)`,
     },
     [`build`]: {
       command: `
@@ -134,7 +134,7 @@ cd "${ctx.configDir}/popover"
 
 # the same steps as .github/workflows/pages.yml, in one go:
 npm run transpile        # skills/popover-api: .js + .d.ts (committed), demo glue .js
-npm run typecheck        # tsc -b
+npm run type        # tsc -b
 npm run lint             # eslint
 npm run build:vite       # homepage + React demos -> dist/
 npm run assemble         # skill + native JS demos copied to dist/
@@ -145,7 +145,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `build entire site to popover/dist/ (transpile, typecheck, lint, vite build, assemble) - what GitHub Actions run`,
+      description: `build entire site to popover/dist/ (transpile, type, lint, vite build, assemble) - what GitHub Actions run`,
     },
     [`prod`]: {
       command: `
@@ -174,7 +174,7 @@ python3 -m http.server "${PROD_PORT}" --bind 127.0.0.1 --directory "\${ROOT}"
 `,
       description: `build + plain static server of popover/dist/ on port ${PROD_PORT} under ${PAGES_BASE_PATH}, like GitHub Pages`,
     },
-    [`typecheck`]: {
+    [`type`]: {
       command: `
 set -e
 export NODE_OPTIONS=""
@@ -190,7 +190,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `typecheck entire TypeScript codebase in popover/: library, demos, scripts, configs  (extra arguments go to tsc -b)`,
+      description: `type entire TypeScript codebase in popover/: library, demos, scripts, configs  (extra arguments go to tsc -b)`,
     },
     [`server`]: {
       command: `

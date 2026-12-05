@@ -4,6 +4,7 @@
  * native JS" carry the query string over and the other page opens in the same state.
  *
  *   ?t=2            open tab of the page                       (demo/vanilla/page.ts, demo/react/Page.tsx)
+ *   ?c=1            open sub-tab of the code of every example: 0 "Code of this demo", 1 "Use it in your project"
  *   ?p=right&o=30   the grid of "Positions": class and offset  (examples/positions/playground.*)
  *   ?l=1            ... and "no horizontal scroll"
  *   ?a=...&b=...    ... and the texts typed into its two popovers (contenteditable)
@@ -11,12 +12,22 @@
  *   ?h2=N4Ig...     code of example 2 edited in the native JS flavour (html), compressed with lz-string
  *   ?x2=N4Ig...     code of example 2 edited in the React flavour (tsx)
  *                   Two keys: the two flavours show different code, each page restores its own.
+ *   ?u2=... ?v2=... code of "Use it in your project" of example 2 edited: native JS (u), React (v)
+ *   ?f=react        guide page (guide.html): flavour of the demo links           (demo/guide.ts)
+ *   ?s2=1           example 2 shows its variant (the checkbox above it, Example.variant in demos.ts)
+ *   ?k2=left~3000   values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
  */
 export const positions = [
   ["topleft", "top-left", "top", "top-right", "topright"],
   ["left-top", "cover-top-left", "cover-top", "cover-top-right", "right-top"],
   ["left", "cover-left", "center", "cover-right", "right"],
-  ["left-bottom", "cover-bottom-left", "cover-bottom", "cover-bottom-right", "right-bottom"],
+  [
+    "left-bottom",
+    "cover-bottom-left",
+    "cover-bottom",
+    "cover-bottom-right",
+    "right-bottom",
+  ],
   ["bottomleft", "bottom-left", "bottom", "bottom-right", "bottomright"],
 ].flat();
 
@@ -30,6 +41,24 @@ export const pageConfig = {
       const index = Number(value);
       return Number.isInteger(index) && index >= 0 ? index : 0;
     },
+  },
+  // the same for all examples of a page: chosen once, it stays while going through the tabs
+  code: {
+    default: 0,
+    key: "c",
+    history: "push" as const,
+    encode: (value: number) => String(value),
+    decode: (value: string) => (value === "1" ? 1 : 0),
+  },
+};
+
+export const guideConfig = {
+  flavour: {
+    default: "vanilla" as "vanilla" | "react",
+    key: "f",
+    encode: (value: string) => value,
+    decode: (value: string) =>
+      value === "react" ? ("react" as const) : ("vanilla" as const),
   },
 };
 
@@ -112,10 +141,38 @@ export function codeConfig(LZString: LZ) {
     fastChanging: true, // typing
     encode: (value: string) => LZString.compressToEncodedURIComponent(value),
     // the url is user input: a damaged value gives null - back to the file
-    decode: (value: string) => LZString.decompressFromEncodedURIComponent(value) || "",
+    decode: (value: string) =>
+      LZString.decompressFromEncodedURIComponent(value) || "",
   });
-  return { html: code("h"), tsx: code("x") };
+  return {
+    html: code("h"),
+    tsx: code("x"),
+    useHtml: code("u"),
+    useTsx: code("v"),
+  };
 }
+
+/** checkbox of an example with a variant: s1, s2 ... (number of the example, as on its tab) */
+export const variantConfig = {
+  variant: {
+    default: false,
+    key: "s",
+    history: "push" as const,
+    encode: (value: boolean) => (value ? "1" : "0"),
+    decode: (value: string) => value === "1",
+  },
+};
+
+/** radios of an example with knobs (Example.knobs, ./knobs.ts): k1, k2 ... values joined with ~ */
+export const knobsConfig = {
+  knobs: {
+    default: "",
+    key: "k",
+    history: "push" as const,
+    encode: (value: string) => value,
+    decode: (value: string) => value,
+  },
+};
 
 /** one editor per example: h1, h2 ... / x1, x2 ... (number of the example, as on its tab) */
 export const codeKey = (key: string, example: number) => `${key}${example}`;

@@ -1,0 +1,22 @@
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/toast.css" />
+
+<button id="delete">Delete</button>
+
+<script type="module">
+  import { show } from "./popover-api/toast.js";
+
+  document.getElementById("delete").addEventListener("click", () => {
+    // message: text (safe for input of the user), html: markup, a DOM node: your own buttons and listeners
+    show({
+      message: "3 files deleted",
+      // buttons on the right; dismiss the toast after onClick (dismiss: false keeps it)
+      action: { text: "Undo", onClick: () => console.log("undo") },
+    });
+
+    const node = document.createElement("div");
+    node.innerHTML = `Session expires soon <button>Extend</button>`;
+    node.querySelector("button").addEventListener("click", () => console.log("extend"));
+    show({ message: node, intent: "warning", timeout: 0 });
+  });
+</script>

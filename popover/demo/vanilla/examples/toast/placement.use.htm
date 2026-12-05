@@ -1,0 +1,14 @@
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/toast.css" />
+
+<button id="notify">Notify</button>
+
+<script type="module">
+  import { show } from "./popover-api/toast.js";
+
+  // position: top-left, top, top-right (default), bottom-left, bottom, bottom-right
+  // timeout: ms, 0 = until dismissed. Both win over the defaults of the toaster
+  document.getElementById("notify").addEventListener("click", () => {
+    show({ message: "New message", position: "bottom", timeout: 10000 });
+  });
+</script>

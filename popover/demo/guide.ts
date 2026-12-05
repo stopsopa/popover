@@ -1,0 +1,186 @@
+import { createQueryParams } from "../queryparams/core/queryParams.ts";
+import { createLocationStore } from "../queryparams/core/locationStore.ts";
+
+import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
+
+import { demos } from "./demos.ts";
+import { glossary, patterns, useCases } from "./useCases.ts";
+import { guideConfig, pageConfig } from "./urlState.ts";
+import urlBar from "./vanilla/urlBar.ts";
+
+/**
+ * The guide page (../guide.html): tabs Glossary | UI components | Use cases, texts from ./useCases.ts.
+ * In the url: the open tab (?t=1) and the flavour the demo links open (?f=react).
+ */
+const store = createLocationStore(
+  createQueryParams({ ...pageConfig, ...guideConfig }),
+);
+
+const escape = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/** "slug" or "slug/name" -> title shown in the list of demos of a term */
+function title(target: string) {
+  const [slug, name] = target.split("/");
+  const demo = demos.find((demo) => demo.slug === slug);
+  const example = demo?.examples.find((example) => example.name === name);
+  return escape(example ? example.title : demo ? demo.title : target);
+}
+
+const tabs = ["Glossary", "UI components", "Use cases"];
+
+const page = document.getElementById("page")!;
+
+page.innerHTML = `
+<div id="url-bar"></div>
+<nav class="nav">
+  <h1>Glossary, UI components, use cases</h1>
+  <a href="./guide.html" class="gcp-css" data-testid="reset">reset</a>
+  <a href="./" class="gcp-css secondary">up ..</a>
+  <span class="spacer"></span>
+  <div class="gcp-css guide-flavour">
+    <span>demo links open:</span>
+    <div class="radio-wrapper">
+      <input type="radio" id="flavour-vanilla" name="flavour" value="vanilla" />
+      <label for="flavour-vanilla">native JS</label>
+    </div>
+    <div class="radio-wrapper">
+      <input type="radio" id="flavour-react" name="flavour" value="react" />
+      <label for="flavour-react">React</label>
+    </div>
+  </div>
+</nav>
+<div data-vanilla-tabs id="tabs">
+  <div data-buttons>${tabs.map((tab) => `<span>${tab}</span>`).join("")}</div>
+  <div data-tabs>
+    <div class="guide gcp-css">
+      <p>
+        Names of the native features (HTML, CSS, DOM) used by the demos and of the pieces of this project. MDN:
+        the documentation, caniuse: which browsers support it, demo: where it is shown.
+      </p>
+      ${glossary
+        .map(
+          (group) => `
+      <h2>${escape(group.title)}</h2>
+      <table class="compare">
+        <tbody>
+          ${group.terms
+            .map(
+              (term) => `
+          <tr>
+            <td><strong>${escape(term.term)}</strong><br /><small>${escape(term.kind)}</small></td>
+            <td>${escape(term.text)}</td>
+            <td class="links">
+              ${term.mdn ? `<a href="${term.mdn}" target="_blank">MDN</a>` : ""}
+              ${term.source ? `<a href="${term.source}" target="_blank">GitHub</a>` : ""}
+              ${term.caniuse ? `<a href="https://caniuse.com/${term.caniuse}" target="_blank">caniuse</a>` : ""}
+              ${(term.demos || []).map((target) => `<a data-to="${target}">demo: ${title(target)}</a>`).join("")}
+            </td>
+          </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>`,
+        )
+        .join("")}
+    </div>
+    <div class="guide gcp-css">
+      <p>
+        The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
+        these demos build them.
+      </p>
+      <table class="compare">
+        <thead>
+          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th></tr>
+        </thead>
+        <tbody>
+          ${patterns
+            .map(
+              (pattern) => `
+          <tr>
+            <td><strong>${escape(pattern.name)}</strong></td>
+            <td>${pattern.aka.map(escape).join(", ")}</td>
+            <td>${pattern.text}</td>
+            <td>${pattern.how}</td>
+          </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="guide gcp-css">
+      <p>
+        Imagined situations and how to solve them. A link opens the example on its tab, most of them with
+        "Use it in your project" open: what to load and the minimal code.
+      </p>
+      ${useCases
+        .map(
+          (useCase, i) => `
+      <section class="use-case">
+        <h2>${i + 1}. ${escape(useCase.title)}</h2>
+        <p><em>${useCase.situation}</em></p>
+        <p>${useCase.solution}</p>
+      </section>`,
+        )
+        .join("")}
+    </div>
+  </div>
+</div>
+`;
+
+urlBar(page.querySelector<HTMLElement>("#url-bar")!);
+
+/** a[data-to="slug/name"] (+ data-use) -> url of that tab of the demo in the chosen flavour */
+function links() {
+  const { flavour } = store.getParams();
+  page.querySelectorAll<HTMLAnchorElement>("a[data-to]").forEach((link) => {
+    const [slug, name] = link.dataset.to!.split("/");
+    const demo = demos.find((demo) => demo.slug === slug);
+    const index = name
+      ? (demo?.examples.findIndex((example) => example.name === name) ?? -1)
+      : -1;
+    const broken = !demo || (name !== undefined && index === -1);
+    link.classList.toggle("broken", broken);
+    if (broken) {
+      link.removeAttribute("href");
+      link.title = `no such demo: ${link.dataset.to}`;
+      return;
+    }
+    const search = new URLSearchParams();
+    if (index >= 0) search.set("t", String(index + 1)); // tab 0 is "About"
+    if (link.hasAttribute("data-use")) search.set("c", "1"); // "Use it in your project"
+    link.href = `./demo/${flavour}/${slug}.html${search.size ? `?${search}` : ""}`;
+  });
+}
+
+const tabsElement = page.querySelector<HTMLElement>("#tabs")!;
+const openTab = () => Math.min(store.getParams().tab, tabs.length - 1);
+tabsElement
+  .querySelector("[data-buttons]")!
+  .children[openTab()].classList.add("active");
+
+tabsElement.addEventListener("vanilla-tabs:change", (event) => {
+  const { parent, index } = (
+    event as CustomEvent<{ parent: Element; index: number }>
+  ).detail;
+  if (parent === tabsElement) store.setParam("tab", index);
+});
+
+page.querySelector(".guide-flavour")!.addEventListener("change", (event) => {
+  store.setParam(
+    "flavour",
+    (event.target as HTMLInputElement).value as "vanilla" | "react",
+  );
+});
+
+function render() {
+  page.querySelector<HTMLInputElement>(
+    `#flavour-${store.getParams().flavour}`,
+  )!.checked = true;
+  vanillaTabs.activeByIndex(tabsElement, openTab());
+  links();
+}
+
+vanillaTabs.autoenable();
+store.subscribe(render);
+render();

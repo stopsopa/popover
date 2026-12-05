@@ -133,7 +133,8 @@ export function ToasterContextProvider({
   );
 
   const show = useCallback(
-    (options: ReactToastOptions): ReactToastInstance => {
+    // named: update() of an instance calls it again with the key of its toast
+    function showToast(options: ReactToastOptions): ReactToastInstance {
       const { message, ...rest } = options;
       let toast: ToastInstance;
 
@@ -175,7 +176,7 @@ export function ToasterContextProvider({
           return toast.options;
         },
         dismiss: toast.dismiss,
-        update: (changes) => show({ ...changes, key: toast.key }),
+        update: (changes) => showToast({ ...changes, key: toast.key }),
       };
       return instance;
     },

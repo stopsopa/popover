@@ -2,7 +2,7 @@
  * Runs after "vite build". Copies to dist/ what Vite does not build, AS IT IS and at the same
  * relative paths as in the repository, so relative urls work the same locally and on GitHub Pages:
  *
- *   lib/             the library: popover.css, popover.js, toast/ (+ the .ts sources)
+ *   skills/popover-api/   the skill: SKILL.md, popover.css, popover.js, toast.js, toast.css (+ .ts, .d.ts)
  *   demo/vanilla/    raw html pages, their example fragments (.htm) and transpiled .js
  *   demo/*.js|css    registry of the demos and helpers shared by the vanilla pages
  *   demo/drag/       drag.js
@@ -31,7 +31,7 @@ function copy(relative: string, filter: (name: string) => boolean = () => true, 
 
 const web = (name: string) => /\.(html?|js|css)$/.test(name);
 
-copy("lib");
+copy("skills/popover-api");
 copy("gcp-css.css");
 copy("queryparams", web);
 copy("demo/tabs", web);

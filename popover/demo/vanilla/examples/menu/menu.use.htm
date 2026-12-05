@@ -1,0 +1,39 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
+<script type="module" src="./popover-api/popover.js"></script>
+
+<style>
+  .menu {
+    list-style: none;
+    padding: 4px;
+    --popover-offset: 2px;
+  }
+  .menu li[popovertarget] {
+    cursor: pointer;
+  }
+  /* the look of the demo (burger, hover): demo/menu.css in the repository */
+</style>
+
+<button popovertarget="my-menu">Menu</button>
+
+<!-- every level: an auto popover inside of the row which opens it. Near the right edge it flips -->
+<ul id="my-menu" class="menu bottom-left" popover data-popover>
+  <li><a href="/one">one</a></li>
+  <li popovertarget="my-sub" tabindex="0">
+    submenu
+    <ul id="my-sub" class="menu right-top" popover data-popover>
+      <li><a href="/sub-one">one</a></li>
+      <li><a href="/sub-two">two</a></li>
+    </ul>
+  </li>
+</ul>
+
+<script type="module">
+  const menu = document.getElementById("my-menu");
+
+  // a click on a link closes the whole tree
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) menu.hidePopover();
+  });
+</script>

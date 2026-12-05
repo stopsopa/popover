@@ -1,0 +1,21 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<!-- any number of buttons can share one tooltip: it is placed next to the hovered one -->
+<div>
+  <button interestfor="tip-bold" aria-label="Bold"><b>B</b></button>
+  <button interestfor="tip-italic" aria-label="Italic"><i>I</i></button>
+</div>
+<div>
+  <button interestfor="tip-bold" aria-label="Bold"><b>B</b></button>
+  <button interestfor="tip-italic" aria-label="Italic"><i>I</i></button>
+</div>
+
+<span id="tip-bold" popover="hint" data-popover class="bottom">Bold</span>
+<span id="tip-italic" popover="hint" data-popover class="bottom">Italic</span>

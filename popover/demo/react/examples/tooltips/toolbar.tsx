@@ -1,4 +1,4 @@
-import "../../../../lib/popover.css";
+import "../../../../skills/popover-api/popover.css";
 
 import Draggable from "../../Draggable.tsx";
 

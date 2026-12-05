@@ -1,0 +1,78 @@
+name: pages
+
+# Builds the demos of the popover-api skill (vite project in popover/) and publishes them to
+# GitHub Pages: https://stopsopa.github.io/popover/
+#
+# One time setup: repository Settings -> Pages -> Source: "GitHub Actions"
+#
+# Locally all the steps below run in one go: xx build  (npm run build in popover/)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: popover
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: popover/package-lock.json
+
+      - name: install
+        run: npm ci
+
+      # skills/popover-api/*.js and *.d.ts are committed (the skill is installed straight from the repository):
+      # fail when somebody changed a .ts file of the skill and did not commit what it generates
+      - name: committed files of the skill are up to date (.js, .d.ts)
+        run: npm run transpile:check
+
+      - name: transpile (skill .js + .d.ts, glue of the native JS demo pages)
+        run: npm run transpile
+
+      - name: typecheck
+        run: npm run typecheck
+
+      - name: lint
+        run: npm run lint
+
+      - name: vite build (homepage + React demos)
+        run: npm run build:vite
+
+      - name: assemble (copy skill + native JS demos to dist/)
+        run: npm run assemble
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: popover/dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

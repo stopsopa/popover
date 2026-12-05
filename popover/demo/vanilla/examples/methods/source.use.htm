@@ -1,0 +1,14 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<div id="my-anchor">a div, click me</div>
+
+<div id="my-popover" popover="manual" data-popover class="right">anchored to the div</div>
+
+<script type="module">
+  const anchor = document.getElementById("my-anchor");
+  const popover = document.getElementById("my-popover");
+
+  // source: the element popover.css places the popover against
+  anchor.addEventListener("click", () => popover.togglePopover({ source: anchor }));
+</script>

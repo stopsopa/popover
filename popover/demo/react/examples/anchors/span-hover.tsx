@@ -1,5 +1,5 @@
-import "../../../../lib/popover.css";
-import "../../../../lib/popover.ts";
+import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover-api/popover.ts";
 
 export default function SpanHover() {
   return (

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import toast from "../../../../lib/toast/toast.ts";
-import "../../../../lib/toast/toast.css";
+import toast from "../../../../skills/popover-api/toast.ts";
+import "../../../../skills/popover-api/toast.css";
 
 export default function Defaults() {
   const [timeout, setTimeout] = useState(toast.defaults.timeout);

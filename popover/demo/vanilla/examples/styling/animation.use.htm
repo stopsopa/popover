@@ -1,0 +1,31 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<style>
+  /* closed, and where the exit ends */
+  #my-popover {
+    opacity: 0;
+    scale: 0.8;
+    transition:
+      opacity 0.3s,
+      scale 0.3s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  /* open */
+  #my-popover:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  /* where the entry starts from */
+  @starting-style {
+    #my-popover:popover-open {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+</style>
+
+<button popovertarget="my-popover">Toggle the popover</button>
+
+<div id="my-popover" popover data-popover class="right">fades in and out</div>

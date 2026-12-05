@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import "../../../../lib/popover.css";
+import "../../../../skills/popover-api/popover.css";
 
 export default function Offset() {
   return (

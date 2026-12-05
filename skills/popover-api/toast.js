@@ -1,4 +1,4 @@
-// GENERATED from toast.ts by scripts/transpile.ts - do not edit, edit the .ts file
+// GENERATED from toast.ts by popover/scripts/transpile.ts - do not edit, edit the .ts file
 const defaults = {
     timeout: 3000,
     type: "info",

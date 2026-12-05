@@ -1,5 +1,5 @@
-import "../../../../lib/popover.css";
-import "../../../../lib/popover.ts"; // once per application, nothing to call
+import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover-api/popover.ts"; // once per application, nothing to call
 
 export default function DataPopoverHover() {
   return (
@@ -8,7 +8,13 @@ export default function DataPopoverHover() {
         hover me
       </button>
 
-      <div id="hov-js" popover="manual" data-popover>
+      <div
+        id="hov-js"
+        popover="manual"
+        data-popover
+        contentEditable="plaintext-only"
+        suppressContentEditableWarning
+      >
         shown by data-popover-hover
       </div>
     </>

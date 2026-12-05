@@ -32,13 +32,13 @@ Nothing is uploaded to it. The source of truth is always the [GitHub repo](https
 
 A skill is just a folder with a `SKILL.md` file (plus optional extra files). The format is an open standard: [agentskills.io](https://agentskills.io/specification).
 
-In this repo ([SKILL.md](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/SKILL.md), [popover.css](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/assets/popover.css)):
+In this repo ([SKILL.md](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/SKILL.md), [popover.css](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/popover.css)):
 
 ```
 skills/
   popover-api/
     SKILL.md            <- instructions for the AI agent
-    assets/popover.css  <- extra file the instructions refer to
+    popover.css         <- extra files the instructions refer to, flat next to SKILL.md
 ```
 
 `SKILL.md` starts with a small header (frontmatter). Only `name` and `description` are [required](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md):
@@ -181,7 +181,7 @@ Just cloned a project that has this file? See [HOW_TO_INSTAL.md](HOW_TO_INSTAL.m
 
 - On start the agent reads only `name` + `description` of every installed skill (cheap).
 - When your prompt matches the description, the agent loads the full `SKILL.md` and follows it.
-- Files next to it (like `assets/popover.css`) are read only when `SKILL.md` points to them.
+- Files next to it (like `popover.css`) are read only when `SKILL.md` points to them.
 
 ## Where to go next
 

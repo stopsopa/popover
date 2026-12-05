@@ -1,5 +1,5 @@
-import toast from "../../../../lib/toast/toast.ts";
-import "../../../../lib/toast/toast.css";
+import toast from "../../../../skills/popover-api/toast.ts";
+import "../../../../skills/popover-api/toast.css";
 
 const types = ["info", "success", "warning", "error"] as const;
 

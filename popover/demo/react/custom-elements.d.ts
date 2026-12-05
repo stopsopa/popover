@@ -6,7 +6,7 @@ declare module "react" {
   interface HTMLAttributes<T> {
     /** interest invokers: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers */
     interestfor?: string;
-    /** natively only on <button> / <input>. With lib/popover.ts on any element */
+    /** natively only on <button> / <input>. With skills/popover-api/popover.ts on any element */
     popoverTarget?: string;
     popoverTargetAction?: "hide" | "show" | "toggle";
   }

@@ -1,5 +1,5 @@
-import "../../../../lib/popover.css";
-import "../../../../lib/popover.ts";
+import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover-api/popover.ts";
 
 export default function Delays() {
   return (
@@ -18,10 +18,24 @@ export default function Delays() {
         data-popover-hover="1000:2000"
       </button>
 
-      <div id="hov-d1" popover="auto" data-popover className="bottom">
+      <div
+        id="hov-d1"
+        popover="auto"
+        data-popover
+        className="bottom"
+        contentEditable="plaintext-only"
+        suppressContentEditableWarning
+      >
         1s to show, 2s to hide
       </div>
-      <div id="hov-d2" popover="manual" data-popover className="bottom">
+      <div
+        id="hov-d2"
+        popover="manual"
+        data-popover
+        className="bottom"
+        contentEditable="plaintext-only"
+        suppressContentEditableWarning
+      >
         1s to show, 2s to hide
       </div>
     </>

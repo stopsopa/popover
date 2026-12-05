@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="../../lib/popover.css" />
-<script type="module" src="../../lib/popover.js"></script>
+<link rel="stylesheet" href="../../skills/popover-api/popover.css" />
+<script type="module" src="../../skills/popover-api/popover.js"></script>
 
 <style>
   #hov-slow {
@@ -9,7 +9,25 @@
 </style>
 
 <button id="hov-slow" interestfor="hov-d1">interestfor</button>
-<button popovertarget="hov-d2" data-popover-hover="1000:2000">data-popover-hover="1000:2000"</button>
+<button popovertarget="hov-d2" data-popover-hover="1000:2000">
+  data-popover-hover="1000:2000"
+</button>
 
-<div id="hov-d1" popover data-popover class="bottom">1s to show, 2s to hide</div>
-<div id="hov-d2" popover="manual" data-popover class="bottom">1s to show, 2s to hide</div>
+<div
+  id="hov-d1"
+  popover
+  data-popover
+  class="bottom"
+  contenteditable="plaintext-only"
+>
+  1s to show, 2s to hide
+</div>
+<div
+  id="hov-d2"
+  popover="manual"
+  data-popover
+  class="bottom"
+  contenteditable="plaintext-only"
+>
+  1s to show, 2s to hide
+</div>

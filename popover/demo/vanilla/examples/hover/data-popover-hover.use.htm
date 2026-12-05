@@ -1,0 +1,8 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
+<script type="module" src="./popover-api/popover.js"></script>
+
+<button popovertarget="my-popover" data-popover-hover>hover me</button>
+
+<div id="my-popover" popover="manual" data-popover>shown by data-popover-hover</div>

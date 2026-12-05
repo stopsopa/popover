@@ -1,0 +1,17 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<style>
+  #my-field {
+    anchor-name: --my-field;
+  }
+  /* overrides the implicit anchor (the button) */
+  #my-popover {
+    position-anchor: --my-field;
+  }
+</style>
+
+<input id="my-field" />
+<button popovertarget="my-popover">Toggle</button>
+
+<div id="my-popover" popover data-popover class="bottom-left">anchored to the input</div>

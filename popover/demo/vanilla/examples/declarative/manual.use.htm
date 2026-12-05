@@ -1,0 +1,10 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<!-- manual: no light dismiss, no Esc, several can be open at once -->
+<button popovertarget="my-popover">Toggle</button>
+
+<div id="my-popover" popover="manual" data-popover class="bottom-left">
+  Stays open until closed
+  <button popovertarget="my-popover" popovertargetaction="hide">Close</button>
+</div>

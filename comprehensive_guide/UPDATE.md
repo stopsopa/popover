@@ -16,7 +16,7 @@ There are two different "updates":
 Edit the files and push to the default branch of the [repo](https://github.com/stopsopa/skill-popover-api). That's all.
 
 ```sh
-# edit skills/popover-api/SKILL.md or skills/popover-api/assets/popover.css
+# edit skills/popover-api/SKILL.md or skills/popover-api/popover.css
 git add skills
 git commit -m "popover-api: improve positioning rules"
 git push

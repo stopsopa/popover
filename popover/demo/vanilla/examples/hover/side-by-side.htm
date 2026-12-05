@@ -1,14 +1,16 @@
-<link rel="stylesheet" href="../../lib/popover.css" />
-<script type="module" src="../../lib/popover.js"></script>
+<link rel="stylesheet" href="../../skills/popover-api/popover.css" />
+<script type="module" src="../../skills/popover-api/popover.js"></script>
 
 <button interestfor="hov-a">interestfor</button>
 <button popovertarget="hov-b" data-popover-hover>data-popover-hover</button>
 
 <div id="hov-a" popover data-popover class="bottom">
-  native, <a href="#side-by-side">a link</a>
+  <span contenteditable="plaintext-only">native</span>,
+  <a href="#side-by-side">a link</a>
   <button popovertarget="hov-a" popovertargetaction="hide">Close</button>
 </div>
 <div id="hov-b" popover="manual" data-popover class="bottom">
-  popover.js, <a href="#side-by-side">a link</a>
+  <span contenteditable="plaintext-only">popover.js</span>,
+  <a href="#side-by-side">a link</a>
   <button popovertarget="hov-b" popovertargetaction="hide">Close</button>
 </div>

@@ -1,7 +1,7 @@
 import type { MouseEvent } from "react";
 
-import "../../../../lib/popover.css";
-import "../../../../lib/popover.ts"; // popovertarget on <li>
+import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover-api/popover.ts"; // popovertarget on <li>
 import "../../../menu.css";
 
 type Item = { label: string; items?: Item[] };

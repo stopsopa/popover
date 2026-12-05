@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, searchForWorkspaceRoot } from "vite";
 
 /**
  * Vite builds: the homepage and the React demos (multi page - every demo is a real html file).
  *
- * Vanilla demos (demo/vanilla) and the library (lib/) are NOT processed by Vite build:
+ * Vanilla demos (demo/vanilla) and the skill (skills/popover-api) are NOT processed by Vite build:
  * scripts/assemble.ts copies them to dist/ as they are (native ES modules, no bundler).
  *
  * Ports: DEV_PORT / PROD_PORT are defined in ../xx.ts (xx dev, xx prod).
@@ -21,6 +21,11 @@ export default defineConfig({
   server: {
     port: Number(process.env.DEV_PORT || 5183),
     strictPort: true,
+    fs: {
+      // skills/ is a symlink to ../skills (the directory of the skill, outside of this project):
+      // the files are served from their real place
+      allow: [searchForWorkspaceRoot(process.cwd()), "../skills"],
+    },
   },
   optimizeDeps: {
     entries: reactPages,

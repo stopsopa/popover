@@ -1,5 +1,5 @@
-import "../../../../lib/popover.css";
-import "../../../../lib/popover.ts"; // once per application, nothing to call
+import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover-api/popover.ts"; // once per application, nothing to call
 
 export default function SpanClick() {
   return (

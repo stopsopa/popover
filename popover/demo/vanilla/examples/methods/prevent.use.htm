@@ -1,0 +1,18 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<label><input type="checkbox" id="my-agree" /> I agree</label>
+<button popovertarget="my-popover">Toggle the popover</button>
+
+<div id="my-popover" popover data-popover class="right">Thank you for agreeing</div>
+
+<script type="module">
+  const agree = document.getElementById("my-agree");
+
+  // only opening can be cancelled
+  document.getElementById("my-popover").addEventListener("beforetoggle", (e) => {
+    if (e.newState === "open" && !agree.checked) {
+      e.preventDefault();
+    }
+  });
+</script>

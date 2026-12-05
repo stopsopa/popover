@@ -1,0 +1,13 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<style>
+  /* one popover, a group, or :root for the whole page */
+  #my-popover {
+    --popover-offset: 30px;
+  }
+</style>
+
+<button popovertarget="my-popover">anchor</button>
+
+<div id="my-popover" popover data-popover class="right">30px away</div>

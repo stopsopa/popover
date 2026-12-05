@@ -123,7 +123,7 @@ export default function Playground() {
         ></ace-editor>
       </div>
 
-      <Draggable name="press" style={{ left: 130, top: 470 }}>
+      <Draggable name="press" style={{ left: 782, top: 89 }}>
         <span data-drag-handle></span>
         <button ref={button} id="pos-button" popoverTarget="pos-press">
           press

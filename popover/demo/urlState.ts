@@ -8,7 +8,7 @@
  *   ?p=right&o=30   the grid of "Positions": class and offset  (examples/positions/playground.*)
  *   ?l=1            ... and "no horizontal scroll"
  *   ?a=...&b=...    ... and the texts typed into its two popovers (contenteditable)
- *   ?d=press.130.100~hover.470.100      positions of the draggable boxes: name.left.top  (demo/bindDrag.ts)
+ *   ?d=press.130.100,hover.470.100      positions of the draggable boxes: name.left.top  (demo/bindDrag.ts)
  *   ?h2=N4Ig...     code of example 2 edited in the native JS flavour (html), compressed with lz-string
  *   ?x2=N4Ig...     code of example 2 edited in the React flavour (tsx)
  *                   Two keys: the two flavours show different code, each page restores its own.
@@ -64,10 +64,11 @@ export const guideConfig = {
 
 export const playgroundConfig = {
   position: {
-    default: "top",
+    default: "right-bottom",
     key: "p",
     encode: (value: string) => value,
-    decode: (value: string) => (positions.includes(value) ? value : "top"),
+    decode: (value: string) =>
+      positions.includes(value) ? value : "right-bottom",
   },
   offset: {
     default: 10,
@@ -102,7 +103,7 @@ export const playgroundConfig = {
   },
 };
 
-/** positions of the draggable boxes of a page: { press: [130, 100] } <-> press.130.100~hover.470.100 */
+/** positions of the draggable boxes of a page: { press: [130, 100] } <-> press.130.100,hover.470.100 */
 export type Boxes = Record<string, [number, number]>;
 
 export const dragConfig = {
@@ -115,9 +116,15 @@ export const dragConfig = {
         .join(","),
     decode: (value: string) => {
       const boxes: Boxes = {};
-      for (const part of value.split("~")) {
-        const match = /^([a-z0-9-]+)\.(-?\d+)\.(-?\d+)$/.exec(part);
-        if (match) boxes[match[1]] = [Number(match[2]), Number(match[3])];
+      // "~" and fractions: links made by older versions of the page
+      for (const part of value.split(/[,~]/)) {
+        const match =
+          /^([a-z0-9-]+)\.(-?\d+(?:\.\d+)?)\.(-?\d+(?:\.\d+)?)$/.exec(part);
+        if (match)
+          boxes[match[1]] = [
+            Math.round(Number(match[2])),
+            Math.round(Number(match[3])),
+          ];
       }
       return boxes;
     },

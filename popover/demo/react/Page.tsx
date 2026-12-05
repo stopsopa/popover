@@ -277,6 +277,10 @@ export default function Page({
         <a href="../../" className="gcp-css secondary">
           up ..
         </a>
+        {/* the guide opens its demo links in this flavour (?f=react, guideConfig in ../urlState.ts) */}
+        <a href="../../guide.html?f=react" className="gcp-css secondary" data-testid="guide">
+          guide
+        </a>
         <a
           href={`../vanilla/${demo.slug}.html${search}`}
           className="gcp-css secondary"

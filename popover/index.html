@@ -14,11 +14,6 @@
         }
       }
     </style>
-    <!-- <alert-box> web component -->
-    <script
-      vite-ignore
-      src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"
-    ></script>
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
@@ -33,6 +28,22 @@
     >
     <div class="home gcp-css">
       <h1>popover</h1>
+
+      <!-- the guide is the best entry point: big and first, cards filled by demo/home.ts -->
+      <section class="start-here" aria-labelledby="start-here-title">
+        <h2 id="start-here-title">
+          Start here:
+          <a href="./guide.html" class="gcp-css" data-testid="guide"
+            >the guide</a
+          >
+        </h2>
+        <p>
+          Not sure which demo you need? Look up what you want to build: every
+          link opens the right demo, on the right tab, with the code to copy.
+        </p>
+        <div class="start-cards no-gcp-css"></div>
+      </section>
+
       <p>
         The native Popover API and CSS anchor positioning, step by step: from
         two HTML attributes to menus and toasts. Every demo exists in two
@@ -46,17 +57,7 @@
         Declarative HTML first, JavaScript only when attributes are not enough.
       </p>
 
-      <alert-box type="tip" alert="Start here">
-        <p>
-          <a href="./guide.html" class="gcp-css" data-testid="guide"
-            >Glossary, UI components, use cases</a
-          >
-        </p>
-        What the features are called (MDN, caniuse), the names of UI components
-        (tooltip, toast, dropdown ...) and situations with their solution: every
-        link opens the right demo, on the right tab, with the code to copy.
-      </alert-box>
-
+      <h2>All demos, step by step</h2>
       <table id="demos">
         <thead>
           <tr>

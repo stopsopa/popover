@@ -66,6 +66,7 @@ page.innerHTML = `
   <!-- the page without its query string: every state kept in the url back to its default -->
   <a href="./${demo.slug}.html" class="gcp-css" data-testid="reset">reset</a>
   <a href="../../" class="gcp-css secondary">up ..</a>
+  <a href="../../guide.html" class="gcp-css secondary" data-testid="guide">guide</a>
   <a class="gcp-css secondary" id="other-flavour">the same in React</a>
   <a href="${sourceUrl(`demo/vanilla/examples/${demo.slug}`)}" class="gcp-css secondary" target="_blank">source</a>
   <span class="spacer"></span>

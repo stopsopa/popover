@@ -13,6 +13,7 @@ export default function Scroll() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-scroll"
         open={open}
         onClose={() => setOpen(false)}

@@ -14,6 +14,7 @@ export default function Buttons() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-buttons"
         open={open}
         onClose={() => setOpen(false)}

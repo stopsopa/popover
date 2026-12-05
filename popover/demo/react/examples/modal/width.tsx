@@ -13,6 +13,7 @@ export default function Width() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-width"
         open={open}
         onClose={() => setOpen(false)}

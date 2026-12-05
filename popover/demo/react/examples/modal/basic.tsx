@@ -12,6 +12,7 @@ export default function Basic() {
       {/* onClose: Esc or × asked to close it. It stays open until open is false */}
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-basic"
         open={open}
         onClose={() => setOpen(false)}

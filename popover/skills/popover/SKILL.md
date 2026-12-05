@@ -338,6 +338,10 @@ const { show, dismiss, clear, getToasts } = useToaster();
 
 ## [modal] Modal dialog
 
+One web component, `<popover-modal>` ([modal.js](modal.js)), and its React wrapper `<Modal>`
+([PopoverModal.tsx](PopoverModal.tsx), imports modal.js). Same features, same names: an attribute is a prop.
+No stylesheet: the look (dialog of the Google Cloud console) is in the shadow DOM, nothing leaks in or out.
+
 ```html
 <script type="module" src="modal.js"></script>
 <style>
@@ -349,77 +353,100 @@ const { show, dismiss, clear, getToasts } = useToaster();
 
 <button popovertarget="confirm">Delete</button>
 
-<popover-modal id="confirm" header="Delete the file?" width="400px">
+<popover-modal id="confirm" header="Delete the file?" width="400px" animation="fade">
   <p>This can not be undone.</p>
-  <button slot="footer" popovertarget="confirm" popovertargetaction="hide">
-    Cancel
-  </button>
+  <button slot="footer" popovertarget="confirm" popovertargetaction="hide">Cancel</button>
   <button slot="footer" id="yes">Delete</button>
 </popover-modal>
 ```
-
-The element is a `popover="manual"` (it sets that itself), so `popovertarget` buttons open and close it with no
-JavaScript, and it is above everything with no z-index. No stylesheet: its look (the dialog of the Google Cloud
-console) is in its shadow DOM, nothing leaks in or out. Put it anywhere in the page, not inside of a hidden
-element.
-
-| Attribute              | Default   | What                                                                                  |
-| ---------------------- | --------- | ------------------------------------------------------------------------------------- |
-| `open`                 | -         | shown. Also `.open`, `show()`, `close()`, `toggle()`                                  |
-| `header="text"`        | no header | title. Markup: `<span slot="header">`                                                 |
-| `width="500px"`        | `500px`   | any css length (`90%`, `60rem`). Never wider than the window minus `--modal-margin`   |
-| `backdrop="false"`     | on        | off: no dimmed + blurred layer, the page behind stays usable                          |
-| `light-dismiss`        | off       | a click on the backdrop closes the modal                                              |
-| `close-button="false"` | on        | off: no × in the header                                                               |
-| `animation`            | `none`    | `scale`, `fade`, `slide-up`, `slide-down`. Speed: `--modal-duration`                  |
-| `buttons`              | `right`   | footer: `left`, `center`, `between` (first element left, last right: group the rest)  |
-
-- Flags: present or `"true"` = on, `"false"` = off.
-- Slots: `slot="header"`, `slot="footer"` (any buttons, text), everything else is the content. Content taller than
-  the window scrolls, header and footer stay.
-- Esc (only the modal opened last), × and the backdrop ask before closing: a cancelable `close` event,
-  `event.detail.reason` = `escape` | `close-button` | `backdrop`. `event.preventDefault()` keeps it open
-  (unsaved changes). `close()` and `popovertargetaction="hide"` do not ask. After any change: the native
-  `toggle` event.
-- Keyboard, with the backdrop: focus moves in (`autofocus` on an element inside, or the dialog), Tab stays inside,
-  focus returns when it closes.
-- Look: `--modal-background`, `--modal-color`, `--modal-title-color`, `--modal-font`, `--modal-title-font`,
-  `--modal-border`, `--modal-radius`, `--modal-shadow`, `--modal-padding`, `--modal-width`, `--modal-margin`,
-  `--modal-backdrop`, `--modal-blur`, `--modal-duration` on the element or any parent, and
-  `popover-modal::part(dialog | header | close | body | footer | backdrop)`.
-- Buttons are the project's own. With gcp-css: `class="gcp-css"` on the modal, `class="secondary"` on a button
-  for the text-only buttons of the Google Cloud console.
-- A second modal over the first: a sibling element, not nested. Popovers ([base], [hover]) work inside.
-- The page behind is blocked for the pointer and Tab, but not inert for assistive technology: when that is
-  required use `<dialog>.showModal()`.
-
-React: [PopoverModal.tsx](PopoverModal.tsx) renders the same element, each attribute is a prop.
 
 ```tsx
 import { Modal } from "./PopoverModal.tsx"; // + modal.js next to it
 
 const [open, setOpen] = useState(false);
 
+<button onClick={() => setOpen(true)}>Delete</button>
+
 <Modal
   open={open}
-  onClose={(reason) => setOpen(false)} // Esc, ×, backdrop asked. Not setting it = stays open
-  header="Delete the file?" // text or any node
-  footer={<button onClick={() => setOpen(false)}>Cancel</button>} // any node
+  onClose={() => setOpen(false)} // Esc, ×, backdrop asked to close
+  header="Delete the file?"
   width="400px"
-  backdrop={true}
-  lightDismiss={false}
-  closeButton={true}
-  animation="scale"
-  buttons="right"
-  onToggle={(open) => {}}
+  animation="fade"
+  footer={
+    <>
+      <button onClick={() => setOpen(false)}>Cancel</button>
+      <button onClick={remove}>Delete</button>
+    </>
+  }
 >
   <p>This can not be undone.</p>
 </Modal>;
 ```
 
-It stays mounted while closed (state of the content is kept, the exit can animate) and needs no portal. Without
-the `open` prop it keeps its own state: `<Modal id="x">` + `<button popoverTarget="x">`, or a `ref`
-(`ref.current.show()`).
+| Attribute (html)                  | Prop (React)          | Default   | What                                                                                 |
+| --------------------------------- | --------------------- | --------- | ------------------------------------------------------------------------------------ |
+| `open`                            | `open`                | closed    | shown or not                                                                         |
+| `header="text"` / `slot="header"` | `header` (any node)   | no header | title bar with the ×                                                                 |
+| `slot="footer"`                   | `footer` (any node)   | no footer | any buttons, text, links                                                             |
+| other children                    | `children`            |           | the content: scrolls when taller than the window, header and footer stay             |
+| `width="500px"`                   | `width` (number = px) | `500px`   | any css length (`90%`, `60rem`). Never wider than the window minus `--modal-margin`  |
+| `backdrop="false"`                | `backdrop={false}`    | on        | off: no dimmed + blurred layer, the page behind stays usable                         |
+| `light-dismiss`                   | `lightDismiss`        | off       | a click on the backdrop closes the modal                                             |
+| `close-button="false"`            | `closeButton={false}` | on        | off: no × in the header                                                              |
+| `animation="fade"`                | `animation`           | `none`    | entry and exit: `scale`, `fade`, `slide-up`, `slide-down`. Speed: `--modal-duration` |
+| `buttons="left"`                  | `buttons`             | `right`   | footer: `left`, `center`, `between` (first element left, last right: group the rest) |
+| event `close`                     | `onClose(reason)`     |           | asked to close: `escape`, `close-button`, `backdrop`                                 |
+| event `toggle`                    | `onToggle(open)`      |           | after it opened / closed, whatever did it                                            |
+
+Html flags (`backdrop`, `light-dismiss`, `close-button`): present or `"true"` = on, `"false"` = off.
+
+**Open and close, html.** The element is a `popover="manual"` (set by itself), any of these works:
+
+- no JavaScript: `<button popovertarget="id">`, inside of the modal `popovertargetaction="hide"`
+- the attribute: `modal.setAttribute("open", "")` / `removeAttribute("open")`; in the markup `<popover-modal open>`
+  = open from the start. Presence counts (`open="false"` is open). It follows the state: removed when Esc closes
+- script: `modal.open = true`, `show()`, `close()`, `toggle()`, also `showPopover()` / `hidePopover()`
+
+**Asking before closing.** Esc (only the modal opened last), × and the backdrop do not close directly:
+
+```js
+modal.addEventListener("close", (event) => {
+  // event.detail.reason: "escape" | "close-button" | "backdrop"
+  if (unsaved) event.preventDefault(); // stays open
+});
+modal.addEventListener("toggle", (event) => {}); // event.newState: "open" | "closed"
+```
+
+`close()`, `open = false` and `popovertargetaction="hide"` do not ask.
+
+**React.**
+
+- With `open` the modal is controlled: it closes only when `open` becomes false. `onClose` is the question,
+  not setting the state is the refusal. `reason` can also be `"invoker"`: something closed it without asking
+  (`hidePopover()`, a `popoverTargetAction="hide"` button), follow with `setOpen(false)`.
+- Without `open` it keeps its own state: `<Modal id="x">` + `<button popoverTarget="x">`, or
+  `<Modal ref={modal}>` + `modal.current.show()`.
+- It stays mounted while closed (hidden by the browser): that is what lets the exit animate, and the state of
+  the content survives. Do not render it conditionally (`{open && <Modal>}` = no exit animation). Fresh content
+  on every opening: change a `key` on the content.
+- No portal: it is in the top layer, put it anywhere. `id`, `className`, `style`, `data-*` go to the element.
+- TypeScript: the file declares the `<popover-modal>` tag for JSX, the element can be used directly too.
+
+**Details.**
+
+- Keyboard, with the backdrop: focus moves in (`autofocus` on an element inside, otherwise the dialog), Tab
+  stays inside, focus returns to where it was when it closes.
+- Look: `--modal-background`, `--modal-color`, `--modal-title-color`, `--modal-font`, `--modal-title-font`,
+  `--modal-border` (lines, none by default), `--modal-radius`, `--modal-shadow`, `--modal-padding`,
+  `--modal-width`, `--modal-margin`, `--modal-backdrop`, `--modal-blur`, `--modal-duration` on the element or
+  any parent, and `popover-modal::part(dialog | header | close | body | footer | backdrop)`.
+- Buttons and content are the project's own markup, styled by its css. With gcp-css: `class="gcp-css"` on the
+  modal, `class="secondary"` on a button for the text-only buttons of the Google Cloud console.
+- A second modal over the first: a sibling element, not nested. Popovers ([base], [hover]) work inside.
+- Not inside of a hidden (`display: none`) element: it would not be rendered.
+- The page behind is blocked for the pointer and Tab, but not inert for assistive technology: when that is
+  required use `<dialog>.showModal()`.
 
 ## [react]
 

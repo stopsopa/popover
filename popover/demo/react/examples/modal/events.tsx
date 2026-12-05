@@ -20,6 +20,7 @@ export default function Events() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-ev"
         ref={modal}
         open={open}

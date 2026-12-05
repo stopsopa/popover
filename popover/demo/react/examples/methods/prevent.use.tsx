@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-// once per application (main.tsx): popover.css from the popover-api skill, copied to ./popover-api/
-import "./popover-api/popover.css";
+// once per application (main.tsx): popover.css from the popover skill, copied to ./popover/
+import "./popover/popover.css";
 
 export default function Example() {
   const [agree, setAgree] = useState(false);

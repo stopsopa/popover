@@ -1,4 +1,4 @@
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
 export default function Hint() {

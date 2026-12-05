@@ -1,7 +1,7 @@
 import type { MouseEvent } from "react";
 
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts"; // popovertarget on <li>
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts"; // popovertarget on <li>
 import "../../../menu.css";
 import Draggable from "../../Draggable.tsx"; // draggable box of the demo pages only, not a part of the solution
 

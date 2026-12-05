@@ -1,6 +1,6 @@
 # How to install a skill
 
-Example: https://www.skills.sh/stopsopa/skill-popover-api
+Example: https://www.skills.sh/stopsopa/popover
 
 Requires [Node.js](https://nodejs.org) (the [CLI docs](https://github.com/vercel-labs/skills#readme) say 22.20 or later).
 
@@ -9,7 +9,7 @@ Requires [Node.js](https://nodejs.org) (the [CLI docs](https://github.com/vercel
 Run this in the root of your project:
 
 ```sh
-npx skills add stopsopa/skill-popover-api
+npx skills add stopsopa/popover
 ```
 
 The CLI asks a few questions (which skill, which agent, project or global, symlink or copy).
@@ -18,7 +18,7 @@ The defaults are fine.
 To only look at what the repo offers, without installing:
 
 ```sh
-npx skills add stopsopa/skill-popover-api --list
+npx skills add stopsopa/popover --list
 ```
 
 ## Useful flags
@@ -27,7 +27,7 @@ Full list: [commands.md](https://github.com/vercel-labs/skills/blob/main/docs/co
 
 | Flag | Meaning |
 | --- | --- |
-| `--skill popover-api` | install only this skill from the repo |
+| `--skill popover` | install only this skill from the repo |
 | `-a claude-code` | install for this agent only ([list of agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)) |
 | `-g` | global: available in all your projects (goes to your home directory) |
 | `--copy` | real copies instead of symlinks |
@@ -36,7 +36,7 @@ Full list: [commands.md](https://github.com/vercel-labs/skills/blob/main/docs/co
 Example without any questions:
 
 ```sh
-npx skills add stopsopa/skill-popover-api --skill popover-api -a claude-code -y
+npx skills add stopsopa/popover --skill popover -a claude-code -y
 ```
 
 ## Project or global?
@@ -49,8 +49,8 @@ npx skills add stopsopa/skill-popover-api --skill popover-api -a claude-code -y
 ## What appears in your project
 
 ```
-.agents/skills/popover-api/     <- the real files
-.claude/skills/popover-api      <- symlink to the above (one per chosen agent)
+.agents/skills/popover/     <- the real files
+.claude/skills/popover      <- symlink to the above (one per chosen agent)
 skills-lock.json                <- where the skill came from + which commit + files hash
 ```
 
@@ -118,10 +118,10 @@ Details: [UPDATE.md](UPDATE.md)
 
 ```sh
 npx skills list                  # what is installed
-npx skills remove popover-api    # uninstall
+npx skills remove popover    # uninstall
 ```
 
-To use it, just ask your agent (more prompts in the [README](https://github.com/stopsopa/skill-popover-api#readme), all positioning classes on the [demo page](https://stopsopa.github.io/skill-popover-api/demo/index.html)), e.g.:
+To use it, just ask your agent (more prompts in the [README](https://github.com/stopsopa/popover#readme), all positioning classes on the [demo page](https://stopsopa.github.io/popover/)), e.g.:
 
 ```
 Use popover api skill to render element with id popover on top of button with class trigger.
@@ -130,20 +130,20 @@ Use popover api skill to render element with id popover on top of button with cl
 ## Pin a specific version
 
 ```sh
-npx skills add stopsopa/skill-popover-api@v1.0.0 --skill popover-api
+npx skills add stopsopa/popover@v1.0.0 --skill popover
 ```
 
-`@v1.0.0` is a git tag (or a full commit sha) in the [skill repo](https://github.com/stopsopa/skill-popover-api/tags). It works only if the author created such a tag.
+`@v1.0.0` is a git tag (or a full commit sha) in the [skill repo](https://github.com/stopsopa/popover/tags). It works only if the author created such a tag.
 
 ## Don't want telemetry?
 
 What is collected: [skills.sh/docs/cli](https://www.skills.sh/docs/cli)
 
 ```sh
-DISABLE_TELEMETRY=1 npx skills add stopsopa/skill-popover-api
+DISABLE_TELEMETRY=1 npx skills add stopsopa/popover
 ```
 
-(Such an install is not counted on [skills.sh](https://www.skills.sh/stopsopa/skill-popover-api).)
+(Such an install is not counted on [skills.sh](https://www.skills.sh/stopsopa/popover).)
 
 Trouble? See [troubleshooting.md](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md).
 

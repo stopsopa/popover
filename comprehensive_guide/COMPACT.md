@@ -17,25 +17,25 @@ npx -y skills@1.9.0 experimental_install --frozen-lockfile
 # --frozen-lockfile  fail instead of modifying skills-lock.json if the restore doesn't match it (like `npm ci` vs `npm install`); already the default in CI
 
   # to fix potential issues with --frozen-lockfile
-    NODE_OPTIONS= npx -y skills@1.9.0 experimental_install --no-frozen-lockfile](https://github.com/stopsopa/skill-popover-api/tree/main/comprehensive_guide)
+    NODE_OPTIONS= npx -y skills@1.9.0 experimental_install --no-frozen-lockfile](https://github.com/stopsopa/popover/tree/main/comprehensive_guide)
 
 ```
 
 # just create 
 
-`skills/popover-api/SKILL.md`
+`skills/popover/SKILL.md`
 
-with ( you can use `npx skills init popover-api`)
+with ( you can use `npx skills init popover`)
 
 ```
 ---
-name: popover-api
+name: popover
 description: Use this skill every time one desire to place one element (tooltip, menu, popover, modal etc) in relation to some other element on the page. Always use the modern native browser popover api, not css positioning hacks.
 license: GPL-2.0-only
 metadata:
   author: stopsopa
   version: "1.0"
-  website: https://github.com/stopsopa/skill-popover-api
+  website: https://github.com/stopsopa/popover
 ---
 ```
 
@@ -46,24 +46,24 @@ from now on:
 ```
 
 # to test
-    npx skills add stopsopa/skill-popover-api --list
+    npx skills add stopsopa/popover --list
   
 # to install
 
-    npx skills add stopsopa/skill-popover-api
-    npx skills add stopsopa/skill-popover-api -a claude-code
+    npx skills add stopsopa/popover
+    npx skills add stopsopa/popover -a claude-code
     # With no questions at all:
-        npx skills add stopsopa/skill-popover-api -a claude-code -y
+        npx skills add stopsopa/popover -a claude-code -y
 
     # For all your projects instead of just this one, add -g:
-        npx skills add stopsopa/skill-popover-api -a claude-code -g
+        npx skills add stopsopa/popover -a claude-code -g
 
     npx skills add stopsopa/stopsopa.github.io -s page -a claude-code -y
     
 
 After the project install you should have:
-    .agents/skills/popover-api/     <- the real files
-    .claude/skills/popover-api      <- link to them; this is what Claude Code reads
+    .agents/skills/popover/     <- the real files
+    .claude/skills/popover      <- link to them; this is what Claude Code reads
     skills-lock.json  
 
 ```
@@ -84,13 +84,13 @@ why useful: it is the same search the CLI does for users, but on your **uncommit
 - is `name` + `description` ok? (broken header -> skill skipped with a warning)
 - with many skills: are all listed? (same `name:` twice -> only the first one shows)
 
-`npx skills add stopsopa/skill-popover-api --list` checks the same, but for what is already **pushed** to GitHub.
+`npx skills add stopsopa/popover --list` checks the same, but for what is already **pushed** to GitHub.
 
 real local install without push (e.g. to try the skill in another project):
 
 ```
 cd ../some-project
-npx skills add ../skill-popover-api
+npx skills add ../popover
 ```
 
 # multiple skills in one repo
@@ -98,7 +98,7 @@ npx skills add ../skill-popover-api
 to install them all
 
 ```
-npx skills add stopsopa/skill-popover-api --skill '*'
+npx skills add stopsopa/popover --skill '*'
 ```
 
 what happens depending on `--skill`:
@@ -130,7 +130,7 @@ only skill folders are copied - nothing else from the repo, no npm packages.
 fully explicit, no questions:
 
 ```
-npx skills add stopsopa/skill-popover-api --skill '*' -a claude-code -y
+npx skills add stopsopa/popover --skill '*' -a claude-code -y
 ```
 
 # daily usage (in a project that uses skills)
@@ -139,8 +139,8 @@ npx skills add stopsopa/skill-popover-api --skill '*' -a claude-code -y
 npx skills list       # what is installed + state (tracked / modified / missing)
 npx skills check      # is there a newer version? any local edits?
 npx skills update     # take newer versions
-npx skills update popover-api   # only one
-npx skills remove popover-api
+npx skills update popover   # only one
+npx skills remove popover
 ```
 
 # global skills (your user dir in the OS)
@@ -154,7 +154,7 @@ npx skills list -g                  # show global skills
 npx skills list -g -a claude-code   # ... for one agent only
 npx skills add owner/repo -g        # install globally
 npx skills update -g                # update global ones
-npx skills remove popover-api -g    # remove a global one
+npx skills remove popover -g    # remove a global one
 ```
 
 or just look at the folders:
@@ -182,7 +182,7 @@ what `update` touches:
 | `npx skills update -p` | only this project (`./.agents/skills`, `./skills-lock.json`) - best for daily use |
 | `npx skills update -g` | only global (`~/.agents/skills`) |
 | `npx skills update -y` | no question: project if you are in a project dir, otherwise global |
-| `npx skills update popover-api` | only that skill |
+| `npx skills update popover` | only that skill |
 
 - only skills recorded in the lock file - hand-made skill folders are left alone
 - skills already up to date are skipped
@@ -190,14 +190,14 @@ what `update` touches:
 
 nothing updates by itself. `update` overwrites local edits in the skill folder.
 
-author side: just edit `skills/popover-api/*`, commit, push. No re-publish.
+author side: just edit `skills/popover/*`, commit, push. No re-publish.
 
 # remove
 
 | command | removes from |
 | --- | --- |
-| `npx skills remove popover-api` | **this project**: `./.agents/skills/popover-api`, links like `./.claude/skills/popover-api`, entry in `./skills-lock.json` |
-| `npx skills remove popover-api -g` | **your user dir**: `~/.agents/skills/popover-api` + links like `~/.claude/skills/popover-api` |
+| `npx skills remove popover` | **this project**: `./.agents/skills/popover`, links like `./.claude/skills/popover`, entry in `./skills-lock.json` |
+| `npx skills remove popover -g` | **your user dir**: `~/.agents/skills/popover` + links like `~/.claude/skills/popover` |
 
 - default = project. Global is untouched without `-g`
 - installed in both? removing one leaves the other, agent still sees it

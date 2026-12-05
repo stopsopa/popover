@@ -1,5 +1,5 @@
-// once per application (main.tsx): popover.css from the popover-api skill, copied to ./popover-api/
-import "./popover-api/popover.css";
+// once per application (main.tsx): popover.css from the popover skill, copied to ./popover/
+import "./popover/popover.css";
 
 // manual: no light dismiss, no Esc, several can be open at once
 export default function Example() {

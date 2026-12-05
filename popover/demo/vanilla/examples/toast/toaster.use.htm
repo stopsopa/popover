@@ -1,5 +1,5 @@
-<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
-<link rel="stylesheet" href="./popover-api/toast.css" />
+<!-- once per page: toast.css + toast.js from the popover skill, copied to ./popover/ -->
+<link rel="stylesheet" href="./popover/toast.css" />
 
 <!-- a toaster with its own defaults. Attributes: position, timeout, intent, max-toasts -->
 <popover-toaster
@@ -10,7 +10,7 @@
 ></popover-toaster>
 
 <script type="module">
-  import { defaults, show } from "./popover-api/toast.js";
+  import { defaults, show } from "./popover/toast.js";
 
   // every toaster of the page, below their own settings (built in: top-right, 5000 ms)
   defaults.timeout = 6000;

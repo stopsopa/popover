@@ -1,5 +1,5 @@
-import { useToaster } from "../../../../skills/popover-api/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
-import type { Position } from "../../../../skills/popover-api/toast.js";
+import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
+import type { Position } from "../../../../skills/popover/toast.js";
 import { useKnobs } from "../../knobs.tsx";
 
 export default function Placement() {

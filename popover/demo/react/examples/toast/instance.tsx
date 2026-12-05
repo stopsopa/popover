@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import { useToaster } from "../../../../skills/popover-api/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
-import type { ReactToastInstance } from "../../../../skills/popover-api/ToasterContextProvider.tsx";
+import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
+import type { ReactToastInstance } from "../../../../skills/popover/ToasterContextProvider.tsx";
 
 export default function Instance() {
   const { show, clear, getToasts } = useToaster();

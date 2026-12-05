@@ -1,8 +1,8 @@
 import {
   ToasterContextProvider,
   useToaster,
-} from "../../../../skills/popover-api/ToasterContextProvider.tsx";
-import { defaults } from "../../../../skills/popover-api/toast.js";
+} from "../../../../skills/popover/ToasterContextProvider.tsx";
+import { defaults } from "../../../../skills/popover/toast.js";
 
 let n = 0;
 

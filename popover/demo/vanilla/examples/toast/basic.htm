@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="../../skills/popover-api/toast.css" />
+<link rel="stylesheet" href="../../skills/popover/toast.css" />
 
 <button data-intent="none">none</button>
 <button data-intent="primary">primary</button>
@@ -8,7 +8,7 @@
 <button id="toa-long">a long message</button>
 
 <script type="module">
-  import { show } from "../../skills/popover-api/toast.js";
+  import { show } from "../../skills/popover/toast.js";
 
   document.querySelectorAll("[data-intent]").forEach((button) => {
     button.addEventListener("click", () => {

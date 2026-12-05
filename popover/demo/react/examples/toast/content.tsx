@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useToaster } from "../../../../skills/popover-api/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
+import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
 
 export default function Content() {
   const { show } = useToaster();

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 
 // not in the types of TypeScript yet
 type InterestEvent = Event & { source: Element };

@@ -1,5 +1,5 @@
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts";
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts";
 import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
 export default function SideBySide() {

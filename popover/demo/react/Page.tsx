@@ -226,12 +226,12 @@ function ExampleBody({
                 not run here: the minimal version for your project. Copy the
                 files it imports from the{" "}
                 <a
-                  href={`${github}/tree/main/skills/popover-api`}
+                  href={`${github}/tree/main/skills/popover`}
                   target="_blank"
                 >
-                  popover-api skill
+                  popover skill
                 </a>{" "}
-                to ./popover-api/
+                to ./popover/
               </Code>
             </Tab>
           </Tabs>

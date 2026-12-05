@@ -1,9 +1,9 @@
 // ---- main.tsx: once, around the whole application. Props: defaults of all toasts (any option of show() + maxToasts)
-import "./popover-api/toast.css";
+import "./popover/toast.css";
 import {
   ToasterContextProvider,
   useToaster,
-} from "./popover-api/ToasterContextProvider.tsx"; // + toast.js next to it
+} from "./popover/ToasterContextProvider.tsx"; // + toast.js next to it
 
 // createRoot(document.getElementById("root")!).render(
 //   <ToasterContextProvider position="top-right" timeout={5000}>

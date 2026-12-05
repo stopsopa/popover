@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="../../skills/popover-api/toast.css" />
+<link rel="stylesheet" href="../../skills/popover/toast.css" />
 
 <button id="toa-text">text</button>
 <button id="toa-html">HTML</button>
@@ -8,7 +8,7 @@
 <pre id="toa-content-log" class="log"></pre>
 
 <script type="module">
-  import { show } from "../../skills/popover-api/toast.js";
+  import { show } from "../../skills/popover/toast.js";
 
   const log = (text) =>
     document.getElementById("toa-content-log").prepend(`${text}\n`);

@@ -1,4 +1,4 @@
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 
 export default function Named() {
   return (

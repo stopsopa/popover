@@ -5,7 +5,7 @@ import { defineConfig, searchForWorkspaceRoot } from "vite";
 /**
  * Vite builds: the homepage and the React demos (multi page - every demo is a real html file).
  *
- * Vanilla demos (demo/vanilla) and the skill (skills/popover-api) are NOT processed by Vite build:
+ * Vanilla demos (demo/vanilla) and the skill (skills/popover) are NOT processed by Vite build:
  * scripts/assemble.ts copies them to dist/ as they are (native ES modules, no bundler).
  *
  * Ports: DEV_PORT / PROD_PORT are defined in ../xx.ts (xx dev, xx prod).
@@ -18,7 +18,7 @@ const reactPages = fs
 export default defineConfig({
   base: "./",
   plugins: [react()],
-  // ../skills/popover-api/*.tsx lives outside of this directory, so outside of its node_modules: take React from here
+  // ../skills/popover/*.tsx lives outside of this directory, so outside of its node_modules: take React from here
   resolve: { dedupe: ["react", "react-dom"] },
   server: {
     port: Number(process.env.DEV_PORT || 5183),

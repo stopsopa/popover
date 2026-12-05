@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 
 export default function Lazy() {
   const [content, setContent] = useState("");

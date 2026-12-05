@@ -8,7 +8,7 @@
  *
  * Relative "./x.ts" imports are rewritten to "./x.js" (rewriteRelativeImportExtensions).
  *
- *   skills/popover-api/   x.js + x.d.ts, COMMITTED: the skill is installed straight from the repository
+ *   skills/popover/   x.js + x.d.ts, COMMITTED: the skill is installed straight from the repository
  *                         (npx skills add ...), its files have to be usable without any build step.
  *                         (skills/ is a symlink to ../skills)
  *   demo/, demo/vanilla/  x.js only, gitignored: glue of the native JS demo pages
@@ -22,7 +22,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const watch = process.argv.includes("--watch");
 const check = process.argv.includes("--check");
 
-const skill = "skills/popover-api";
+const skill = "skills/popover";
 
 // directories with files for the browser (not recursive). --check: only what is committed
 const dirs = check ? [skill] : [skill, "demo", "demo/vanilla"];

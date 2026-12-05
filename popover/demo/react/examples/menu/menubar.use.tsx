@@ -1,7 +1,7 @@
-import "./popover-api/popover.css";
-import "./popover-api/popover.js"; // popovertarget + data-popover-hover on <li>, nothing to call
+import "./popover/popover.css";
+import "./popover/popover.js"; // popovertarget + data-popover-hover on <li>, nothing to call
 import "interestfor"; // npm install interestfor - polyfill, where interestfor is native it does nothing
-// types of interestfor / popoverTarget on any element: copy ./popover-api/popover-react.d.ts to the project
+// types of interestfor / popoverTarget on any element: copy ./popover/popover-react.d.ts to the project
 
 export default function Menubar() {
   return (

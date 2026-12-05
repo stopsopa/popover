@@ -1,10 +1,10 @@
-<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
-<link rel="stylesheet" href="./popover-api/toast.css" />
+<!-- once per page: toast.css + toast.js from the popover skill, copied to ./popover/ -->
+<link rel="stylesheet" href="./popover/toast.css" />
 
 <button id="upload">Upload</button>
 
 <script type="module">
-  import { show, dismiss, clear, getToasts } from "./popover-api/toast.js";
+  import { show, dismiss, clear, getToasts } from "./popover/toast.js";
 
   document.getElementById("upload").addEventListener("click", async () => {
     // timeout: 0 - stays until dismissed

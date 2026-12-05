@@ -65,7 +65,10 @@ Rules:
 2. **Schematic, not a screenshot**: boxes, bars for text (`lines()`), a few short words where a word carries
    the meaning. Use the stage: the main elements large, nothing important closer than 8 units to the edge.
 3. **Shared look**: build the scene with `kit.ts` and the `a-*` classes of `animations.css` (invoker = blue
-   `button()`, floating thing = `pop()`, the pointer = `cursor()` + `click()`). Need a piece others would use
+   `button()`, floating thing = `pop()`, the pointer = `cursor()` + `click()`). Every press of the pointer
+   goes through `click()`: it bursts at the tip of the pointer and leaves a mark on the stage where it
+   happened, which fades out slowly. Another colour of a press (a right click): `tl.set(cursor, { color })`
+   before `click()`. Need a piece others would use
    too? Do not edit the shared files while several animations are written in parallel: keep it in your
    directory and report it.
 4. **Classes, not ids**, for the elements you animate (ids only for `<defs>`, prefixed with the slug).

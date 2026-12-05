@@ -287,15 +287,51 @@ svg.anim {
 .anim .a-mono {
   font-family: ui-monospace, Menlo, Consolas, monospace;
 }
-.anim .a-cursor .a-arrow {
+/* the pointer. color: the colour of a press (kit.ts click()), tl.set(cursor, { color }) changes it */
+.anim .a-cursor {
+  color: #1a73e8;
+}
+.anim .a-cursor .a-arrow,
+.anim .a-cursor .a-arrow-press {
   fill: #202124;
   stroke: #fff;
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
-.anim .a-cursor .a-ripple {
-  fill: #1a73e8;
+/* the parts of a press, hidden until click() */
+.anim .a-cursor .a-arrow-press {
+  fill: currentColor;
   opacity: 0;
+}
+.anim .a-cursor .a-ripple {
+  fill: currentColor;
+  opacity: 0;
+}
+.anim .a-cursor .a-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  opacity: 0;
+}
+/* the mark a press leaves on the stage (kit.ts click()): stays where it happened, fades out slowly */
+.anim .a-mark {
+  opacity: 0;
+  pointer-events: none;
+}
+/* white outline: the mark is seen on a blue button too */
+.anim .a-mark .a-mark-halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.anim .a-mark .a-mark-ring {
+  fill: currentColor;
+  fill-opacity: 0.18;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.anim .a-mark .a-mark-dot {
+  fill: currentColor;
 }
 
 /* ---- ./index.html: all animations on one page (development only) ---- */

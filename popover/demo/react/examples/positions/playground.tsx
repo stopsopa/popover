@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts";
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts";
 
 import { createUseQueryParams } from "../../../../queryparams/react/useQueryParams.ts";
 

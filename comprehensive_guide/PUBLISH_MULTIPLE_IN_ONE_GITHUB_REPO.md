@@ -1,6 +1,6 @@
 # How to publish multiple skills in one GitHub repo
 
-Example repo: https://www.skills.sh/stopsopa/skill-popover-api (today it has one skill: `popover-api`).
+Example repo: https://www.skills.sh/stopsopa/popover (today it has one skill: `popover`).
 Below we pretend we add a second one, `tooltip-api`.
 
 Read [PUBLISH.md](PUBLISH.md) first - publishing many skills works the same way, there is just more than one folder.
@@ -16,7 +16,7 @@ Read [PUBLISH.md](PUBLISH.md) first - publishing many skills works the same way,
 
 ```
 skills/
-  popover-api/
+  popover/
     SKILL.md
     popover.css
   tooltip-api/
@@ -44,7 +44,7 @@ Many skills? You can group them, up to 3 levels deep:
 ```
 skills/
   css/
-    popover-api/SKILL.md
+    popover/SKILL.md
     tooltip-api/SKILL.md
   js/
     drag-and-drop/SKILL.md
@@ -87,7 +87,7 @@ git add skills
 git commit -m "add tooltip-api skill"
 git push
 
-npx skills add stopsopa/skill-popover-api --list
+npx skills add stopsopa/popover --list
 ```
 
 `--list` must show **both** skills. If one is missing, check the rules above.
@@ -99,14 +99,14 @@ skills.sh learns about skills only from install telemetry ([FAQ](https://www.ski
 So install all of them once:
 
 ```sh
-npx skills add stopsopa/skill-popover-api --skill '*'
+npx skills add stopsopa/popover --skill '*'
 ```
 
 or pick them one by one:
 
 ```sh
-npx skills add stopsopa/skill-popover-api --skill popover-api
-npx skills add stopsopa/skill-popover-api --skill tooltip-api
+npx skills add stopsopa/popover --skill popover
+npx skills add stopsopa/popover --skill tooltip-api
 ```
 
 (Telemetry must be on - `DISABLE_TELEMETRY` and `DO_NOT_TRACK` not set.)
@@ -115,19 +115,19 @@ npx skills add stopsopa/skill-popover-api --skill tooltip-api
 
 | Page | Address |
 | --- | --- |
-| Repo page - lists all skills, "2 skills", total installs | https://www.skills.sh/stopsopa/skill-popover-api |
-| Skill page | https://www.skills.sh/stopsopa/skill-popover-api/popover-api |
-| Skill page | `https://www.skills.sh/stopsopa/skill-popover-api/tooltip-api` |
+| Repo page - lists all skills, "2 skills", total installs | https://www.skills.sh/stopsopa/popover |
+| Skill page | https://www.skills.sh/stopsopa/popover/popover |
+| Skill page | `https://www.skills.sh/stopsopa/popover/tooltip-api` |
 
 Each skill has its own install counter. The repo page shows the sum.
 
 ## 6. How users install from a multi-skill repo
 
 ```sh
-npx skills add stopsopa/skill-popover-api                      # asks which skills (multi-select)
-npx skills add stopsopa/skill-popover-api --skill tooltip-api  # just one
-npx skills add stopsopa/skill-popover-api --skill '*'          # all
-npx skills add https://github.com/stopsopa/skill-popover-api/tree/main/skills/tooltip-api   # by folder url
+npx skills add stopsopa/popover                      # asks which skills (multi-select)
+npx skills add stopsopa/popover --skill tooltip-api  # just one
+npx skills add stopsopa/popover --skill '*'          # all
+npx skills add https://github.com/stopsopa/popover/tree/main/skills/tooltip-api   # by folder url
 ```
 
 Each installed skill gets its own folder in `.agents/skills/` and its own entry in `skills-lock.json`.
@@ -138,7 +138,7 @@ Put the one-skill command in your README for every skill - people usually want o
 
 Same as with one skill ([UPDATE.md](UPDATE.md)): edit, commit, push.
 
-- The repo has one git history, but the CLI looks at **each skill's folder separately**. Changing `tooltip-api` does not make `popover-api` show as outdated for users.
+- The repo has one git history, but the CLI looks at **each skill's folder separately**. Changing `tooltip-api` does not make `popover` show as outdated for users.
 - A git tag (`v1.1.0`) covers the whole repo, so it is one version number for all skills in it. If you need separate versions per skill, use tags like `tooltip-api-v1.1.0` or separate repos.
 - Adding a new skill later: repeat steps 1, 3 and 4 for it. Existing skills and their counters are untouched.
 

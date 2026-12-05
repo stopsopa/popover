@@ -1,7 +1,7 @@
 import type { MouseEvent } from "react";
 
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts"; // popovertarget + data-popover-hover on <li>
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts"; // popovertarget + data-popover-hover on <li>
 import "interestfor"; // polyfill: always load it, where interestfor is native it does nothing
 import "../../../menu.css";
 import { useKnobs } from "../../knobs.tsx";

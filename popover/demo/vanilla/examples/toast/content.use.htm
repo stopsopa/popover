@@ -1,10 +1,10 @@
-<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
-<link rel="stylesheet" href="./popover-api/toast.css" />
+<!-- once per page: toast.css + toast.js from the popover skill, copied to ./popover/ -->
+<link rel="stylesheet" href="./popover/toast.css" />
 
 <button id="delete">Delete</button>
 
 <script type="module">
-  import { show } from "./popover-api/toast.js";
+  import { show } from "./popover/toast.js";
 
   document.getElementById("delete").addEventListener("click", () => {
     // message: text (safe for input of the user), html: markup, a DOM node: your own buttons and listeners

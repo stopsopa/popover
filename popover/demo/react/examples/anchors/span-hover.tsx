@@ -1,5 +1,5 @@
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts";
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts";
 
 import Draggable from "../../Draggable.tsx"; // draggable box of the demo pages only, not a part of the solution
 

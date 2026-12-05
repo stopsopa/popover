@@ -1,6 +1,6 @@
 name: pages
 
-# Builds the demos of the popover-api skill (vite project in popover/) and publishes them to
+# Builds the demos of the popover skill (vite project in popover/) and publishes them to
 # GitHub Pages: https://stopsopa.github.io/popover/
 #
 # One time setup: repository Settings -> Pages -> Source: "GitHub Actions"
@@ -41,7 +41,7 @@ jobs:
       - name: install
         run: npm ci
 
-      # skills/popover-api/*.js and *.d.ts are committed (the skill is installed straight from the repository):
+      # skills/popover/*.js and *.d.ts are committed (the skill is installed straight from the repository):
       # fail when somebody changed a .ts file of the skill and did not commit what it generates
       - name: committed files of the skill are up to date (.js, .d.ts)
         run: npm run transpile:check

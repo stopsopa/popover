@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 
 export default function Events() {
   const [open, setOpen] = useState(false);

@@ -1,5 +1,5 @@
-import "../../../../skills/popover-api/popover.css";
-import "../../../../skills/popover-api/popover.ts"; // once per application, nothing to call
+import "../../../../skills/popover/popover.css";
+import "../../../../skills/popover/popover.ts"; // once per application, nothing to call
 
 export default function DataPopoverHover() {
   return (

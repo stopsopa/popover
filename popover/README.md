@@ -14,7 +14,7 @@ xx prod        # http://localhost:4184/popover/   static files from dist/, like 
 xx typecheck   # tsc -b
 ```
 
-## The skill: `../skills/popover-api/` (source of truth)
+## The skill: `../skills/popover/` (source of truth)
 
 Everything delivered with the skill (pulled by `npx skills add`) lives flat next to its `SKILL.md`.
 The demos load the files from there: `popover/skills` is a symlink to `../skills`.

@@ -87,7 +87,7 @@ cat <<EEE
     xx prod       http://localhost:${PROD_PORT}${PAGES_BASE_PATH}          static files from popover/dist/, like GitHub Pages
     xx type  tsc -b
 
-  the skill:      skills/popover-api/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
+  the skill:      skills/popover/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
                   the demos load the files from there (popover/skills -> ../skills)
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
@@ -108,7 +108,7 @@ cd "${ctx.configDir}/popover"
 # Stopping it terminates the whole process tree of the command. See the comment at the top of the file.
 RESPAWN="${ctx.configDir}/bash/proc/respawn.sh"
 
-# .js (+ .d.ts for the skill) next to .ts (skills/popover-api, demo, demo/vanilla) for the pages using native ESM
+# .js (+ .d.ts for the skill) next to .ts (skills/popover, demo, demo/vanilla) for the pages using native ESM
 node scripts/transpile.ts
 
 /bin/bash "\${RESPAWN}" node scripts/transpile.ts --watch &
@@ -133,7 +133,7 @@ export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
 # the same steps as .github/workflows/pages.yml, in one go:
-npm run transpile        # skills/popover-api: .js + .d.ts (committed), demo glue .js
+npm run transpile        # skills/popover: .js + .d.ts (committed), demo glue .js
 npm run type        # tsc -b
 npm run lint             # eslint
 npm run build:vite       # homepage + React demos -> dist/
@@ -180,7 +180,7 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-# tsconfig.json -> tsconfig.app.json  (browser code: skills/popover-api, demo/)
+# tsconfig.json -> tsconfig.app.json  (browser code: skills/popover, demo/)
 #               -> tsconfig.node.json (node code: scripts/, vite.config.ts)
 ./node_modules/.bin/tsc -b "\${@}"
 

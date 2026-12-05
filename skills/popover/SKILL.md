@@ -1,5 +1,5 @@
 ---
-name: popover-api
+name: popover
 description: Use this skill every time one desire to place one element (tooltip, menu, popover, modal etc) in relation to some other element on the page. Always use the modern native browser popover api, not css positioning hacks.
 license: GPL-2.0-only
 metadata:

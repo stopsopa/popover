@@ -381,7 +381,7 @@ export const glossary: Group[] = [
     ],
   },
   {
-    title: "This project (the popover-api skill)",
+    title: "This project (the popover skill)",
     terms: [
       {
         term: "popover.css, data-popover",

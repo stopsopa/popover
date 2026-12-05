@@ -4,8 +4,8 @@
  *
  * Once, around the whole application (main.tsx):
  *
- *   import "./popover-api/toast.css";
- *   import { ToasterContextProvider } from "./popover-api/ToasterContextProvider.tsx";
+ *   import "./popover/toast.css";
+ *   import { ToasterContextProvider } from "./popover/ToasterContextProvider.tsx";
  *
  *   createRoot(root).render(
  *     <ToasterContextProvider position="top-right" timeout={5000} maxToasts={5}>

@@ -6,8 +6,8 @@ import { demos } from "../demos.ts";
 import Page from "./Page.tsx";
 
 // toasts of every page (demo: toast.html): the provider once, around everything, defaults of all toasts as props
-import "../../skills/popover-api/toast.css";
-import { ToasterContextProvider } from "../../skills/popover-api/ToasterContextProvider.tsx";
+import "../../skills/popover/toast.css";
+import { ToasterContextProvider } from "../../skills/popover/ToasterContextProvider.tsx";
 
 /**
  * One entry for all React demo pages: <html data-demo="slug"> says which one.

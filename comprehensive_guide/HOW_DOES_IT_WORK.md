@@ -1,22 +1,22 @@
 # How does it all work
 
-Example used everywhere in this guide: https://www.skills.sh/stopsopa/skill-popover-api
+Example used everywhere in this guide: https://www.skills.sh/stopsopa/popover
 
 ## The three pieces
 
 | Piece | What it is | In our example |
 | --- | --- | --- |
-| **GitHub repo** | The only place where the skill really lives | https://github.com/stopsopa/skill-popover-api |
-| **[`skills` CLI](https://github.com/vercel-labs/skills)** | An [npm tool](https://www.npmjs.com/package/skills) (`npx skills ...`) that copies skills from a repo into your project | `npx skills add stopsopa/skill-popover-api` |
-| **[skills.sh](https://www.skills.sh)** | A website: a catalog + [leaderboard](https://www.skills.sh/docs) of skills. It does **not** host the skill | https://www.skills.sh/stopsopa/skill-popover-api |
+| **GitHub repo** | The only place where the skill really lives | https://github.com/stopsopa/popover |
+| **[`skills` CLI](https://github.com/vercel-labs/skills)** | An [npm tool](https://www.npmjs.com/package/skills) (`npx skills ...`) that copies skills from a repo into your project | `npx skills add stopsopa/popover` |
+| **[skills.sh](https://www.skills.sh)** | A website: a catalog + [leaderboard](https://www.skills.sh/docs) of skills. It does **not** host the skill | https://www.skills.sh/stopsopa/popover |
 
 The most important thing to understand: **skills.sh is not a registry like npm.**
-Nothing is uploaded to it. The source of truth is always the [GitHub repo](https://github.com/stopsopa/skill-popover-api).
+Nothing is uploaded to it. The source of truth is always the [GitHub repo](https://github.com/stopsopa/popover).
 
 ```
  author                                    user
    │                                         │
-   │ git push                                │ npx skills add stopsopa/skill-popover-api
+   │ git push                                │ npx skills add stopsopa/popover
    ▼                                         ▼
 ┌──────────────┐      git clone       ┌─────────────┐
 │ GitHub repo  │ ───────────────────► │ skills CLI  │ ──► files in your project
@@ -32,11 +32,11 @@ Nothing is uploaded to it. The source of truth is always the [GitHub repo](https
 
 A skill is just a folder with a `SKILL.md` file (plus optional extra files). The format is an open standard: [agentskills.io](https://agentskills.io/specification).
 
-In this repo ([SKILL.md](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/SKILL.md), [popover.css](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/popover.css)):
+In this repo ([SKILL.md](https://github.com/stopsopa/popover/blob/main/skills/popover/SKILL.md), [popover.css](https://github.com/stopsopa/popover/blob/main/skills/popover/popover.css)):
 
 ```
 skills/
-  popover-api/
+  popover/
     SKILL.md            <- instructions for the AI agent
     popover.css         <- extra files the instructions refer to, flat next to SKILL.md
 ```
@@ -45,7 +45,7 @@ skills/
 
 ```md
 ---
-name: popover-api
+name: popover
 description: Use this skill every time one desire to place one element ... in relation to some other element on the page. ...
 ---
 ```
@@ -55,14 +55,14 @@ description: Use this skill every time one desire to place one element ... in re
 
 Other fields (`license`, `metadata.version`, ...) are just information. The CLI does not use them.
 
-## What happens when somebody runs `npx skills add stopsopa/skill-popover-api`
+## What happens when somebody runs `npx skills add stopsopa/popover`
 
-1. The CLI turns `stopsopa/skill-popover-api` into the GitHub repo and clones it.
-2. It searches the repo for `SKILL.md` files in a fixed order - see [Exact search sequence](#exact-search-sequence) below. It finds `skills/popover-api/SKILL.md`.
+1. The CLI turns `stopsopa/popover` into the GitHub repo and clones it.
+2. It searches the repo for `SKILL.md` files in a fixed order - see [Exact search sequence](#exact-search-sequence) below. It finds `skills/popover/SKILL.md`.
 3. It asks which skill(s), which [agent(s)](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), which scope (project or global) and which method (symlink or copy) - see [Which options to choose](#which-options-to-choose) below.
-4. It copies the skill folder to `.agents/skills/popover-api/` - this is the one real copy.
-5. For each chosen agent that does not read `.agents/skills/` by itself it makes a symlink to that copy, e.g. `.claude/skills/popover-api` -> `.agents/skills/popover-api` (or a real copy if you choose [`--copy`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)).
-6. It writes [`skills-lock.json`](https://github.com/vercel-labs/skills#readme) - a note saying "popover-api came from this repo, from this commit, and its files have this hash".
+4. It copies the skill folder to `.agents/skills/popover/` - this is the one real copy.
+5. For each chosen agent that does not read `.agents/skills/` by itself it makes a symlink to that copy, e.g. `.claude/skills/popover` -> `.agents/skills/popover` (or a real copy if you choose [`--copy`](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)).
+6. It writes [`skills-lock.json`](https://github.com/vercel-labs/skills#readme) - a note saying "popover came from this repo, from this commit, and its files have this hash".
 7. It sends an anonymous "this skill was installed" ping ([telemetry](https://www.skills.sh/docs/cli)). That ping is what makes the skill show up on skills.sh and what increases the install counter.
 
 ## Exact search sequence
@@ -95,7 +95,7 @@ Rules that apply all the time:
 - A skill with `metadata.internal: true` is hidden.
 - `--full-depth` changes two things: a root `SKILL.md` no longer stops the search, and the fallback (step 3) always runs.
 
-For this repo: step 1 - no `SKILL.md` in the root. Row 1 - no skill directly in a root subfolder. Row 2 - `skills/popover-api/SKILL.md` found.
+For this repo: step 1 - no `SKILL.md` in the root. Row 1 - no skill directly in a root subfolder. Row 2 - `skills/popover/SKILL.md` found.
 
 So the safest place for your skill is `skills/<skill-name>/SKILL.md`.
 
@@ -115,7 +115,7 @@ The list is built from [src/agents.ts](https://github.com/vercel-labs/skills/blo
 `.agents/skills/` is a shared folder that many agents read **by themselves**. The CLI calls them *universal* agents ([src/agents.ts](https://github.com/vercel-labs/skills/blob/main/src/agents.ts), [agents.md](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)).
 OpenCode, Pi, Antigravity, Codex, Cursor, Gemini CLI and others are universal.
 
-**Claude Code is not** - it reads only `.claude/skills/`. So for Claude Code the CLI adds a symlink `.claude/skills/popover-api` -> `.agents/skills/popover-api`.
+**Claude Code is not** - it reads only `.claude/skills/`. So for Claude Code the CLI adds a symlink `.claude/skills/popover` -> `.agents/skills/popover`.
 
 ### Table: what each harness needs
 
@@ -139,14 +139,14 @@ OpenCode, Pi, Antigravity, Codex, Cursor, Gemini CLI and others are universal.
 The same without any questions:
 
 ```sh
-npx skills add stopsopa/skill-popover-api --skill popover-api -a claude-code antigravity-cli opencode pi -y
+npx skills add stopsopa/popover --skill popover -a claude-code antigravity-cli opencode pi -y
 ```
 
 Result - works in all four harnesses:
 
 ```
-.agents/skills/popover-api/     <- real files: OpenCode, Pi, Antigravity CLI read this
-.claude/skills/popover-api      <- symlink to the above: Claude Code reads this
+.agents/skills/popover/     <- real files: OpenCode, Pi, Antigravity CLI read this
+.claude/skills/popover      <- symlink to the above: Claude Code reads this
 skills-lock.json
 ```
 
@@ -160,7 +160,7 @@ For every installed skill it remembers:
 
 | Field | Meaning | In our example |
 | --- | --- | --- |
-| source | where the skill came from | `stopsopa/skill-popover-api` |
+| source | where the skill came from | `stopsopa/popover` |
 | `commit` | the exact git commit the files were taken from | - |
 | `computedHash` | hash of the installed files | - |
 

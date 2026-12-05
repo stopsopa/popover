@@ -5,7 +5,7 @@
 Tooltips, dropdowns, menus, toasts and modals with the **native browser Popover API** and **CSS anchor
 positioning**: no positioning library, no z-index, no JavaScript math. It is two things:
 
-- **an agent skill** (`popover-api`): teaches your coding agent to build such elements the native way, with one small
+- **an agent skill** (`popover`): teaches your coding agent to build such elements the native way, with one small
   stylesheet (`popover.css`: `data-popover` + a class like `bottom-left` places an element next to its anchor and
   flips it when there is no room) and optional helpers (`popover.js`, toasts, React provider);
 - **a demo site** of every feature, step by step, each one in plain HTML / JavaScript and in React, with live code
@@ -15,8 +15,8 @@ positioning**: no positioning library, no z-index, no JavaScript math. It is two
 Links:
 
 - Demo: https://stopsopa.github.io/popover/
-- The skill (all its files): [skills/popover-api/](skills/popover-api/), instructions in [SKILL.md](skills/popover-api/SKILL.md)
-- skills.sh: https://www.skills.sh/stopsopa/skill-popover-api
+- The skill (all its files): [skills/popover/](skills/popover/), instructions in [SKILL.md](skills/popover/SKILL.md)
+- skills.sh: https://www.skills.sh/stopsopa/popover
 - Dev notes: [DEV.md](DEV.md), the demo project: [popover/README.md](popover/README.md)
 
 # Install the skill
@@ -26,13 +26,14 @@ Links:
 npx skills add stopsopa/popover
 
 # only this skill, globally (all your projects), for Claude Code, no questions
-npx skills add stopsopa/popover --skill popover-api --global --agent claude-code --yes
+npx skills add stopsopa/popover --skill popover --global --agent claude-code --yes
 
 # see what the repository offers, without installing
 npx skills add stopsopa/popover --list
 
-# later: get the newest version
-npx skills update popover-api
+# later: get the newest version (without --project / --global it asks which installation)
+npx skills update popover --project   # installed with the first command
+npx skills update popover --global    # installed with --global
 ```
 
 # Examples of prompts

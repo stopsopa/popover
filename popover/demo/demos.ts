@@ -370,7 +370,7 @@ export const demos: Demo[] = [
     <tr><th></th><th><code>interestfor="id"</code></th><th><code>popovertarget="id" data-popover-hover</code></th></tr>
   </thead>
   <tbody>
-    <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <a href="${github}/blob/main/skills/popover-api/popover.ts" target="_blank">popover.js</a></td></tr>
+    <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <a href="${github}/blob/main/skills/popover/popover.ts" target="_blank">popover.js</a></td></tr>
     <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Elsewhere the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a>: load it always, where the feature is native it does nothing. Every example below loads it, see "Use it in your project" for how to get the newest version</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
     <tr><td>on which elements</td><td><code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;area&gt;</code></td><td>any element</td></tr>
     <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover only</td></tr>
@@ -479,7 +479,7 @@ export const demos: Demo[] = [
   On a <code>&lt;span&gt;</code> both are ignored.
 </p>
 <p>
-  <a href="${github}/blob/main/skills/popover-api/popover.ts" target="_blank">popover.js</a> removes that limit and keeps the markup declarative: load it once and
+  <a href="${github}/blob/main/skills/popover/popover.ts" target="_blank">popover.js</a> removes that limit and keeps the markup declarative: load it once and
   <code>popovertarget</code> works on any element (click), with <code>data-popover-hover</code> also on hover.
   The popover is anchored to the element, so the classes of popover.css work as with a button. What the script
   does inside is two lines shown in <a href="./methods.html">Methods and events</a>.
@@ -716,9 +716,9 @@ export const demos: Demo[] = [
       "Google Cloud console style toasts: a <popover-toaster> web component, show() / dismiss(), React provider.",
     intro: `
 <p>
-  A separate little project: <a href="${github}/blob/main/skills/popover-api/toast.ts" target="_blank">toast.js</a>
-  + <a href="${github}/blob/main/skills/popover-api/toast.css" target="_blank">toast.css</a>, and for React
-  <a href="${github}/blob/main/skills/popover-api/ToasterContextProvider.tsx" target="_blank">ToasterContextProvider.tsx</a>.
+  A separate little project: <a href="${github}/blob/main/skills/popover/toast.ts" target="_blank">toast.js</a>
+  + <a href="${github}/blob/main/skills/popover/toast.css" target="_blank">toast.css</a>, and for React
+  <a href="${github}/blob/main/skills/popover/ToasterContextProvider.tsx" target="_blank">ToasterContextProvider.tsx</a>.
   The API follows the Toaster of Blueprint: <code>show(options)</code> returns an instance with
   <code>update()</code> and <code>dismiss()</code>, plus <code>dismiss(key)</code>, <code>clear()</code>,
   <code>getToasts()</code>. The look is the snackbar of the Google Cloud console.

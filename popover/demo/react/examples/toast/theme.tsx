@@ -1,8 +1,8 @@
 import {
   ToasterContextProvider,
   useToaster,
-} from "../../../../skills/popover-api/ToasterContextProvider.tsx";
-import type { Intent } from "../../../../skills/popover-api/ToasterContextProvider.tsx";
+} from "../../../../skills/popover/ToasterContextProvider.tsx";
+import type { Intent } from "../../../../skills/popover/ToasterContextProvider.tsx";
 import { useKnobs } from "../../knobs.tsx";
 
 const intents: Intent[] = ["none", "primary", "success", "warning", "danger"];

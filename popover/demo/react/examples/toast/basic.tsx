@@ -1,5 +1,5 @@
-import { useToaster } from "../../../../skills/popover-api/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
-import type { Intent } from "../../../../skills/popover-api/ToasterContextProvider.tsx";
+import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
+import type { Intent } from "../../../../skills/popover/ToasterContextProvider.tsx";
 
 const intents: Intent[] = ["none", "primary", "success", "warning", "danger"];
 

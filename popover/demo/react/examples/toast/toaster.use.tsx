@@ -1,9 +1,9 @@
-import "./popover-api/toast.css";
+import "./popover/toast.css";
 import {
   ToasterContextProvider,
   useToaster,
-} from "./popover-api/ToasterContextProvider.tsx";
-import { defaults } from "./popover-api/toast.js";
+} from "./popover/ToasterContextProvider.tsx";
+import { defaults } from "./popover/toast.js";
 
 // every toaster of the page, below the props of the providers (built in: top-right, 5000 ms)
 defaults.timeout = 6000;

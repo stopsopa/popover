@@ -1,4 +1,4 @@
-import "../../../../skills/popover-api/popover.css";
+import "../../../../skills/popover/popover.css";
 import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
 import Draggable from "../../Draggable.tsx"; // draggable box of the demo pages only, not a part of the solution

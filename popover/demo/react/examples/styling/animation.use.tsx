@@ -1,5 +1,5 @@
-// once per application (main.tsx): popover.css from the popover-api skill, copied to ./popover-api/
-import "./popover-api/popover.css";
+// once per application (main.tsx): popover.css from the popover skill, copied to ./popover/
+import "./popover/popover.css";
 // the CSS of the animation goes to your stylesheet (here inline to keep it in one file)
 
 export default function Example() {

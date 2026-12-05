@@ -61,6 +61,10 @@ jobs:
       - name: assemble (copy skill + native JS demos to dist/)
         run: npm run assemble
 
+      # dist/ without what the pages don't need: sources and docs of the skill, source maps, dotfiles
+      - name: clean before artifact
+        run: /bin/bash ../.github/clean_before_artifact.sh
+
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

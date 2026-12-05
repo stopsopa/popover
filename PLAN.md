@@ -119,8 +119,9 @@ homepage (index.html)
 guide (guide.html)                      tabs, flavour of the links chosen with radios (?f)
   Glossary        native features: what it is, MDN, caniuse, demos
   UI components   names people use (tooltip, toast, dropdown ...) -> what builds them here
-                  icon in the cell of a name: toggles a popover glued to the right edge of the window
-                  with an svg animation of that component (arrow up / down: other rows, range: speed)
+                  icon in the cell of a name: toggles a draggable popover (it can be docked to the right
+                  edge of the window) with an svg animation of that component (arrow up / down: other
+                  rows, range: speed)
   Use cases       a situation -> the solution, each step a link to the exact example
 
 demo page (demo/<flavour>/<slug>.html)  10 demos: positions, declarative, hover, tooltips, anchors,

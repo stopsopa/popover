@@ -45,6 +45,7 @@ TypeScript + bundler: copy `.ts`. Ask the user where the files should live when 
 | panel / popover opened by a button                     | [base], [positions]                   | popover.css            |
 | it must stay open until closed on purpose              | [types] (`manual`)                    | popover.css            |
 | tooltip, hover card (hover / focus)                    | [hover], [types] (`hint`)             | popover.css, polyfill  |
+| tooltip on a `<span>` / any element, also on Tab       | [popover-js] (`tabindex="0"`)         | + popover.js           |
 | the invoker is a `<span>`, `<td>`, `<li>`, `<div>` ... | [popover-js]                          | + popover.js           |
 | dropdown menu                                          | [base] with `bottom-left`, [menus]    | popover.css            |
 | nested menu, menu bar, burger                          | [menus]                               | + popover.js, polyfill |
@@ -145,7 +146,18 @@ Load once, nothing to call (event delegation, works for elements added later and
 <div id="card" popover="manual" data-popover>
   stays open while the pointer is over it
 </div>
+
+<!-- tooltip: hover + keyboard focus. tabindex="0": Tab reaches the element -->
+<span popovertarget="tip" data-popover-hover tabindex="0" aria-describedby="tip"
+  >Draft</span
+>
+<span id="tip" popover="hint" data-popover class="bottom"
+  >Not published yet</span
+>
 ```
+
+`data-popover-hover` reacts to mouse hover and to keyboard focus (`:focus-visible`, so not to a mouse click),
+like `interestfor`. An element which is not focusable by itself needs `tabindex="0"` for the second one.
 
 Prefer native `interestfor` on `<button>` / `<a href>`; use `data-popover-hover` for everything else.
 
@@ -233,6 +245,10 @@ button:has(+ #p:popover-open) {
   }
 }
 ```
+
+A popover has no look of its own (white box, black border). For the usual dark tooltip write your own class, or,
+when the project uses gcp-css (https://github.com/stopsopa/gcp-css), add its `gcp-tooltip` next to the position
+class: `class="bottom gcp-tooltip"`.
 
 **Never set `display` on a closed popover.** A rule like `#p { display: flex }` or `.menu > * { display: block }`
 (it also matches a nested popover) overrides the `display: none` of the closed state: it is always visible.

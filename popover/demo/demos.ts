@@ -373,7 +373,7 @@ export const demos: Demo[] = [
     <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <a href="${github}/blob/main/popover/skills/popover/popover.ts" target="_blank">popover.js</a></td></tr>
     <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Elsewhere the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a>: load it always, where the feature is native it does nothing. Every example below loads it, see "Use it in your project" for how to get the newest version</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
     <tr><td>on which elements</td><td><code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;area&gt;</code></td><td>any element</td></tr>
-    <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover only</td></tr>
+    <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover, keyboard focus (add <code>tabindex="0"</code> when the element is not focusable by itself)</td></tr>
     <tr><td>delays</td><td>CSS: <code>interest-delay-start</code>, <code>interest-delay-end</code> (the polyfill: <code>--interest-delay-start</code>, <code>--interest-delay-end</code>)</td><td>the attribute: <code>data-popover-hover="show:hide"</code> in ms (default <code>300:500</code>)</td></tr>
     <tr><td>click on the element</td><td>free for something else (the link navigates, the button does its job)</td><td>a <code>&lt;button&gt;</code> also toggles the popover natively, unless <code>popovertargetaction="show"</code></td></tr>
     <tr><td>extras</td><td>events <code>interest</code> / <code>loseinterest</code>, <code>:interest-source</code>, <code>:interest-target</code></td><td>none</td></tr>
@@ -408,7 +408,7 @@ export const demos: Demo[] = [
         text: `
 <p>
   Move the mouse from the button into the popover: it stays. The "Close" button is the same declarative one in
-  both. Try also the keyboard: only the left one opens on focus.
+  both. Try also the keyboard: both open on focus.
 </p>`,
       },
       {
@@ -423,12 +423,17 @@ export const demos: Demo[] = [
     slug: "tooltips",
     title: "Tooltips",
     summary:
-      'Two draggable toolbars sharing three tooltips, tooltip on press, and popover="hint".',
+      'Two draggable toolbars sharing three tooltips, tooltip on press, popover="hint", and the dark gcp-tooltip look on a button, a link and a span.',
     intro: `
 <p>
   A tooltip is a small popover placed by popover.css. It can open on hover (<code>interestfor</code>) or on
-  press (<code>popovertarget</code>). All anchors on this page are buttons, so nothing but HTML and CSS is
-  needed.
+  press (<code>popovertarget</code>). With a button or a link as the anchor nothing but HTML and CSS is needed;
+  the last tab adds a <code>&lt;span&gt;</code>.
+</p>
+<p>
+  The dark look of the tooltips is one class, <code>gcp-tooltip</code> of
+  <a href="https://github.com/stopsopa/gcp-css" target="_blank">gcp-css.css</a>: any box with it has a dark gray
+  background and small white text. It is only the look, popover.css still decides where the tooltip appears.
 </p>`,
     examples: [
       {
@@ -464,6 +469,33 @@ export const demos: Demo[] = [
   <code>popover="hint"</code> is made for tooltips: it leaves auto popovers alone (only another hint closes it).
   Press button 1, then hover 2a and 2b.
 </p>`,
+      },
+      {
+        name: "gcp-tooltip",
+        title:
+          "gcp-tooltip: on a button, a link and a span, with the keyboard too",
+        compat: ["interestforButton", "interestforA", "hint", "source"],
+        height: 90,
+        text: `
+<p>
+  Three elements in a row, each with a tooltip in the <code>gcp-tooltip</code> look. Hover them, or walk through
+  them with <kbd>Tab</kbd>: the tooltip shows on keyboard focus as well, <kbd>Esc</kbd> closes it.
+</p>
+<ul>
+  <li>
+    <code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>: <code>interestfor="id"</code>, native, no JavaScript
+    (the polyfill is for browsers which do not have it yet).
+  </li>
+  <li>
+    <code>&lt;span&gt;</code> and any other element: <code>interestfor</code> is ignored there, so
+    <code>popovertarget="id" data-popover-hover</code> of popover.js (loaded once, nothing to call) and
+    <code>tabindex="0"</code> to make it reachable with <kbd>Tab</kbd>.
+  </li>
+  <li>
+    The tooltip is the same for all three:
+    <code>popover="hint" data-popover class="bottom gcp-tooltip"</code>.
+  </li>
+</ul>`,
       },
     ],
   },

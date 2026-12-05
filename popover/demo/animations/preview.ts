@@ -19,12 +19,13 @@ import type { Mounted } from "./stage.ts";
  * - The range in the popover: speed of the animations, 1 = normal.
  * - Dragged by its header (the grip + the title) anywhere on the screen: from then on it is placed by its top
  *   left corner, so when it grows (its bottom right corner resizes it) it grows to the right and down.
- *   The "dock" button of the header puts it back at the right edge.
+ *   It starts like that too, at options.home. The "dock" button of the header glues it to the right edge of
+ *   the window.
  *
  * popover="manual": it stays open until it is closed on purpose (no light dismiss), so the playing svg can
  * be inspected in the dev tools. One popover = only one animation visible at a time.
- * The popover is not placed next to its invoker (no data-popover): it is glued to the right edge of the
- * window, see .anim-preview in ./animations.css.
+ * The popover is not placed next to its invoker (no data-popover): it is placed by left / top, or (docked)
+ * glued to the right edge of the window, see .anim-preview in ./animations.css.
  *
  * The state (which animation, the speed, the position) is not kept here: get() reads it, set() writes it (the guide keeps
  * it in the url), render() - to be called after every change of it - makes the page match.
@@ -36,7 +37,7 @@ export type PreviewState = {
   anim: string;
   /** 1 = normal */
   speed: number;
-  /** left, top of the top left corner after it was dragged, null = docked to the right edge of the window */
+  /** left, top of the top left corner, null = docked to the right edge of the window */
   pos: readonly number[] | null;
 };
 
@@ -44,6 +45,8 @@ export type PreviewOptions = {
   get(): PreviewState;
   set(update: Partial<PreviewState>): void;
   speed: { min: number; max: number; step: number };
+  /** the pos it starts at: in a window too small for it, it is moved so all of it is visible */
+  home: readonly number[];
 };
 
 const escape = (text: string) =>
@@ -56,7 +59,7 @@ export function icon(name: string) {
   return `<button type="button" class="anim-icon" data-anim="${id}" data-anim-name="${escape(name)}" aria-pressed="false" aria-controls="${ID}" title="show the animation (then: arrow up / down)" aria-label="animation: ${escape(name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 6.4v7.2l5.8-3.6z" fill="currentColor" /></svg></button>`;
 }
 
-export function preview({ get, set, speed }: PreviewOptions) {
+export function preview({ get, set, speed, home }: PreviewOptions) {
   const popover = document.createElement("div");
   popover.id = ID;
   popover.className = "anim-preview";
@@ -67,7 +70,7 @@ export function preview({ get, set, speed }: PreviewOptions) {
         <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2h2v2H2zM6 2h2v2H6zM2 7h2v2H2zM6 7h2v2H6zM2 12h2v2H2zM6 12h2v2H6z" fill="currentColor" /></svg>
         <h3></h3>
       </div>
-      <button type="button" class="anim-dock" title="back to the right edge of the window" aria-label="dock to the right edge">dock</button>
+      <button type="button" class="anim-dock" title="glue to the right edge of the window" aria-label="dock to the right edge">dock</button>
       <button type="button" class="anim-close" popovertarget="${ID}" popovertargetaction="hide" aria-label="close">×</button>
     </header>
     <div class="anim-stage"></div>
@@ -97,8 +100,13 @@ export function preview({ get, set, speed }: PreviewOptions) {
       return;
     }
     const keep = 48; // at least that much of it stays reachable
-    const x = Math.min(Math.max(pos[0], keep - popover.offsetWidth), innerWidth - keep);
-    const y = Math.min(Math.max(pos[1], 0), innerHeight - keep);
+    let x = Math.min(Math.max(pos[0], keep - popover.offsetWidth), innerWidth - keep);
+    let y = Math.min(Math.max(pos[1], 0), innerHeight - keep);
+    // not dragged yet: nobody chose this place, so all of it has to be visible (a phone)
+    if (pos[0] === home[0] && pos[1] === home[1]) {
+      x = Math.max(0, Math.min(x, innerWidth - popover.offsetWidth));
+      y = Math.max(0, Math.min(y, innerHeight - popover.offsetHeight));
+    }
     popover.style.left = `${x}px`;
     popover.style.top = `${y}px`;
   }

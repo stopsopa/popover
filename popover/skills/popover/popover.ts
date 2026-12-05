@@ -16,10 +16,12 @@
  *    and the popover is anchored to the clicked element, so the classes of popover.css work.
  *    Add tabindex="0" to such element and Enter / Space will work too.
  *
- * 2. [data-popover-hover] - show on hover, hide on leave
+ * 2. [data-popover-hover] - show on hover and on keyboard focus, hide on leave / blur
  *    <span popovertarget="id" data-popover-hover>      default delays: 300ms to show, 500ms to hide
  *    <span popovertarget="id" data-popover-hover="0:1000">        show:hide in milliseconds
- *    The popover stays open while the mouse is over the element or over the popover itself.
+ *    <span popovertarget="id" data-popover-hover tabindex="0">    reachable with Tab: shown on focus too
+ *    The popover stays open while the mouse is over the element or over the popover itself, and while
+ *    the element (or something inside of the popover) has keyboard focus.
  *    Works on any element, <button> included. (Native alternative for <button> and <a>: interestfor)
  *
  * Everything else (light dismiss, Esc, close buttons inside the popover, top layer) is native.
@@ -144,6 +146,53 @@ const inside = (
   { invoker }: Hover,
 ) => node instanceof Node && (popover.contains(node) || invoker.contains(node));
 
+/** show the popover of the invoker after its delay */
+function scheduleShow(invoker: HTMLElement, popover: HTMLElement) {
+  const state = hovered.get(popover);
+  if (state?.invoker === invoker && (isOpen(popover) || state.showTimer)) {
+    clearTimeout(state.hideTimer);
+    return; // shown / on its way
+  }
+  if (state) {
+    clearTimeout(state.showTimer);
+    clearTimeout(state.hideTimer); // a popover shared by many invokers: leaving the previous one must not hide it
+  }
+  const next: Hover = { invoker };
+  next.showTimer = setTimeout(() => {
+    next.showTimer = undefined;
+    if (!invoker.isConnected || !popover.isConnected) return;
+    if (isOpen(popover) && state?.invoker !== invoker) hide(popover); // shown for another element: move it
+    show(popover, invoker);
+  }, delays(invoker).show);
+  hovered.set(popover, next);
+}
+
+/** hide the popover after the delay of its invoker */
+function scheduleHide(popover: HTMLElement, state: Hover) {
+  clearTimeout(state.showTimer);
+  state.showTimer = undefined;
+  clearTimeout(state.hideTimer);
+  state.hideTimer = setTimeout(() => {
+    if (hovered.get(popover) === state) hovered.delete(popover);
+    if (popover.isConnected) hide(popover);
+  }, delays(state.invoker).hide);
+}
+
+/** moving inside (also into a nested level) is not leaving */
+const left = (
+  from: EventTarget | null,
+  to: EventTarget | null,
+  popover: HTMLElement,
+  state: Hover,
+) => inside(from, popover, state) && !inside(to, popover, state);
+
+/** focus given by the keyboard (not by a mouse click) is on the invoker or inside of the popover */
+const hasFocus = (popover: HTMLElement, { invoker }: Hover) =>
+  invoker.matches(":focus-visible") || popover.matches(":has(:focus-visible)");
+
+const hasMouse = (popover: HTMLElement, { invoker }: Hover) =>
+  invoker.matches(":hover") || popover.matches(":hover");
+
 function onMouseOver(event: MouseEvent) {
   // back inside: cancel the hiding
   for (const [popover, state] of hovered) {
@@ -156,36 +205,41 @@ function onMouseOver(event: MouseEvent) {
       ? event.target.closest<HTMLElement>(HOVER)
       : null;
   const popover = invoker && popoverOf(invoker);
-  if (!invoker || !popover) return;
-  const state = hovered.get(popover);
-  if (state?.invoker === invoker && (isOpen(popover) || state.showTimer))
-    return; // shown / on its way
-  if (state) clearTimeout(state.showTimer);
-  const next: Hover = { invoker };
-  next.showTimer = setTimeout(() => {
-    next.showTimer = undefined;
-    if (!invoker.isConnected || !popover.isConnected) return;
-    if (isOpen(popover) && state?.invoker !== invoker) hide(popover); // shown for another element: move it
-    show(popover, invoker);
-  }, delays(invoker).show);
-  hovered.set(popover, next);
+  if (invoker && popover) scheduleShow(invoker, popover);
 }
 
 function onMouseOut(event: MouseEvent) {
   for (const [popover, state] of hovered) {
-    // moving inside (also into a nested level) is not leaving
     if (
-      !inside(event.target, popover, state) ||
-      inside(event.relatedTarget, popover, state)
+      left(event.target, event.relatedTarget, popover, state) &&
+      !hasFocus(popover, state) // still focused: stays until the focus leaves too
     )
-      continue;
-    clearTimeout(state.showTimer);
-    state.showTimer = undefined;
-    clearTimeout(state.hideTimer);
-    state.hideTimer = setTimeout(() => {
-      hovered.delete(popover);
-      if (popover.isConnected) hide(popover);
-    }, delays(state.invoker).hide);
+      scheduleHide(popover, state);
+  }
+}
+
+// the same for the keyboard: Tab to the invoker shows the popover, Tab away hides it
+function onFocusIn(event: FocusEvent) {
+  const invoker = event.target;
+  if (
+    !(invoker instanceof HTMLElement) ||
+    !invoker.matches(HOVER) ||
+    !invoker.matches(":focus-visible")
+  )
+    return;
+  const popover = popoverOf(invoker);
+  // focus given back by the popover which has just been closed (its "Close" button, Esc): do not open it again
+  if (!popover || popover.contains(event.relatedTarget as Node | null)) return;
+  scheduleShow(invoker, popover);
+}
+
+function onFocusOut(event: FocusEvent) {
+  for (const [popover, state] of hovered) {
+    if (
+      left(event.target, event.relatedTarget, popover, state) &&
+      !hasMouse(popover, state) // still under the mouse: stays until the mouse leaves too
+    )
+      scheduleHide(popover, state);
   }
 }
 
@@ -204,6 +258,8 @@ if (typeof document !== "undefined" && !window.__popoverBound) {
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("mouseover", onMouseOver);
   document.addEventListener("mouseout", onMouseOut);
+  document.addEventListener("focusin", onFocusIn);
+  document.addEventListener("focusout", onFocusOut);
 }
 
 export {};

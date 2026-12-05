@@ -1,5 +1,7 @@
 <!-- once per page: popover.css from the popover skill, copied to ./popover/ -->
 <link rel="stylesheet" href="./popover/popover.css" />
+<!-- optional, class gcp-tooltip: the dark look of a tooltip. gcp-css.css from https://github.com/stopsopa/gcp-css -->
+<link rel="stylesheet" href="./gcp-css.css" />
 <!--
   interestfor polyfill (https://github.com/mfreed7/interestfor), once per page. Always load it: where
   interestfor is native (Chrome / Edge 142+) it does nothing. No version in the url = always the newest.
@@ -14,4 +16,4 @@
 <div id="my-panel" popover data-popover class="bottom-left">an auto popover, stays open</div>
 
 <!-- hint: does not close auto popovers -->
-<span id="my-tip" popover="hint" data-popover>a tooltip</span>
+<span id="my-tip" popover="hint" data-popover class="gcp-tooltip">a tooltip</span>

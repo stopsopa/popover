@@ -138,6 +138,18 @@ kbd {
   font-size: 17px;
   margin-top: 28px;
 }
+/* homepage: title + skills.sh badge (install count) */
+.home-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.skills-badge {
+  display: inline-flex;
+}
+.skills-badge img {
+  height: 20px;
+}
 /* homepage: "Start here" block pointing to the guide (cards: demo/home.ts) */
 .home .start-here {
   margin: 16px 0 24px;

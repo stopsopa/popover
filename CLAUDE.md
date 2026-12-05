@@ -9,3 +9,10 @@ This project uses **pnpm**, never npm (and no `package-lock.json` / `yarn.lock`)
 - GitHub Actions (`.github/workflows/pages.yml`) use `pnpm/action-setup` + pnpm cache.
 - `npx skills add ...` / `npm install interestfor` in README and demo snippets are instructions for users
   of the skill, not commands of this project: leave them.
+
+# Node.js and pnpm versions: asdf
+
+- `.tool-versions` (repo root) pins `nodejs` (latest LTS) and `pnpm`; run `asdf install` once in the repo.
+- GitHub Actions read the same file: `actions/setup-node` with `node-version-file: .tool-versions`.
+- pnpm is pinned twice: `.tool-versions` and `popover/package.json` `"packageManager"` (used by
+  `pnpm/action-setup` in CI). Change both together, CI fails when they differ.

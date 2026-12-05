@@ -32,15 +32,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      # versions of node and pnpm: .tool-versions (asdf, the same file is used locally);
+      # pnpm is also pinned in popover/package.json "packageManager" - both have to match
+      - name: pnpm in .tool-versions and package.json match
+        working-directory: .
+        run: |
+          A="$(awk '$1 == "pnpm" { print $2 }' .tool-versions)"
+          B="$(node -p 'require("./popover/package.json").packageManager.replace(/^pnpm@/, "")')"
+          echo ".tool-versions: ${A}  package.json: ${B}"
+          test -n "${A}" && test "${A}" = "${B}"
+
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: popover/package.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .tool-versions
           cache: pnpm
           cache-dependency-path: popover/pnpm-lock.yaml
 
@@ -71,7 +81,7 @@ jobs:
       - name: clean before artifact
         run: /bin/bash ../.github/clean_before_artifact.sh
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: popover/dist
@@ -85,4 +95,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

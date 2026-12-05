@@ -13,6 +13,7 @@ export default function Header() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-header"
         open={open}
         onClose={() => setOpen(false)}

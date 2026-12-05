@@ -14,6 +14,7 @@ export default function Backdrop() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-backdrop"
         open={open}
         onClose={() => setOpen(false)}

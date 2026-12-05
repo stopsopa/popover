@@ -13,6 +13,7 @@ export default function Stack() {
 
       <Modal
         className="gcp-css"
+        animation="fade"
         id="mod-first"
         open={first}
         onClose={() => setFirst(false)}

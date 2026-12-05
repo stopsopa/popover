@@ -1,345 +1,306 @@
 ---
 name: popover
-description: Use this skill every time one desire to place one element (tooltip, menu, popover, modal etc) in relation to some other element on the page. Always use the modern native browser popover api, not css positioning hacks.
+description: Use whenever an element has to appear next to, over or above other content - tooltip, popover, dropdown, (nested) menu, menu bar, burger menu, hover card, context menu, toast / notification, anything "floating". Builds it with the native Popover API and CSS anchor positioning (popover.css of this skill), declarative first, no positioning library, no z-index.
 license: GPL-2.0-only
 metadata:
   author: stopsopa
-  version: "1.2"
+  version: "2.0"
   website: https://github.com/stopsopa/popover
 ---
 
-<files>
-
-All files of this skill are next to this SKILL.md (flat, no subdirectories):
-
-| File                                                                                           | What it is                                                                                                | Needed            |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------- |
-| [popover.css](popover.css)                                                                     | core-css: positioning classes activated by `data-popover` (see below)                                     | always            |
-| [popover.js](popover.js) ([popover.ts](popover.ts), [popover.d.ts](popover.d.ts))              | optional: `popovertarget` on any element (not only buttons) and `data-popover-hover`, see <popover-js>    | only when needed  |
-| [toast.js](toast.js) ([toast.ts](toast.ts), [toast.d.ts](toast.d.ts)) + [toast.css](toast.css) | optional: toasts (Google Cloud console look), `<popover-toaster>` + `show()` / `dismiss()`, see <toast>   | only for toasts   |
-| [ToasterContextProvider.tsx](ToasterContextProvider.tsx)                                       | React binding of toast.js: provider + `useToaster()`, see <toast>                                         | React toasts only |
-| [popover-react.d.ts](popover-react.d.ts)                                                       | React + TypeScript: types of `interestfor` and `popoverTarget` on any element. Copy it, nothing to import | React + TS only   |
-
-`*.js` and `*.d.ts` are GENERATED from the `*.ts` files next to them - never edit them (except
-`popover-react.d.ts`, written by hand). All files are ES modules.
-Copy the `.js` (+ `.d.ts` for types) into a project without a build step, or the `.ts` into a TypeScript project with a bundler.
-
-</files>
-
-<core-css>
-Css style file [popover.css](popover.css) is the main source of truth for css style this entire document will be based around.
-
-If it will be updated in comparison to our local copy then our local copy have to be updated.
-
-When asked for the first time to use popover api, start first from copying file [popover.css](popover.css) somewhere into the project.
-
-It is reasonable to consult with the user where exactly that file should be copied to the project and in what way it should be loaded if it is not clear.
-
-But fundamentally it is just simple flat css file so if there are places in the framework to load it then just follow reasonable standards.
-Just try to avoid loading it twice due to ergonomic reasons.
-
-</core-css>
-
-<basic-structure>
-
-# when popover should show on anchor click
-
-<anchor-toggle-with-close-button>
-
-<h2>Use popovertarget attribute to show popover on anchor click</h2>
-
-when using our core-css to position popover then basic structure is:
-
-```html
-<button popovertarget="mypopover2">Toggle the popover</button>
-<div id="mypopover2" popover data-popover>
-  Popover content
-  <button popovertarget="mypopover2" popovertargetaction="hide">Close</button>
-</div>
-```
-
-In above example we have button wich serves as anchor. Button once clicked will show popover (the element with [popover] attribute) and when clicked again will hide popover.
-
-But also clicking inside popover will NOT hide it, except the button "Close" - that will close it.
-
-Also clicking beyound popover will hide the popover.
-
-When you follow the strucuture of this example it is not doing anything more than standard popover api functionality.
-And feel free to apply any modification as suitable for user use case.
-
-NOTE; defining "close" button here is optional, all will be 100% functional without it too.
-
-So the html formation is default layout.
-
-The main enabler here is attribute 'data-popover', this is the attribute activating styles from [popover.css](popover.css) which mainly takes care of positioning popover in relation to anchor element.
-
-You can not add attribute [data-popover] but then you will lose our custom styles and popover will behave like regular native element.  
-When attribute [data-popover] then you are doing standard raw popover api and probably this skill have nothing to offer. Just do what you need with standard popover api implementation.
-
-But the point is that attribute [data-popover] serves as explicit separation of cases where we are handling popover api using style provided with this skill or handling it manually. So when [data-popover] is not specified our css will not interfeer with your manual popover api implementation.
-
-So generally feel free to use [data-popover] to stick to our styles or avoid it when you prefer using raw native popover api.
-
-Examples presented in this document can be controlled by any other javascript and html apis which normally could be used with regular native popover api.
-
-</anchor-toggle-with-close-button>
-
-<close-only-with-button>
-
-<h2>Use popovertargetattribute with popover="manual" to close popover only on button click</h2>
-
-```html
-<button popovertarget="mypopover3">Toggle the popover</button>
-<div id="mypopover3" popover="manual" data-popover>
-  our popover content
-  <button popovertarget="mypopover3" popovertargetaction="hide">Close</button>
-</div>
-```
-
-here we will close only on "Close" button.
-
-The main change is popover="manual" - when popover is in manual mode we can close it only via js or by clicking element with popovertargetaction="hide"
-
-</close-only-with-button>
-
-<id-always-unique>
-
-<h2>Use id attribute to identify popover</h2>
-
-In all examples keep id always unique for givin formation of divs meant to implement single popover.
-But also make popovertarget to always point to that particular id to keep these dom elements to work together.
-
-NOTE: It is possible though in standard popover api to have multiple anchors pointing to the same popover. If needed then that is naturally allowed.
-
-```html
-<button popovertarget="mypopover4">Toggle the popover</button>
-<div id="mypopover4" popover data-popover>
-  Popover content
-  <button popovertarget="mypopover4" popovertargetaction="hide">Close</button>
-</div>
-```
-
-</id-always-unique>
-
-<popover-on-mouse-hover>
-
-<h2>Use interestfor attribute to show popover on mouse hover</h2>
-
-```html
-<div class="container one">
-  <button class="toolbar-button" interestfor="popover-b"><b>B</b></button>
-  <button class="toolbar-button" interestfor="popover-i"><i>I</i></button>
-  <button class="toolbar-button" interestfor="popover-u"><u>U</u></button>
-</div>
-
-<div class="container two">
-  <button class="toolbar-button" interestfor="popover-b"><b>B</b></button>
-  <button class="toolbar-button" interestfor="popover-i"><i>I</i></button>
-  <button class="toolbar-button" interestfor="popover-u"><u>U</u></button>
-</div>
-
-<span popover="" id="popover-b" data-popover class="bottom">Bold</span>
-<span popover="" id="popover-i" data-popover>Italic</span>
-<span popover="" id="popover-u" data-popover>Underline</span>
-```
-
-Above there are two sets of containers -> class="container". (with separate classes 'one' and 'two')
-
-Each container have 3 buttons.
-
-Each button have 'interestfor' attribute pointing to id in 3 popovers.
-
-Pay attention that we have 2 containers each with 3 buttons and only 3 popovers. This actually demonstrate that this is relation:
-multiple elements hovered can trigger showing the same popover - and this is fine and allowed.
-
-And most importantly: attribute 'interestfor' instead of 'popovertarget' that will change how popover is showing.
-
-Using 'interestfor' will show popover on just mouse hover.
-Instead of when using 'popovertarget' which will show popover on click.
-
-<interestfor-polyfill>
-
-`interestfor` is native only in Chrome / Edge 142+. ALWAYS add the polyfill
-(https://github.com/mfreed7/interestfor) to a page / application which uses `interestfor`: where the
-feature is native the polyfill does nothing, elsewhere it makes it work. Do not copy it into the skill or
-pin an old copy: use the newest version, one of:
-
-- no build step (plain html), once per page:
-
-  ```html
-  <!-- no version in the url = always the newest one -->
-  <script
-    type="module"
-    src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"
-  ></script>
-  ```
-
-  A local copy instead of the cdn (run the same command again to update it):
-  `curl -fsSLo interestfor.min.js https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js`
-
-- with a bundler (Vite, React ...), once in the entry file (`main.tsx`):
-
-  ```sh
-  npm install interestfor@latest   # also the command to update it
-  ```
-
-  ```js
-  import "interestfor";
-  ```
-
-Delays: the polyfill reads the custom properties `--interest-delay-start` / `--interest-delay-end`
-instead of `interest-delay-start` / `interest-delay-end`. Set both:
-
-```css
-.toolbar-button {
-  interest-delay-start: 1s;
-  --interest-delay-start: 1s;
-}
-```
-
-</interestfor-polyfill>
-
-</popover-on-mouse-hover>
-
-</basic-structure>
-
-<position>
-
-For deciding where exactly popover should appear in relation to anchor element we will use our core-css file.
-
-As mentioned before our core-css file requires is to add [data-popover] attribute to the [popover] element.
-
-from that point controlling position of popover in relation to anchor element is done via adding css class to element with [data-popover] attribute.
-
-Here are classes which are available:
-
-- class **top**: Positioned above the anchor, horizontally centered. (this is default style used even when no class is added to 'data-popover' element)
-- class **bottom**: Positioned below the anchor, horizontally centered. (this is default style used even when no class is added to 'data-popover' element)
-- class **left**: Positioned to the left of the anchor, vertically centered. (this is default style used even when no class is added to 'data-popover' element)
-- class **right**: Positioned to the right of the anchor, vertically centered. (this is default style used even when no class is added to 'data-popover' element)
-
-- class **top-left**: Positioned above the anchor, its left edge aligned with the anchor's left edge.
-- class **top-right**: Positioned above the anchor, its right edge aligned with the anchor's right edge.
-- class **bottom-left**: Positioned below the anchor, its left edge aligned with the anchor's left edge.
-- class **bottom-right**: Positioned below the anchor, its right edge aligned with the anchor's right edge.
-
-- class **center**: Positioned directly over the anchor, centered both horizontally and vertically.
-
-- class **topleft**: bottom right corner of the poppover touches top left corner of the anchor
-- class **topright**: bottom left corner of the poppover touches top right corner of the anchor
-- class **bottomleft**: top right corner of the popover touches bottom left corner of the anchor
-- class **bottomright**: top left corner of the popover touches bottom right corner of the anchor
-
-- class **left-top**: Positioned to the left of the anchor, its top edge aligned with the anchor's top edge.
-- class **left-bottom**: Positioned to the left of the anchor, its bottom edge aligned with the anchor's bottom edge.
-- class **right-top**: Positioned to the right of the anchor, its top edge aligned with the anchor's top edge.
-- class **right-bottom**: Positioned to the right of the anchor, its bottom edge aligned with the anchor's bottom edge.
-
-Classes placing the popover OVER the anchor (inside of its box), aligned to its edges:
-
-- class **cover-top**, **cover-bottom**, **cover-left**, **cover-right**: aligned to that edge of the anchor, centered on the other axis.
-- class **cover-top-left**, **cover-top-right**, **cover-bottom-left**, **cover-bottom-right**: aligned to that corner of the anchor.
-
-Distance from the anchor: custom property `--popover-offset` (default `10px`), on the popover or on any parent (`:root` for the whole page).
-
-When there is not enough room on the chosen side the popover flips to the opposite side automatically.
-
-It is preferable to get information about which positioning class to use from the user but if user specifies particular positioning just describing it then try to find best class automatically based on the descriptions.
-
-In case user or AI is confused which class to use then propose user the link to main github page demo page where behaviour of classes is presented in interactive way:
-
-https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=1
-
-user will be able to observe which class provides best positioning behaviour for the popover in question.
-
-From that demo page user can also go to the main github page for more details with just one click on the ribbon widget.
-
-</position>
-
-<popover-js>
-
-<h2>Anchor which is not a button: popover.js</h2>
-
-Natively `popovertarget` works only on `<button>` and `<input>`, and `interestfor` only on `<button>` and `<a href>`.
-On any other element (`<span>`, `<td>`, `<li>`, `<div>`) they are ignored. For such anchors load [popover.js](popover.js) once per page.
-There is nothing to call and no class to add, it binds itself with event delegation on `document` (works for elements added later and in any framework):
+# popover
+
+Live demos of everything below, plain HTML and React, with code: https://stopsopa.github.io/popover/
+(start: [guide](https://stopsopa.github.io/popover/guide.html), positions: [grid](https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=1)).
+
+## Rules
+
+1. **Declarative first.** Attributes (`popover`, `popovertarget`, `interestfor`) and CSS do most of the work.
+   Add JavaScript only where a use case below says so.
+2. **Position with [popover.css](popover.css)**: `data-popover` + a class ([positions]). Write raw anchor
+   positioning ([raw-anchor]) only when no class fits.
+3. No positioning libraries, no `z-index` (popovers are in the top layer), no manual coordinates.
+4. Every popover has a unique `id`. Several invokers may point to one popover.
+5. Changes to files of this skill: see [report-tweaks].
+
+## Files
+
+All next to this file. Copy into the project only what the use case needs, load each once.
+
+| File                                                     | For                                                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [popover.css](popover.css)                               | always: placement next to the anchor, flipping, hover delays                          |
+| [popover.js](popover.js)                                 | invokers which are not `<button>` / `<a href>`: [popover-js]. Nothing to call         |
+| [toast.js](toast.js) + [toast.css](toast.css)            | toasts: [toast]                                                                       |
+| [ToasterContextProvider.tsx](ToasterContextProvider.tsx) | toasts in React (imports toast.js)                                                    |
+| [popover-react.d.ts](popover-react.d.ts)                 | React + TypeScript: types of `interestfor`, `popoverTarget` on any element. Copy only |
+
+`.js` / `.d.ts` are generated from the `.ts` next to them (ES modules). No build step: copy `.js`.
+TypeScript + bundler: copy `.ts`. Ask the user where the files should live when it is not obvious.
+
+## Use cases
+
+| I need                                                 | Read                                  | Files                  |
+| ------------------------------------------------------ | ------------------------------------- | ---------------------- |
+| panel / popover opened by a button                     | [base], [positions]                   | popover.css            |
+| it must stay open until closed on purpose              | [types] (`manual`)                    | popover.css            |
+| tooltip, hover card (hover / focus)                    | [hover], [types] (`hint`)             | popover.css, polyfill  |
+| the invoker is a `<span>`, `<td>`, `<li>`, `<div>` ... | [popover-js]                          | + popover.js           |
+| dropdown menu                                          | [base] with `bottom-left`, [menus]    | popover.css            |
+| nested menu, menu bar, burger                          | [menus]                               | + popover.js, polyfill |
+| one popover for many rows, context menu                | [js] (`{ source }`)                   | popover.css            |
+| content loaded on open, refuse to open, react to state | [js] (events)                         | popover.css            |
+| look: backdrop, open state, animation                  | [styling]                             | -                      |
+| anchor is not the invoker, or no popover at all        | [raw-anchor]                          | popover.css or none    |
+| toast / notification                                   | [toast]                               | toast.js, toast.css    |
+| true modal (focus trapped, page inert)                 | `<dialog>.showModal()`, not a popover | -                      |
+| React                                                  | [react]                               |                        |
+
+## [base] A popover opened by a button
 
 ```html
 <link rel="stylesheet" href="popover.css" />
+
+<button popovertarget="info">Toggle</button>
+<div id="info" popover data-popover class="bottom-left">
+  Content
+  <button popovertarget="info" popovertargetaction="hide">Close</button>
+</div>
+```
+
+- `popovertarget` works natively on `<button>` and `<input>` (other elements: [popover-js]).
+  `popovertargetaction`: `toggle` (default), `show`, `hide`.
+- `data-popover` turns on popover.css: the popover is placed next to the element which opened it. Without it
+  the popover is a plain native one (centered), popover.css does not touch it.
+- Native, nothing to write: click outside and Esc close it, it is above everything (top layer).
+
+## [positions] Where it appears
+
+A class on the `data-popover` element. No class = `top`.
+
+| Group                 | Classes                                                                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| centered on a side    | `top` `bottom` `left` `right`                                                                                                                |
+| side + aligned edge   | `top-left` `top-right` `bottom-left` `bottom-right` `left-top` `left-bottom` `right-top` `right-bottom`                                      |
+| diagonal, corner only | `topleft` `topright` `bottomleft` `bottomright`                                                                                              |
+| over the anchor       | `center`, `cover-top` `cover-bottom` `cover-left` `cover-right`, `cover-top-left` `cover-top-right` `cover-bottom-left` `cover-bottom-right` |
+
+`bottom-left` = below, left edges aligned (dropdown). `right-top` = on the right, top edges aligned (submenu).
+
+- Distance: `--popover-offset` (default `10px`) on the popover or any parent.
+- No room on that side: it flips to the opposite one by itself.
+- Unsure which class: pick from the description, or send the user to the grid (link at the top).
+
+## [types] How it closes
+
+| `popover=`       | Closes on click outside / Esc | Opening it closes other popovers                | Use for                       |
+| ---------------- | ----------------------------- | ----------------------------------------------- | ----------------------------- |
+| `auto` (default) | yes                           | other `auto` ones, except those it is nested in | panels, dropdowns, menus      |
+| `manual`         | no: only invokers and script  | no                                              | must be dismissed on purpose  |
+| `hint`           | yes                           | only other `hint` ones                          | tooltips over an open popover |
+
+`popover="manual"` + a `popovertargetaction="hide"` button inside = closes only with that button.
+
+## [hover] Show on hover and focus: `interestfor`
+
+```html
+<button interestfor="tip-b">B</button>
+<button interestfor="tip-i">I</button>
+<span id="tip-b" popover="hint" data-popover>Bold</span>
+<span id="tip-i" popover="hint" data-popover>Italic</span>
+```
+
+- Native on `<button>` and `<a href>`; reacts to hover, keyboard focus and long press. Other elements: [popover-js].
+- The popover stays open while the pointer is over it: content can be interactive.
+- Combine with press on the same button: `popovertarget="x" popovertargetaction="show" interestfor="x"`
+  (`show`, so a press after hover does not close it).
+- Delays: popover.css gives 0.3s and no delay between neighbours once one is shown. To change, set both
+  (the second one is for the polyfill): `interest-delay-start: 1s; --interest-delay-start: 1s;` (same for `-end`).
+
+**Polyfill, always**: native only in Chrome / Edge 142+. Load https://github.com/mfreed7/interestfor on every
+page which uses `interestfor`; where it is native it does nothing. Always the newest version, never a pinned copy:
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"
+></script>
+```
+
+With a bundler: `npm install interestfor@latest`, then `import "interestfor";` once in the entry file.
+
+## [popover-js] Invoker which is not a button: popover.js
+
+Load once, nothing to call (event delegation, works for elements added later and in any framework):
+
+```html
 <script type="module" src="popover.js"></script>
 
-<!-- click toggles, popovertargetaction="show" | "hide" | "toggle" is respected. tabindex="0": Enter / Space work too -->
-<span popovertarget="p1" tabindex="0">anchor</span>
-<div id="p1" popover data-popover class="bottom">content</div>
+<!-- press. tabindex="0": Enter / Space work too -->
+<td popovertarget="cell" tabindex="0">a cell</td>
+<div id="cell" popover data-popover class="right">details</div>
 
-<!-- show on hover, hide on leave. Optional delays in ms: data-popover-hover="show:hide" (default 300:500) -->
-<span popovertarget="p2" data-popover-hover>hover me</span>
-<div id="p2" popover="manual" data-popover>content</div>
+<!-- hover. Optional delays in ms: data-popover-hover="show:hide" (default 300:500) -->
+<span popovertarget="card" data-popover-hover>hover me</span>
+<div id="card" popover="manual" data-popover>
+  stays open while the pointer is over it
+</div>
 ```
 
-In React (any bundler): `import "./popover.css"; import "./popover.js";` once in the entry file.
+Prefer native `interestfor` on `<button>` / `<a href>`; use `data-popover-hover` for everything else.
 
-Prefer the native `interestfor` for hover on `<button>` and `<a href>` (it also reacts to keyboard focus), use `data-popover-hover` for other elements.
-Hover menus of any depth work: put each submenu inside of its row (`<li popovertarget data-popover-hover>` + `<ul popover>` inside),
-moving from a row into its submenu, any level deep, keeps all the levels above open.
+## [menus] Dropdown, nested menu, menu bar, burger
 
-When the popover is opened from your own code, pass the anchor so the classes of popover.css have something to position against:
+The rule: an `auto` popover placed **inside** another popover (in the DOM) is its child. Opening it keeps the
+parent open, closing the parent closes the whole branch. Popovers which are not nested close each other.
+
+```html
+<nav id="bar">
+  <!-- down: press, hover or focus -->
+  <button
+    popovertarget="products"
+    popovertargetaction="show"
+    interestfor="products"
+  >
+    Products
+  </button>
+  <ul id="products" class="menu bottom-left" popover data-popover>
+    <li><a href="/compute">Compute</a></li>
+    <!-- sideways: the next level inside of its row, any depth. popover.js -->
+    <li popovertarget="storage" data-popover-hover tabindex="0">
+      Storage
+      <ul id="storage" class="menu right-top" popover data-popover>
+        <li><a href="/buckets">Buckets</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+```
+
+- Dropdown: only the first level ([base] with `bottom-left`). Burger: the same tree under one `☰` button.
+- Opening to the left (last item of a bar): `bottom-right` + `left-top`. Levels also flip when there is no room.
+- A click on a link closes the branch, the only script needed:
+  `bar.addEventListener("click", (e) => e.target.closest("[popover] a") && e.target.closest("nav > [popover]").hidePopover())`
+- Style rows with `:not([popover])` (see the warning in [styling]). Arrow of a row with a submenu:
+  `li[popovertarget]::after { content: "›" }`. State of the invoker: `button:has(+ :popover-open)`.
+
+## [js] When attributes are not enough
 
 ```js
-popover.showPopover({ source: anchorElement }); // also togglePopover({ source })
+popover.showPopover({ source: anchor }); // also togglePopover({ source }), hidePopover()
 ```
 
-</popover-js>
+`source` is the element popover.css positions against. Use it for one popover shared by many rows, a context
+menu (`contextmenu` handler), or opening from your own logic.
 
-<toast>
+```js
+popover.addEventListener("beforetoggle", (e) => {
+  if (e.newState === "open" && !allowed) e.preventDefault(); // refuse to open
+  if (e.newState === "open") load(popover); // content loaded when it opens
+});
+popover.addEventListener("toggle", (e) => {}); // after: e.newState "open" | "closed"
+popover.addEventListener("interest", (e) => {}); // interestfor: e.source = the invoker. Also "loseinterest"
+popover.matches(":popover-open"); // is it open
+```
 
-<h2>Toasts: toast.js + toast.css (React: ToasterContextProvider.tsx)</h2>
+## [styling] Look and animation
 
-Look of the snackbar of the Google Cloud console, API of the Toaster of Blueprint.
+```css
+#p:popover-open {
+  display: flex;
+} /* layout only while open */
+#p::backdrop {
+  background: rgb(0 0 0 / 0.4);
+} /* dim the page behind */
+button:has(+ #p:popover-open) {
+  background: gold;
+} /* state seen from outside */
+
+/* animated entry and exit */
+#p {
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+#p:popover-open {
+  opacity: 1;
+}
+@starting-style {
+  #p:popover-open {
+    opacity: 0;
+  }
+}
+```
+
+**Never set `display` on a closed popover.** A rule like `#p { display: flex }` or `.menu > * { display: block }`
+(it also matches a nested popover) overrides the `display: none` of the closed state: it is always visible.
+Put it under `:popover-open`, or exclude popovers: `.menu > :not([popover])`.
+
+## [raw-anchor] Anchor positioning by hand
+
+Only when the classes of popover.css are not enough.
+
+```css
+/* anchor is another element than the invoker: name it, popover.css classes still work */
+#field {
+  anchor-name: --field;
+}
+#p {
+  position-anchor: --field;
+}
+
+/* no popover.css at all */
+#p {
+  position-anchor: auto; /* the invoker. Required since Chrome 151 */
+  inset: auto;
+  margin: 0; /* [popover] is centered by default */
+  top: calc(anchor(bottom) + 6px);
+  left: anchor(left);
+  position-try-fallbacks: flip-block, flip-inline;
+}
+
+/* the same anchor name repeated in a list: keep each name inside of its row */
+.row {
+  anchor-scope: --row;
+}
+```
+
+Anchor positioning also works without any popover (`position: absolute` + `position-anchor`), e.g. a badge
+which follows an element.
+
+## [toast] Toasts
 
 ```html
 <link rel="stylesheet" href="toast.css" />
 <script type="module">
   import { show, dismiss, clear, getToasts, defaults } from "./toast.js";
 
-  show({ message: "Saved", intent: "success" }); // message: text, never interpreted as HTML
-  show({ html: "<b>Upload</b> failed", intent: "danger" }); // html: markup (never with input of the user)
-  show({ message: domNode }); // any DOM node: your own buttons and their listeners work
-  show({ message: "Deleted", action: { text: "Undo", onClick: undo } }); // text buttons on the right
+  show({ message: "Saved", intent: "success" }); // message: text, never HTML
+  show({ html: "<b>Upload</b> failed", intent: "danger" }); // html: never with input of the user
+  show({ message: domNode }); // any node: your own buttons keep their listeners
+  show({ message: "Deleted", action: { text: "Undo", onClick: undo } });
 
-  const toast = show({
-    message: "Uploading...",
-    timeout: 0,
-    position: "bottom-left",
-  }); // 0: until dismissed
-  toast.update({ message: "Uploaded", timeout: 3000 }); // in place; also show({ key: "same key", ... })
-  await toast.dismiss(); // animated
+  const toast = show({ message: "Uploading...", timeout: 0 }); // 0: until dismissed
+  toast.update({ message: "Done", intent: "success", timeout: 3000 }); // in place. Same: show({ key })
+  toast.dismiss();
 </script>
 ```
 
-Options: `message`, `html`, `intent` ("none" | "primary" | "success" | "warning" | "danger"), `icon`, `action`
-(one or an array of `{ text, onClick, dismiss }`), `timeout` (ms, 0: never), `position` ("top-left" | "top" |
-"top-right" | "bottom-left" | "bottom" | "bottom-right"), `theme`, `colors`, `closeButton`, `pauseOnHover`,
-`onDismiss(expired)`, `onRemove()`, `key`, `className`.
+Options: `message`, `html`, `intent` (`none` `primary` `success` `warning` `danger`), `icon`, `action`
+(`{ text, onClick, dismiss }`, one or an array), `timeout` (ms, default 5000), `position` (`top-left` `top`
+`top-right` default, `bottom-left` `bottom` `bottom-right`), `theme` (`light` default, `dark`, `auto`, `tinted`,
+`accent`, `brand`, or yours: `.toast[data-theme="mine"] { --toast-background: ... }`), `colors`
+(`{ background, color, border, action, ... }` over the theme), `closeButton`, `pauseOnHover`, `onDismiss`,
+`key`, `className`.
 
-Colors: `theme` "light" (default), "dark", "auto" (light or dark as the system), "tinted" (background in the color
-of the intent), "accent" (a stripe of that color), "brand" (filled blue), or your own:
-`.toast[data-theme="mine"] { --toast-background: ...; --toast-color: ...; --toast-action: ...; }` + `theme: "mine"`.
-`colors` sets single ones over the theme: `{ background, color, border, action, hover, primary, success, warning,
-danger, accent }` (the custom properties `--toast-<name>`). Both are settings like the others (below).
+Every option can be set at 3 levels, the first which gives it wins: `show()` > the toaster
+(`<popover-toaster default position="bottom-left" timeout="8000" theme="dark" max-toasts="3">` or its
+`.defaults`, in React the props of the provider) > `defaults` of toast.js (all toasters).
+More toasters: more elements, call their own `.show()`.
 
-Where the settings come from, the first one which gives it wins:
-
-1. the options of `show()`
-2. the toaster: `<popover-toaster position="bottom-left" timeout="8000" max-toasts="3">` (its `.defaults`
-   property: any option), or the props of `<ToasterContextProvider>`
-3. `defaults` exported by toast.js: every toaster of the page
-4. built in: position "top-right", timeout 5000, theme "light", intent "none", close button, pause on hover
-
-The module functions use `<popover-toaster default>` of the page or one they create. Other toasters: call their
-methods (`element.show()`, `.dismiss(key)`, `.clear()`, `.getToasts()`).
-
-React, once around the application (main.tsx), then `useToaster()` anywhere inside:
+React: once around the app, then the hook anywhere. `message` can be any React node.
 
 ```tsx
 import "./toast.css";
@@ -348,53 +309,32 @@ import {
   useToaster,
 } from "./ToasterContextProvider.tsx";
 
-createRoot(root).render(
-  <ToasterContextProvider
-    position="top-right"
-    timeout={5000}
-    maxToasts={5}
-    theme="dark"
-  >
-    <App />
-  </ToasterContextProvider>,
-);
+<ToasterContextProvider position="top-right" timeout={5000} theme="light">
+  <App />
+</ToasterContextProvider>;
 
-function Delete() {
-  const { show } = useToaster(); // also dismiss, clear, getToasts
-  return (
-    <button
-      onClick={() =>
-        show({
-          message: (
-            <>
-              Deleted <b>3</b> files
-            </>
-          ),
-          action: { text: "Undo", onClick: undo },
-        })
-      }
-    >
-      Delete
-    </button>
-  );
-}
+const { show, dismiss, clear, getToasts } = useToaster();
 ```
 
-`message` can be any React node: rendered with a portal, it has the context of the application. Providers can be
-nested, `useToaster()` gives the closest.
+## [react]
 
-</toast>
+Same markup, same files: `import "./popover.css"; import "./popover.js";` once in the entry file.
 
-<framework-agnostic>
+- `popover="auto"` (write the value), `popoverTarget`, `popoverTargetAction`, lowercase `interestfor`.
+- TypeScript: copy [popover-react.d.ts](popover-react.d.ts) (types for the attributes on any element).
+- `interestfor` polyfill: `import "interestfor";` ([hover]).
+- Events: `onBeforeToggle`, `onToggle`. Methods through a ref: `ref.current.showPopover({ source })`.
+- Other frameworks: the same html, load the files the way the framework loads css / modules.
 
-The formation of html using 'data-popover' attribute to activate our core-css styles is universal.
+## [report-tweaks] Changes to the files of this skill
 
-It can be used in vanilla html, react, angular, svelte and others.
+The files in the table above belong to the skill, projects hold copies. When a project needs a change in one
+of them (a bug, a missing position, a new option), do not let it live only in the local copy. Tell the operator,
+clearly and at once:
 
-It will work as long as basic underlying html will match to what is presented in examples above and [popover.css](popover.css) is loaded in the browser context.
+- which file and what exactly to change (a diff or the new code),
+- why: the use case and how to reproduce the problem,
+- where: https://github.com/stopsopa/popover, `skills/popover/`. Edit the `.ts`, never the generated `.js` / `.d.ts`
+  (`npm run transpile` in `popover/` regenerates them).
 
-Occasionally it will have to wrapped though with some standard react wrapper components or any other formation/structures specific to given framework.
-
-Just do what is right for given framework context on top of what is presented in examples above.
-
-</framework-agnostic>
+Patching the local copy to unblock the work is fine, as long as it is announced this way.

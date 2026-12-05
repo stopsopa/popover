@@ -3,6 +3,7 @@ import type { MouseEvent } from "react";
 import "../../../../skills/popover-api/popover.css";
 import "../../../../skills/popover-api/popover.ts"; // popovertarget on <li>
 import "../../../menu.css";
+import Draggable from "../../Draggable.tsx"; // draggable box of the demo pages only, not a part of the solution
 
 type Item = { label: string; items?: Item[] };
 
@@ -37,7 +38,13 @@ type ListProps = {
 /** one level of the menu: a popover. A row with items renders the next level inside of itself */
 function List({ id, items, className, onClick }: ListProps) {
   return (
-    <ul id={id} className={`menu ${className}`} popover="auto" data-popover onClick={onClick}>
+    <ul
+      id={id}
+      className={`menu ${className}`}
+      popover="auto"
+      data-popover
+      onClick={onClick}
+    >
       {items.map((item, i) =>
         item.items ? (
           <li key={i} popoverTarget={`${id}-${i}`} tabIndex={0}>
@@ -56,7 +63,9 @@ function List({ id, items, className, onClick }: ListProps) {
 
 export default function Menu() {
   return (
-    <>
+    // the menu stays the next sibling of the burger: .burger:has(+ :popover-open) turns it into ×
+    <Draggable name="burger" style={{ left: 30, top: 30 }}>
+      <span data-drag-handle></span>
       <button className="burger" popoverTarget="men-menu" aria-label="Menu">
         <span></span>
         <span></span>
@@ -73,6 +82,7 @@ export default function Menu() {
           }
         }}
       />
-    </>
+      <span data-drag-handle></span>
+    </Draggable>
   );
 }

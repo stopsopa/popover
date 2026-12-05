@@ -12,13 +12,16 @@ metadata:
 
 All files of this skill are next to this SKILL.md (flat, no subdirectories):
 
-| File                                     | What it is                                                                                                   | Needed            |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------- |
-| [popover.css](popover.css)               | core-css: positioning classes activated by `data-popover` (see below)                                        | always            |
-| [popover.js](popover.js) ([popover.ts](popover.ts), [popover.d.ts](popover.d.ts)) | optional: `popovertarget` on any element (not only buttons) and `data-popover-hover`, see <popover-js> | only when needed  |
-| [toast.js](toast.js) ([toast.ts](toast.ts), [toast.d.ts](toast.d.ts)) + [toast.css](toast.css) | optional: toast notifications on top of `popover="manual"`, see <toast>                  | only for toasts   |
+| File                                                                                           | What it is                                                                                                | Needed            |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------- |
+| [popover.css](popover.css)                                                                     | core-css: positioning classes activated by `data-popover` (see below)                                     | always            |
+| [popover.js](popover.js) ([popover.ts](popover.ts), [popover.d.ts](popover.d.ts))              | optional: `popovertarget` on any element (not only buttons) and `data-popover-hover`, see <popover-js>    | only when needed  |
+| [toast.js](toast.js) ([toast.ts](toast.ts), [toast.d.ts](toast.d.ts)) + [toast.css](toast.css) | optional: toasts (Google Cloud console look), `<popover-toaster>` + `show()` / `dismiss()`, see <toast>   | only for toasts   |
+| [ToasterContextProvider.tsx](ToasterContextProvider.tsx)                                       | React binding of toast.js: provider + `useToaster()`, see <toast>                                         | React toasts only |
+| [popover-react.d.ts](popover-react.d.ts)                                                       | React + TypeScript: types of `interestfor` and `popoverTarget` on any element. Copy it, nothing to import | React + TS only   |
 
-`*.js` and `*.d.ts` are GENERATED from the `*.ts` files next to them - never edit them.
+`*.js` and `*.d.ts` are GENERATED from the `*.ts` files next to them - never edit them (except
+`popover-react.d.ts`, written by hand). All files are ES modules.
 Copy the `.js` (+ `.d.ts` for types) into a project without a build step, or the `.ts` into a TypeScript project with a bundler.
 
 </files>
@@ -154,6 +157,48 @@ And most importantly: attribute 'interestfor' instead of 'popovertarget' that wi
 Using 'interestfor' will show popover on just mouse hover.
 Instead of when using 'popovertarget' which will show popover on click.
 
+<interestfor-polyfill>
+
+`interestfor` is native only in Chrome / Edge 142+. ALWAYS add the polyfill
+(https://github.com/mfreed7/interestfor) to a page / application which uses `interestfor`: where the
+feature is native the polyfill does nothing, elsewhere it makes it work. Do not copy it into the skill or
+pin an old copy: use the newest version, one of:
+
+- no build step (plain html), once per page:
+
+  ```html
+  <!-- no version in the url = always the newest one -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"
+  ></script>
+  ```
+
+  A local copy instead of the cdn (run the same command again to update it):
+  `curl -fsSLo interestfor.min.js https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js`
+
+- with a bundler (Vite, React ...), once in the entry file (`main.tsx`):
+
+  ```sh
+  npm install interestfor@latest   # also the command to update it
+  ```
+
+  ```js
+  import "interestfor";
+  ```
+
+Delays: the polyfill reads the custom properties `--interest-delay-start` / `--interest-delay-end`
+instead of `interest-delay-start` / `interest-delay-end`. Set both:
+
+```css
+.toolbar-button {
+  interest-delay-start: 1s;
+  --interest-delay-start: 1s;
+}
+```
+
+</interestfor-polyfill>
+
 </popover-on-mouse-hover>
 
 </basic-structure>
@@ -246,23 +291,84 @@ popover.showPopover({ source: anchorElement }); // also togglePopover({ source }
 
 <toast>
 
-<h2>Toast notifications: toast.js + toast.css</h2>
+<h2>Toasts: toast.js + toast.css (React: ToasterContextProvider.tsx)</h2>
+
+Look of the snackbar of the Google Cloud console, API of the Toaster of Blueprint.
 
 ```html
 <link rel="stylesheet" href="toast.css" />
 <script type="module">
-  import toast from "./toast.js";
+  import { show, dismiss, clear, getToasts, defaults } from "./toast.js";
 
-  toast("Saved"); // closes itself after toast.defaults.timeout (3000 ms)
+  show({ message: "Saved", intent: "success" }); // message: text, never interpreted as HTML
+  show({ html: "<b>Upload</b> failed", intent: "danger" }); // html: markup (never with input of the user)
+  show({ message: domNode }); // any DOM node: your own buttons and their listeners work
+  show({ message: "Deleted", action: { text: "Undo", onClick: undo } }); // text buttons on the right
 
-  const instance = toast("<b>Upload</b> failed", { type: "error", timeout: 0 }); // 0: stays until closed
-  await instance.close(); // with animation, resolved when the toast is gone
-
-  toast.defaults.timeout = 5000; // global defaults: timeout, type ("info" | "success" | "warning" | "error"), closeButton
+  const toast = show({
+    message: "Uploading...",
+    timeout: 0,
+    position: "bottom-left",
+  }); // 0: until dismissed
+  toast.update({ message: "Uploaded", timeout: 3000 }); // in place; also show({ key: "same key", ... })
+  await toast.dismiss(); // animated
 </script>
 ```
 
-A string is inserted as HTML: never pass text from the user that way, give a node instead: `toast(document.createTextNode(text))`.
+Options: `message`, `html`, `intent` ("none" | "primary" | "success" | "warning" | "danger"), `icon`, `action`
+(one or an array of `{ text, onClick, dismiss }`), `timeout` (ms, 0: never), `position` ("top-left" | "top" |
+"top-right" | "bottom-left" | "bottom" | "bottom-right"), `closeButton`, `pauseOnHover`, `onDismiss(expired)`,
+`onRemove()`, `key`, `className`.
+
+Where the settings come from, the first one which gives it wins:
+
+1. the options of `show()`
+2. the toaster: `<popover-toaster position="bottom-left" timeout="8000" max-toasts="3">` (its `.defaults`
+   property: any option), or the props of `<ToasterContextProvider>`
+3. `defaults` exported by toast.js: every toaster of the page
+4. built in: position "top-right", timeout 5000, intent "none", close button, pause on hover
+
+The module functions use `<popover-toaster default>` of the page or one they create. Other toasters: call their
+methods (`element.show()`, `.dismiss(key)`, `.clear()`, `.getToasts()`).
+
+React, once around the application (main.tsx), then `useToaster()` anywhere inside:
+
+```tsx
+import "./toast.css";
+import {
+  ToasterContextProvider,
+  useToaster,
+} from "./ToasterContextProvider.tsx";
+
+createRoot(root).render(
+  <ToasterContextProvider position="top-right" timeout={5000} maxToasts={5}>
+    <App />
+  </ToasterContextProvider>,
+);
+
+function Delete() {
+  const { show } = useToaster(); // also dismiss, clear, getToasts
+  return (
+    <button
+      onClick={() =>
+        show({
+          message: (
+            <>
+              Deleted <b>3</b> files
+            </>
+          ),
+          action: { text: "Undo", onClick: undo },
+        })
+      }
+    >
+      Delete
+    </button>
+  );
+}
+```
+
+`message` can be any React node: rendered with a portal, it has the context of the application. Providers can be
+nested, `useToaster()` gives the closest.
 
 </toast>
 

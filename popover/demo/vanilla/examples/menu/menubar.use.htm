@@ -1,0 +1,48 @@
+<!-- once per page: popover.css + popover.js from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<script type="module" src="./popover-api/popover.js"></script>
+<!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
+     Newest: https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js (or npm install interestfor) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
+
+<style>
+  nav {
+    display: flex;
+    gap: 4px;
+  }
+  .menu {
+    list-style: none;
+    padding: 4px;
+    --popover-offset: 2px;
+  }
+  .menu li a,
+  .menu li[popovertarget] {
+    display: block;
+    padding: 6px 10px;
+  }
+</style>
+
+<nav id="menubar">
+  <!-- down: press or hover / focus. action "show": a press after hover doesn't close it -->
+  <button popovertarget="products" popovertargetaction="show" interestfor="products">Products</button>
+  <ul id="products" class="menu bottom-left" popover data-popover>
+    <li><a href="/compute">Compute</a></li>
+    <!-- sideways: the next level inside of the row, press or hover, any depth -->
+    <li popovertarget="storage" data-popover-hover tabindex="0">
+      Storage ›
+      <ul id="storage" class="menu right-top" popover data-popover>
+        <li><a href="/buckets">Buckets</a></li>
+        <li><a href="/disks">Disks</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <a href="/pricing">Pricing</a>
+</nav>
+
+<script type="module">
+  // a click on a link closes the whole branch
+  document.getElementById("menubar").addEventListener("click", (e) => {
+    if (e.target.closest("[popover] a")) e.target.closest("nav > [popover]").hidePopover();
+  });
+</script>

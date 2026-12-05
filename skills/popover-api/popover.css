@@ -144,4 +144,5 @@
 /* from: https://una.github.io/back-to-the-future-of-web-dev/ */
 :has(> :interest-source) > [interestfor] {
   interest-delay-start: 0s;
+  --interest-delay-start: 0s; /* the same for the interestfor polyfill */
 }

@@ -1,10 +1,16 @@
 <link rel="stylesheet" href="../../skills/popover-api/popover.css" />
 <script type="module" src="../../skills/popover-api/popover.js"></script>
+<!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
+     No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
 
 <style>
   #hov-slow {
     interest-delay-start: 1s;
     interest-delay-end: 2s;
+    /* the same for the polyfill, it reads custom properties */
+    --interest-delay-start: 1s;
+    --interest-delay-end: 2s;
   }
 </style>
 

@@ -1,11 +1,10 @@
 // once per application (main.tsx): popover.css from the popover-api skill, copied to ./popover-api/
 import "./popover-api/popover.css";
 // TypeScript: copy popover-react.d.ts from the skill too, it adds interestfor and popoverTarget (any element) to the types of React
-
-// interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once, in main.tsx)
-if (!("interestForElement" in HTMLButtonElement.prototype)) {
-  import(/* @vite-ignore */ "https://esm.sh/interestfor");
-}
+// interestfor polyfill (https://github.com/mfreed7/interestfor), once per application (main.tsx).
+// Always import it: where interestfor is native (Chrome / Edge 142+) it does nothing.
+// npm install interestfor@latest  (the same command updates it to the newest version)
+import "interestfor";
 
 export default function Example() {
   return (

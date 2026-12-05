@@ -16,9 +16,15 @@ export default function Methods() {
 
   return (
     <>
-      <button id="met-show" onClick={() => popover.current!.showPopover()}>showPopover()</button>
-      <button id="met-hide" onClick={() => popover.current!.hidePopover()}>hidePopover()</button>
-      <button id="met-toggle" onClick={() => popover.current!.togglePopover()}>togglePopover()</button>
+      <button id="met-show" onClick={() => popover.current!.showPopover()}>
+        showPopover()
+      </button>
+      <button id="met-hide" onClick={() => popover.current!.hidePopover()}>
+        hidePopover()
+      </button>
+      <button id="met-toggle" onClick={() => popover.current!.togglePopover()}>
+        togglePopover()
+      </button>
 
       <div ref={popover} id="met-pop" popover="manual">
         Opened from JavaScript

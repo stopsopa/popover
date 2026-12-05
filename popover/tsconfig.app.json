@@ -22,5 +22,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["skills", "demo", "queryparams"]
+  "include": ["skills", "demo", "queryparams"],
+  // "Use it in your project" snippets: shown as text, their imports are the paths of a project
+  "exclude": ["demo/react/examples/*/*.use.tsx"]
 }

@@ -1,16 +1,27 @@
 import { useEffect, useRef } from "react";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import LZString from "lz-string";
 
-import { createUseQueryParams, useLocationSearch } from "../../queryparams/react/useQueryParams.ts";
+import {
+  createUseQueryParams,
+  useLocationSearch,
+} from "../../queryparams/react/useQueryParams.ts";
 
 import { Tabs, Tab } from "../tabs/Tabs.tsx";
 import "../tabs/vanilla-tabs.css";
 
-import { demos, explanation, sourceUrl } from "../demos.ts";
-import type { Demo } from "../demos.ts";
-import { codeConfig, codeKey, pageConfig } from "../urlState.ts";
+import { demos, explanation, github, sourceUrl } from "../demos.ts";
+import type { Demo, Example } from "../demos.ts";
+import {
+  codeConfig,
+  codeKey,
+  knobsConfig,
+  pageConfig,
+  variantConfig,
+} from "../urlState.ts";
+import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
+import { KnobsContext } from "./knobs.tsx";
 import UrlBar from "./UrlBar.tsx";
 
 import "../../gcp-css.css";
@@ -20,41 +31,213 @@ export type Loaded = {
   Component: ComponentType;
   /** text of the file of the component */
   source: string;
+  /** text of <name>.use.tsx: the minimal version for a project, "Use it in your project" */
+  use: string;
+  /** <name>.<variant>.tsx: the example with its checkbox ticked (Example.variant in ../demos.ts) */
+  variant?: { Component: ComponentType; source: string };
 };
 
 // the open tab is kept in the url (?t=2)
 const { useQueryParams } = createUseQueryParams(pageConfig);
 
 // content of the editors, compressed: ?x2=...
-const { useQueryParams: useCode } = createUseQueryParams(codeConfig(LZString), codeKey);
+const { useQueryParams: useCode } = createUseQueryParams(
+  codeConfig(LZString),
+  codeKey,
+);
 
-/** editor of one example: shows the edited version from the url, or the file of the component */
-function Code({ number, source, vanilla }: { number: number; source: string; vanilla: string }) {
+// radios of an example with knobs: ?k2=left~3000
+const { useQueryParams: useKnobParams } = createUseQueryParams(
+  knobsConfig,
+  codeKey,
+);
+
+// checkbox of an example with a variant: ?s2=1
+const { useQueryParams: useVariant } = createUseQueryParams(
+  variantConfig,
+  codeKey,
+);
+
+/**
+ * One editor <-> its param in the url (?x2 the component, ?v2 "Use it in your project"): shows the edited
+ * version from the url, or the original text
+ */
+function Code({
+  number,
+  source,
+  param,
+  children,
+}: {
+  number: number;
+  source: string;
+  param: "tsx" | "useTsx";
+  /** text of the cue above the editor */
+  children: ReactNode;
+}) {
   const { params, setParam } = useCode(number);
 
   const editor = useRef<HTMLElement & { value: string }>(null);
 
-  // editor -> url. "input" fires only for edits made by the user. null: back to the file, key removed
+  // editor -> url. "input" fires only for edits made by the user. null: back to the original, key removed
   useEffect(() => {
     const element = editor.current!;
-    const input = () => setParam("tsx", element.value === source ? null : element.value);
+    const input = () =>
+      setParam(param, element.value === source ? null : element.value);
     element.addEventListener("input", input);
     return () => element.removeEventListener("input", input);
-  }, [setParam, source]);
+  }, [setParam, source, param]);
 
   return (
     <div className="code">
-      {/* a component can not be run from its text in the browser: only the native JS flavour is live */}
       <div className="cue">
-        <span>
-          not live: source of the component. To edit and see the result use <a href={vanilla}>the native JS flavour</a>
-        </span>
-        <button type="button" hidden={!params.tsx} onClick={() => setParam("tsx", null)}>
+        <span>{children}</span>
+        <button
+          type="button"
+          hidden={!params[param]}
+          onClick={() => setParam(param, null)}
+        >
           reset the code
         </button>
       </div>
-      <ace-editor ref={editor} lang="tsx" value={params.tsx || source}></ace-editor>
+      <ace-editor
+        ref={editor}
+        lang="tsx"
+        value={params[param] || source}
+      ></ace-editor>
     </div>
+  );
+}
+
+/** content of the tab of one example: explanation, the checkbox of its variant, the example, the code */
+function ExampleBody({
+  demo,
+  example,
+  number,
+  loaded,
+  search,
+}: {
+  demo: Demo;
+  example: Example;
+  /** of the example, as on its tab: keys in the url h2, x2, s2 ... */
+  number: number;
+  loaded: Loaded;
+  search: string;
+}) {
+  const { params, setParam } = useQueryParams();
+  const { setParam: setCode } = useCode(number);
+  const { params: variant, setParam: setVariant } = useVariant(number);
+
+  // the checkbox above the example: its variant (example.variant) instead of the file
+  const { Component, source } =
+    example.variant && variant.variant && loaded.variant
+      ? loaded.variant
+      : loaded;
+  const { use } = loaded;
+
+  // the radios above the example (example.knobs): values for the component and written into the code shown
+  const { params: knobParams, setParam: setKnobs } = useKnobParams(number);
+  const knobs = example.knobs || [];
+  const values = knobValues(knobs, knobParams.knobs);
+
+  return (
+    <section className="example" id={example.name}>
+      <div
+        className="text gcp-css"
+        dangerouslySetInnerHTML={{ __html: explanation(example) }}
+      />
+      {example.variant && (
+        <div className="gcp-css variant checkbox-wrapper">
+          <input
+            type="checkbox"
+            id={`variant-${number}`}
+            checked={variant.variant}
+            onChange={(e) => {
+              // edits of the code belong to the other variant: dropped
+              setCode("tsx", null);
+              setVariant("variant", e.target.checked);
+            }}
+          />
+          <label htmlFor={`variant-${number}`}>{example.variant.label}</label>
+        </div>
+      )}
+      {example.knobs && (
+        <div className="gcp-css knobs">
+          {knobs.map((knob) => (
+            <div className="knob" key={knob.name}>
+              <span className="knob-label">{knob.label ?? knob.name}</span>
+              {knob.values.map((value) => (
+                <div className="radio-wrapper" key={value}>
+                  <input
+                    type="radio"
+                    name={`knob-${number}-${knob.name}`}
+                    id={knobId(number, knob.name, value)}
+                    value={value}
+                    checked={values[knob.name] === value}
+                    onChange={() => {
+                      // edits of the code were made for other values: dropped
+                      setCode("tsx", null);
+                      setKnobs(
+                        "knobs",
+                        encodeKnobs(knobs, { ...values, [knob.name]: value }),
+                      );
+                    }}
+                  />
+                  <label htmlFor={knobId(number, knob.name, value)}>
+                    {value}
+                  </label>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="columns">
+        <div
+          className="live"
+          style={example.height ? { minHeight: example.height } : undefined}
+        >
+          <KnobsContext.Provider value={values}>
+            <Component />
+          </KnobsContext.Provider>
+        </div>
+        {example.code !== false && (
+          // the open sub-tab is the same for every example, kept in the url (?c=1)
+          <Tabs
+            className="code-tabs"
+            index={params.code}
+            onChange={(index) => setParam("code", index)}
+          >
+            <Tab label="Code of this demo">
+              {/* a component can not be run from its text in the browser: only the native JS flavour is live */}
+              <Code
+                number={number}
+                source={applyKnobs(source.trim(), values)}
+                param="tsx"
+              >
+                not live: source of the component. To edit and see the result
+                use{" "}
+                <a href={`../vanilla/${demo.slug}.html${search}`}>
+                  the native JS flavour
+                </a>
+              </Code>
+            </Tab>
+            <Tab label="Use it in your project">
+              <Code number={number} source={use.trim()} param="useTsx">
+                not run here: the minimal version for your project. Copy the
+                files it imports from the{" "}
+                <a
+                  href={`${github}/tree/main/skills/popover-api`}
+                  target="_blank"
+                >
+                  popover-api skill
+                </a>{" "}
+                to ./popover-api/
+              </Code>
+            </Tab>
+          </Tabs>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -63,7 +246,13 @@ function Code({ number, source, vanilla }: { number: number; source: string; van
  * tabs: "About" + one tab per example. Every example is a component from
  * ./examples/<slug>/<name>.tsx, rendered and shown as source next to it.
  */
-export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[] }) {
+export default function Page({
+  demo,
+  examples,
+}: {
+  demo: Demo;
+  examples: Loaded[];
+}) {
   const { params, setParam } = useQueryParams();
 
   // whole query string, for the link to the other flavour: it opens exactly in the same state
@@ -88,10 +277,18 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
         <a href="../../" className="gcp-css secondary">
           up ..
         </a>
-        <a href={`../vanilla/${demo.slug}.html${search}`} className="gcp-css secondary" id="other-flavour">
+        <a
+          href={`../vanilla/${demo.slug}.html${search}`}
+          className="gcp-css secondary"
+          id="other-flavour"
+        >
           the same in native JS
         </a>
-        <a href={sourceUrl(`demo/react/examples/${demo.slug}`)} className="gcp-css secondary" target="_blank">
+        <a
+          href={sourceUrl(`demo/react/examples/${demo.slug}`)}
+          className="gcp-css secondary"
+          target="_blank"
+        >
           source
         </a>
         <span className="spacer"></span>
@@ -112,29 +309,29 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
         onChange={(index) => setParam("tab", index)}
         onShow={({ parent, tab }) => {
           // a popover is rendered in the top layer: it would stay on the screen after its tab is hidden
-          parent.querySelectorAll<HTMLElement>(":popover-open").forEach((popover) => {
-            if (!tab.contains(popover)) popover.hidePopover();
-          });
+          parent
+            .querySelectorAll<HTMLElement>(":popover-open")
+            .forEach((popover) => {
+              if (!tab.contains(popover)) popover.hidePopover();
+            });
         }}
       >
         <Tab label="About">
-          <div className="intro gcp-css" dangerouslySetInnerHTML={{ __html: demo.intro }} />
+          <div
+            className="intro gcp-css"
+            dangerouslySetInnerHTML={{ __html: demo.intro }}
+          />
         </Tab>
         {demo.examples.map((example, i) => {
-          const { Component, source } = examples[i];
           return (
             <Tab key={example.name} label={`${i + 1}. ${example.title}`}>
-              <section className="example" id={example.name}>
-                <div className="text gcp-css" dangerouslySetInnerHTML={{ __html: explanation(example) }} />
-                <div className="columns">
-                  <div className="live" style={example.height ? { minHeight: example.height } : undefined}>
-                    <Component />
-                  </div>
-                  {example.code !== false && (
-                    <Code number={i + 1} source={source.trim()} vanilla={`../vanilla/${demo.slug}.html${search}`} />
-                  )}
-                </div>
-              </section>
+              <ExampleBody
+                demo={demo}
+                example={example}
+                number={i + 1}
+                loaded={examples[i]}
+                search={search}
+              />
             </Tab>
           );
         })}

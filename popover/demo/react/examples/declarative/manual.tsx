@@ -6,7 +6,12 @@ export default function Manual() {
       <button popoverTarget="dec-manual-1">Toggle #1</button>
       <button popoverTarget="dec-manual-2">Toggle #2</button>
 
-      <div id="dec-manual-1" popover="manual" data-popover className="bottom-left">
+      <div
+        id="dec-manual-1"
+        popover="manual"
+        data-popover
+        className="bottom-left"
+      >
         Popover #1
         <button popoverTarget="dec-manual-1" popoverTargetAction="hide">
           Close

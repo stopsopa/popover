@@ -1,8 +1,24 @@
-// once per application: toast.css + toast.js from the popover-api skill, copied to ./popover-api/
+// ---- main.tsx: once, around the whole application. Props: defaults of all toasts (any option of show() + maxToasts)
 import "./popover-api/toast.css";
-import toast from "./popover-api/toast.js";
+import {
+  ToasterContextProvider,
+  useToaster,
+} from "./popover-api/ToasterContextProvider.tsx"; // + toast.js next to it
 
-// type: "info" (default), "success", "warning", "error". A string is inserted as HTML
-export default function Example() {
-  return <button onClick={() => toast("Saved <b>successfully</b>", { type: "success" })}>Save</button>;
+// createRoot(document.getElementById("root")!).render(
+//   <ToasterContextProvider position="top-right" timeout={5000}>
+//     <App />
+//   </ToasterContextProvider>,
+// );
+
+// ---- any component inside of it
+export default function Save() {
+  const { show } = useToaster();
+
+  // intent: "none" (default), "primary", "success", "warning", "danger"
+  return (
+    <button onClick={() => show({ message: "Saved", intent: "success" })}>
+      Save
+    </button>
+  );
 }

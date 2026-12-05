@@ -8,7 +8,13 @@ export default function Prevent() {
   return (
     <>
       <label>
-        <input type="checkbox" id="met-agree" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I agree
+        <input
+          type="checkbox"
+          id="met-agree"
+          checked={agree}
+          onChange={(e) => setAgree(e.target.checked)}
+        />{" "}
+        I agree
       </label>
       <button popoverTarget="met-prev">Toggle the popover</button>
 

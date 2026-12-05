@@ -13,7 +13,13 @@ import { playgroundConfig, positions } from "../../../urlState.ts";
 const { useQueryParams } = createUseQueryParams(playgroundConfig);
 
 /** contenteditable text of a popover. React does not manage its content: it is set only when different */
-function Editable({ value, onChange }: { value: string; onChange: (text: string) => void }) {
+function Editable({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (text: string) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -89,8 +95,15 @@ export default function Playground() {
           />
           <output>{offset}px</output>
           <div className="checkbox-wrapper">
-            <input type="checkbox" id="pos-lock" checked={lock} onChange={(e) => setParam("lock", e.target.checked)} />
-            <label htmlFor="pos-lock">no horizontal scroll (easier to reach the right edge)</label>
+            <input
+              type="checkbox"
+              id="pos-lock"
+              checked={lock}
+              onChange={(e) => setParam("lock", e.target.checked)}
+            />
+            <label htmlFor="pos-lock">
+              no horizontal scroll (easier to reach the right edge)
+            </label>
           </div>
         </div>
       </div>
@@ -100,9 +113,9 @@ export default function Playground() {
           <span>not live: written by the grid above, edits are not run</span>
         </div>
         <ace-editor
-        id="pos-code"
-        lang="tsx"
-        value={`import "popover.css";
+          id="pos-code"
+          lang="tsx"
+          value={`import "popover.css";
 
 <button popoverTarget="mypopover">anchor</button>
 
@@ -117,22 +130,44 @@ export default function Playground() {
         </button>
         <span data-drag-handle></span>
       </Draggable>
-      <div ref={press} id="pos-press" popover="manual" data-popover className={position} style={style}>
-        <Editable value={params.press} onChange={(text) => setParam("press", text)} />
+      <div
+        ref={press}
+        id="pos-press"
+        popover="manual"
+        data-popover
+        className={position}
+        style={style}
+      >
+        <Editable
+          value={params.press}
+          onChange={(text) => setParam("press", text)}
+        />
         <button popoverTarget="pos-press" popoverTargetAction="hide">
           Close
         </button>
       </div>
 
-      <Draggable name="hover" style={{ left: 470, top: 470, borderColor: "forestgreen" }}>
+      <Draggable
+        name="hover"
+        style={{ left: 470, top: 470, borderColor: "forestgreen" }}
+      >
         <span data-drag-handle></span>
         <span className="target" popoverTarget="pos-hover" data-popover-hover>
           hover (a span)
         </span>
         <span data-drag-handle></span>
       </Draggable>
-      <div id="pos-hover" popover="manual" data-popover className={position} style={style}>
-        <Editable value={params.hover} onChange={(text) => setParam("hover", text)} />
+      <div
+        id="pos-hover"
+        popover="manual"
+        data-popover
+        className={position}
+        style={style}
+      >
+        <Editable
+          value={params.hover}
+          onChange={(text) => setParam("hover", text)}
+        />
         <a href="#playground">a link</a>
       </div>
     </>

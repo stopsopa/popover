@@ -14,27 +14,48 @@
         }
       }
     </style>
+    <!-- <alert-box> web component -->
+    <script
+      vite-ignore
+      src="https://stopsopa.github.io/alert-webcomponent/alert-box.js"
+    ></script>
     <script
       src="https://cdn.jsdelivr.net/gh/MarketingPipeline/GitHub-Ribbon-Web-Component/dist/github-ribbon-wc.min.js"
       defer
     ></script>
   </head>
   <body>
-    <github-ribbon link="https://github.com/stopsopa/popover" type="right" color="#679d2c"
+    <github-ribbon
+      link="https://github.com/stopsopa/popover"
+      type="right"
+      color="#679d2c"
       >Fork me on GitHub</github-ribbon
     >
     <div class="home gcp-css">
       <h1>popover</h1>
       <p>
-        The native Popover API and CSS anchor positioning, step by step: from two HTML attributes to menus and toasts.
-        Every demo exists in two flavours with the same behaviour: plain HTML / JavaScript (native ES modules, no
-        bundler) and React. The code shown next to each example is the file which runs. In the native JS flavour the
-        editors marked green are live: edit the HTML and the example follows.
+        The native Popover API and CSS anchor positioning, step by step: from
+        two HTML attributes to menus and toasts. Every demo exists in two
+        flavours with the same behaviour: plain HTML / JavaScript (native ES
+        modules, no bundler) and React. The code shown next to each example is
+        the file which runs. In the native JS flavour the editors marked green
+        are live: edit the HTML and the example follows.
       </p>
       <p>
-        Read them in order: each page adds one thing to the previous one. Declarative HTML first, JavaScript only when
-        attributes are not enough.
+        Read them in order: each page adds one thing to the previous one.
+        Declarative HTML first, JavaScript only when attributes are not enough.
       </p>
+
+      <alert-box type="tip" alert="Start here">
+        <p>
+          <a href="./guide.html" class="gcp-css" data-testid="guide"
+            >Glossary, UI components, use cases</a
+          >
+        </p>
+        What the features are called (MDN, caniuse), the names of UI components
+        (tooltip, toast, dropdown ...) and situations with their solution: every
+        link opens the right demo, on the right tab, with the code to copy.
+      </alert-box>
 
       <table id="demos">
         <thead>
@@ -49,40 +70,68 @@
 
       <h2>What is in the box</h2>
       <p>
-        The files of the <a href="https://github.com/stopsopa/popover/tree/main/skills/popover-api" target="_blank"
+        The files of the
+        <a
+          href="https://github.com/stopsopa/popover/tree/main/skills/popover-api"
+          target="_blank"
           >popover-api skill</a
-        >, all next to its <code>SKILL.md</code>. The demos load them from there.
+        >, all next to its <code>SKILL.md</code>. The demos load them from
+        there.
       </p>
       <ul>
         <li>
-          <a href="./skills/popover-api/popover.css">popover.css</a> - the main product: <code>data-popover</code> +
-          a class places a popover around its anchor and flips it when there is no room. No JavaScript.
+          <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/popover.css" target="_blank">popover.css</a> - the main product: <code>data-popover</code> + a
+          class places a popover around its anchor and flips it when there is no room. No JavaScript.
         </li>
         <li>
-          <a href="./skills/popover-api/popover.js">popover.js</a> - optional, load it and it works:
+          <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/popover.js" target="_blank">popover.js</a> - optional, load it and it works:
           <code>popovertarget</code> on any element (not only buttons) and <code>data-popover-hover</code>.
         </li>
         <li>
-          <a href="./skills/popover-api/toast.js">toast.js</a> +
-          <a href="./skills/popover-api/toast.css">toast.css</a> - toasts on top of
-          <code>popover="manual"</code>.
+          <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/toast.js" target="_blank">toast.js</a> + <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/toast.css" target="_blank">toast.css</a> -
+          toasts in the style of the Google Cloud console: <code>show()</code> / <code>dismiss()</code>, a
+          <code>&lt;popover-toaster&gt;</code> element on top of <code>popover="manual"</code>. React:
+          <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/ToasterContextProvider.tsx" target="_blank">ToasterContextProvider.tsx</a>.
+        </li>
+        <li>
+          <a href="https://github.com/stopsopa/popover/blob/main/skills/popover-api/popover-react.d.ts" target="_blank">popover-react.d.ts</a> - React + TypeScript: types of
+          <code>interestfor</code> and <code>popoverTarget</code> on any element.
         </li>
       </ul>
 
       <h2>Browsers</h2>
       <p>
-        Popover API: every current browser. CSS anchor positioning (what popover.css needs): Chrome / Edge 125+, Safari
-        26+, Firefox 147+. <code>interestfor</code>: Chrome / Edge 142+, elsewhere through a polyfill which these pages
-        load on their own. Check
-        <a href="https://caniuse.com/css-anchor-positioning" target="_blank">caniuse: anchor positioning</a> and
-        <a href="https://caniuse.com/mdn-html_elements_button_interestfor" target="_blank">caniuse: interestfor</a>
+        Popover API: every current browser. CSS anchor positioning (what
+        popover.css needs): Chrome / Edge 125+, Safari 26+, Firefox 147+.
+        <code>interestfor</code>: Chrome / Edge 142+, elsewhere through a
+        polyfill which every example using it loads (always: where the feature
+        is native it does nothing). Check
+        <a href="https://caniuse.com/css-anchor-positioning" target="_blank"
+          >caniuse: anchor positioning</a
+        >
+        and
+        <a
+          href="https://caniuse.com/mdn-html_elements_button_interestfor"
+          target="_blank"
+          >caniuse: interestfor</a
+        >
         for the current state.
       </p>
 
       <p>
-        <a href="https://github.com/stopsopa/popover" target="_blank">Repository</a> |
-        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" target="_blank">MDN: Popover API</a> |
-        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning" target="_blank"
+        <a href="https://github.com/stopsopa/popover" target="_blank"
+          >Repository</a
+        >
+        |
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"
+          target="_blank"
+          >MDN: Popover API</a
+        >
+        |
+        <a
+          href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning"
+          target="_blank"
           >MDN: CSS anchor positioning</a
         >
       </p>

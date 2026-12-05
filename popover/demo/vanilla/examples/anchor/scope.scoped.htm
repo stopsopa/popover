@@ -1,0 +1,21 @@
+<style>
+  .anc-row > span {
+    anchor-name: --anc-row;
+  }
+  .anc-row > em {
+    position: absolute;
+    position-anchor: --anc-row;
+    left: calc(anchor(right) + 8px);
+    top: anchor(top);
+    background: orange;
+    padding: 0 6px;
+  }
+  /* the name is visible only inside of its row */
+  .anc-row {
+    anchor-scope: --anc-row;
+  }
+</style>
+
+<p class="anc-row"><span>⚓ anchor 1</span> <em>positioned 1</em></p>
+<p class="anc-row"><span>⚓ anchor 2</span> <em>positioned 2</em></p>
+<p class="anc-row"><span>⚓ anchor 3</span> <em>positioned 3</em></p>

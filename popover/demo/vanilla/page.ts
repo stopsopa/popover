@@ -1,12 +1,23 @@
 import { createQueryParams } from "../../queryparams/core/queryParams.ts";
-import { createLocationStore, onLocationChange } from "../../queryparams/core/locationStore.ts";
+import {
+  createLocationStore,
+  onLocationChange,
+} from "../../queryparams/core/locationStore.ts";
+import type { LocationStore } from "../../queryparams/core/locationStore.ts";
 
 import vanillaTabs from "../tabs/vanilla-tabs.esm.js";
 
-import { demos, explanation, sourceUrl } from "../demos.ts";
-import { codeConfig, codeKey, pageConfig } from "../urlState.ts";
+import { demos, explanation, github, sourceUrl } from "../demos.ts";
+import {
+  codeConfig,
+  codeKey,
+  knobsConfig,
+  pageConfig,
+  variantConfig,
+} from "../urlState.ts";
+import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
+import type { Knob } from "../knobs.ts";
 import bindDrag from "../bindDrag.ts";
-import interestPolyfill from "../interestPolyfill.ts";
 import urlBar from "./urlBar.ts";
 
 /**
@@ -17,6 +28,9 @@ import urlBar from "./urlBar.ts";
  * Every example is a plain html file (./examples/<slug>/<name>.htm). It is fetched, injected into
  * the page exactly as it is (its <link>, <style> and <script> work) and the same text is shown in
  * the editor next to it: what you read is what runs.
+ *
+ * The editor has a sibling in the next sub-tab, "Use it in your project": ./examples/<slug>/<name>.use.htm, the
+ * minimal version to copy, with the paths of a project (not run here). The open sub-tab is in the url (?c=1).
  */
 const slug = document.documentElement.dataset.demo;
 const index = demos.findIndex((demo) => demo.slug === slug);
@@ -25,8 +39,6 @@ const demo = demos[index];
 if (!demo) {
   throw new Error(`page.ts: unknown demo "${slug}"`);
 }
-
-interestPolyfill();
 
 // lz-string is loaded in the html of the page from cdn as a global
 declare const LZString: typeof import("lz-string");
@@ -80,6 +92,21 @@ const linkOtherFlavour = () => {
 onLocationChange(linkOtherFlavour);
 linkOtherFlavour();
 
+/** radios of the knobs of an example (gcp-css), the same markup as react/Page.tsx renders */
+function knobsHtml(n: number, knobs: Knob[]) {
+  return `<div class="gcp-css knobs">${knobs
+    .map(
+      (knob) =>
+        `<div class="knob"><span class="knob-label">${knob.label ?? knob.name}</span>${knob.values
+          .map(
+            (value) =>
+              `<div class="radio-wrapper"><input type="radio" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}" /><label for="${knobId(n, knob.name, value)}">${value}</label></div>`,
+          )
+          .join("")}</div>`,
+    )
+    .join("")}</div>`;
+}
+
 const sections = demo.examples.map((example, i) => {
   const button = document.createElement("span");
   button.textContent = `${i + 1}. ${example.title}`;
@@ -90,9 +117,28 @@ const sections = demo.examples.map((example, i) => {
   section.id = example.name;
   section.innerHTML = `
 <div class="text gcp-css">${explanation(example)}</div>
+${
+  example.variant
+    ? `<div class="gcp-css variant checkbox-wrapper">
+  <input type="checkbox" id="variant-${i + 1}" />
+  <label for="variant-${i + 1}">${example.variant.label}</label>
+</div>`
+    : ""
+}
+${example.knobs ? knobsHtml(i + 1, example.knobs) : ""}
 <div class="columns">
   <div class="live"></div>
-  ${example.code === false ? "" : `<div class="code"><div class="cue"></div><ace-editor lang="html"></ace-editor></div>`}
+  ${
+    example.code === false
+      ? ""
+      : `<div data-vanilla-tabs class="code-tabs">
+    <div data-buttons><span>Code of this demo</span><span>Use it in your project</span></div>
+    <div data-tabs>
+      <div><div class="code" data-code="demo"><div class="cue"></div><ace-editor lang="html"></ace-editor></div></div>
+      <div><div class="code" data-code="use"><div class="cue"></div><ace-editor lang="html"></ace-editor></div></div>
+    </div>
+  </div>`
+  }
 </div>`;
   const panel = document.createElement("div");
   panel.append(section);
@@ -100,11 +146,23 @@ const sections = demo.examples.map((example, i) => {
   return section;
 });
 
-// the tab from the url is open from the start
+// the tab from the url is open from the start, the same for the sub-tabs of the code
 buttons.children[openTab()].classList.add("active");
+const codeTabs = () => tabs.querySelectorAll<HTMLElement>(".code-tabs");
+codeTabs().forEach((element) => {
+  element
+    .querySelector("[data-buttons]")!
+    .children[store.getParams().code].classList.add("active");
+});
 
 tabs.addEventListener("vanilla-tabs:change", (event) => {
-  const { parent, tab, index } = (event as CustomEvent<{ parent: Element; tab: Element; index: number }>).detail;
+  const { parent, tab, index } = (
+    event as CustomEvent<{ parent: Element; tab: Element; index: number }>
+  ).detail;
+  if (parent.matches(".code-tabs")) {
+    store.setParam("code", index); // every example shows the same sub-tab
+    return;
+  }
   if (parent !== tabs) return;
   // a popover is rendered in the top layer: it would stay on the screen after its tab is hidden
   tabs.querySelectorAll<HTMLElement>(":popover-open").forEach((popover) => {
@@ -117,7 +175,12 @@ tabs.addEventListener("vanilla-tabs:change", (event) => {
 vanillaTabs.autoenable();
 
 // url -> tab (back / forward of the browser)
-store.subscribe(() => vanillaTabs.activeByIndex(tabs, openTab()));
+store.subscribe(() => {
+  vanillaTabs.activeByIndex(tabs, openTab());
+  codeTabs().forEach((element) =>
+    vanillaTabs.activeByIndex(element, store.getParams().code),
+  );
+});
 
 /**
  * An example is "live" when it is purely declarative: html + css, no code of its own. The only
@@ -137,11 +200,102 @@ function render(live: HTMLElement, html: string) {
   bindDrag(live);
 }
 
+type CodeStore = LocationStore<{
+  html: string;
+  tsx: string;
+  useHtml: string;
+  useTsx: string;
+}>;
+
+/**
+ * One editor (.code: cue + <ace-editor>) <-> its param in the url. The param is empty when the code is not
+ * edited: the original is shown. change: called (debounced) with the new code after an edit, back or forward
+ */
+function bindEditor(
+  code: HTMLElement,
+  codeStore: CodeStore,
+  param: "html" | "useHtml",
+  /** the file (it can change: a variant of the example) */
+  original: () => string,
+  {
+    live,
+    cue,
+    change,
+  }: { live: boolean; cue: string; change?: (text: string) => void },
+) {
+  const editor = code.querySelector<HTMLElement & { value: string }>(
+    ":scope > ace-editor",
+  )!;
+  const cueElement = code.querySelector(".cue")!;
+  cueElement.innerHTML = `<span>${cue}</span><button type="button" hidden>reset the code</button>`;
+  const reset = cueElement.querySelector("button")!;
+  code.classList.toggle("code-live", live);
+
+  const current = () => codeStore.getParams()[param] || original();
+
+  let timer: ReturnType<typeof setTimeout>;
+
+  function show(rerender: boolean) {
+    const text = current();
+    reset.hidden = text === original();
+    editor.value = text; // does nothing when it is what the editor already has
+    if (change && rerender) {
+      clearTimeout(timer);
+      timer = setTimeout(() => change(text), 300);
+    }
+  }
+
+  show(false);
+
+  // editor -> url. "input" fires only for edits made by the user. null: back to the original, key removed
+  editor.addEventListener("input", () => {
+    codeStore.setParam(
+      param,
+      editor.value === original() ? null : editor.value,
+    );
+  });
+
+  reset.addEventListener("click", () => codeStore.setParam(param, null));
+
+  // url -> editor (and example)
+  codeStore.subscribe(() => show(true));
+
+  // the original changed (variant): the editor and the example follow
+  return () => show(true);
+}
+
 for (const [i, example] of demo.examples.entries()) {
   const section = sections[i];
 
-  const response = await fetch(`./examples/${demo.slug}/${example.name}.htm`);
-  const html = (await response.text()).trim();
+  const load = async (file: string) =>
+    (await (await fetch(`./examples/${demo.slug}/${file}.htm`)).text()).trim();
+
+  const files = [await load(example.name)];
+  if (example.variant) {
+    files.push(await load(`${example.name}.${example.variant.name}`));
+  }
+
+  // the checkbox above the example: its variant on / off, kept in the url (?s2=1)
+  const variantStore = createLocationStore(
+    createQueryParams(variantConfig, codeKey),
+    i + 1,
+  );
+
+  // the radios above the example: values written into its code, kept in the url (?k2=left~3000)
+  const knobStore = createLocationStore(
+    createQueryParams(knobsConfig, codeKey),
+    i + 1,
+  );
+  const knobs = () =>
+    knobValues(example.knobs || [], knobStore.getParams().knobs);
+
+  /** the file: the example or its variant, with the values of the knobs written in */
+  const original = () =>
+    applyKnobs(
+      files[example.variant && variantStore.getParams().variant ? 1 : 0],
+      knobs(),
+    );
+  const html = files[0];
 
   const area = section.querySelector<HTMLElement>(".live")!;
   if (example.height) {
@@ -151,46 +305,89 @@ for (const [i, example] of demo.examples.entries()) {
   const codeStore = createLocationStore(codeParams, i + 1);
 
   /** what the editor shows: the edited version from the url, or the file */
-  const current = () => codeStore.getParams().html || html;
+  const current = () => codeStore.getParams().html || original();
 
   const live = isLive(html);
 
   // a live example is rendered from the editor, the other ones always run the file
-  render(area, live ? current() : html);
+  render(area, live ? current() : original());
 
-  const editor = section.querySelector<HTMLElement & { value: string }>(":scope > .columns > .code > ace-editor");
-  if (editor) {
-    const code = editor.parentElement!;
-    const cue = code.querySelector(".cue")!;
-    cue.innerHTML = `<span></span><button type="button" hidden>reset the code</button>`;
-    const reset = cue.querySelector("button")!;
-    cue.querySelector("span")!.textContent = live
-      ? "live: edit the code, the example on the left follows"
-      : "not live: this example has JavaScript, edits are not run";
-    code.classList.toggle("code-live", live);
-
-    let timer: ReturnType<typeof setTimeout>;
-
-    function show(rerender: boolean) {
-      const text = current();
-      reset.hidden = text === html;
-      editor!.value = text; // does nothing when it is what the editor already has
-      if (live && rerender) {
-        clearTimeout(timer);
-        timer = setTimeout(() => render(area, text), 300);
-      }
-    }
-
-    show(false);
-
-    // editor -> url. "input" fires only for edits made by the user. null: back to the file, key removed
-    editor.addEventListener("input", () => {
-      codeStore.setParam("html", editor.value === html ? null : editor.value);
+  const demoCode = section.querySelector<HTMLElement>(
+    ":scope > .columns > .code-tabs [data-code='demo']",
+  );
+  if (demoCode) {
+    const refresh = bindEditor(demoCode, codeStore, "html", original, {
+      live,
+      cue: live
+        ? "live: edit the code, the example on the left follows"
+        : "not live: this example has JavaScript, edits are not run",
+      // a live example follows the editor
+      change: live ? (text) => render(area, text) : undefined,
     });
 
-    reset.addEventListener("click", () => codeStore.setParam("html", null));
+    const checkbox = section.querySelector<HTMLInputElement>(
+      ":scope > .variant input",
+    );
+    if (checkbox) {
+      const sync = () => (checkbox.checked = variantStore.getParams().variant);
+      sync();
+      // checkbox -> url. Edits of the code belong to the other variant: dropped
+      checkbox.addEventListener("change", () => {
+        codeStore.setParam("html", null);
+        variantStore.setParam("variant", checkbox.checked);
+      });
+      // url -> checkbox, editor, example (also back / forward)
+      variantStore.subscribe(() => {
+        sync();
+        refresh(); // a live example is rendered by the editor
+        if (!live) render(area, original());
+      });
+    }
 
-    // url -> editor and example
-    codeStore.subscribe(() => show(true));
+    if (example.knobs) {
+      const radios = [
+        ...section.querySelectorAll<HTMLInputElement>(":scope > .knobs input"),
+      ];
+      const sync = () => {
+        const values = knobs();
+        for (const radio of radios) {
+          radio.checked =
+            String(values[radio.name.replace(`knob-${i + 1}-`, "")]) ===
+            radio.value;
+        }
+      };
+      sync();
+      // radios -> url. Edits of the code were made for other values: dropped
+      section
+        .querySelector(":scope > .knobs")!
+        .addEventListener("change", (e) => {
+          const radio = e.target as HTMLInputElement;
+          const name = radio.name.replace(`knob-${i + 1}-`, "");
+          const knob = example.knobs!.find((k) => k.name === name)!;
+          const value = knob.values.find((v) => String(v) === radio.value)!;
+          codeStore.setParam("html", null);
+          knobStore.setParam(
+            "knobs",
+            encodeKnobs(example.knobs!, { ...knobs(), [name]: value }),
+          );
+        });
+      // url -> radios, editor, example (also back / forward)
+      knobStore.subscribe(() => {
+        sync();
+        refresh();
+        if (!live) render(area, original());
+      });
+    }
+
+    const use = await fetch(`./examples/${demo.slug}/${example.name}.use.htm`);
+    const useCode = section.querySelector<HTMLElement>(
+      ":scope > .columns > .code-tabs [data-code='use']",
+    )!;
+    const useHtml = (await use.text()).trim();
+    bindEditor(useCode, codeStore, "useHtml", () => useHtml, {
+      live: false,
+      cue: `not run here: the minimal version for your page. Copy the files it loads from the
+        <a href="${github}/tree/main/skills/popover-api" target="_blank">popover-api skill</a> to ./popover-api/`,
+    });
   }
 }

@@ -9,7 +9,13 @@ export default function Example() {
   return (
     <>
       {/* source: the element popover.css places the popover against */}
-      <div onClick={(e) => popover.current!.togglePopover({ source: e.currentTarget })}>a div, click me</div>
+      <div
+        onClick={(e) =>
+          popover.current!.togglePopover({ source: e.currentTarget })
+        }
+      >
+        a div, click me
+      </div>
 
       <div ref={popover} popover="manual" data-popover className="right">
         anchored to the div

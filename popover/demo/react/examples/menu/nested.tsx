@@ -1,4 +1,5 @@
 import "../../../../skills/popover-api/popover.css";
+import "interestfor"; // polyfill (npm install interestfor@latest), where interestfor is native it does nothing
 
 export default function Nested() {
   return (
@@ -9,8 +10,10 @@ export default function Nested() {
           --popover-offset: 0px;
           padding: 4px;
         }
-        #men-main > *,
-        #men-sub > * {
+        /* the rows only: "> *" would also match #men-sub (a child of #men-main) and display: block
+           would override display: none of the closed popover: it would always be visible */
+        #men-main > :not([popover]),
+        #men-sub > :not([popover]) {
           display: block;
           padding: 4px 12px;
         }
@@ -30,7 +33,11 @@ export default function Nested() {
         }}
       >
         <a href="#men-home">Home</a>
-        <button popoverTarget="men-sub" popoverTargetAction="show" interestfor="men-sub">
+        <button
+          popoverTarget="men-sub"
+          popoverTargetAction="show"
+          interestfor="men-sub"
+        >
           Pizza &gt;
         </button>
         <div id="men-sub" popover="auto" data-popover className="right-top">

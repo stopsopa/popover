@@ -18,6 +18,8 @@ const reactPages = fs
 export default defineConfig({
   base: "./",
   plugins: [react()],
+  // ../skills/popover-api/*.tsx lives outside of this directory, so outside of its node_modules: take React from here
+  resolve: { dedupe: ["react", "react-dom"] },
   server: {
     port: Number(process.env.DEV_PORT || 5183),
     strictPort: true,
@@ -32,7 +34,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: ["index.html", ...reactPages],
+      input: ["index.html", "guide.html", ...reactPages],
     },
   },
 });

@@ -1,0 +1,25 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
+<script type="module" src="./popover-api/popover.js"></script>
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<style>
+  /* interestfor: delays in CSS, on the element with the attribute */
+  #my-button {
+    interest-delay-start: 1s;
+    interest-delay-end: 2s;
+  }
+</style>
+
+<button id="my-button" interestfor="my-native">interestfor</button>
+<!-- popover.js: "show:hide" in ms -->
+<button popovertarget="my-js" data-popover-hover="1000:2000">data-popover-hover</button>
+
+<div id="my-native" popover data-popover class="bottom">1s to show, 2s to hide</div>
+<div id="my-js" popover="manual" data-popover class="bottom">1s to show, 2s to hide</div>

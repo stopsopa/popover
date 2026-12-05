@@ -1,0 +1,18 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<button popovertarget="my-popover">Details</button>
+
+<div id="my-popover" popover data-popover class="right"></div>
+
+<script type="module">
+  const popover = document.getElementById("my-popover");
+
+  // beforetoggle: runs before the popover is rendered
+  popover.addEventListener("beforetoggle", async (e) => {
+    if (e.newState !== "open") return;
+    popover.textContent = "loading...";
+    const response = await fetch("/api/details");
+    popover.textContent = await response.text();
+  });
+</script>

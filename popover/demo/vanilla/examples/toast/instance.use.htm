@@ -1,0 +1,18 @@
+<!-- once per page: toast.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/toast.css" />
+
+<button id="my-upload">Upload</button>
+
+<script type="module">
+  import toast from "./popover-api/toast.js";
+
+  document.getElementById("my-upload").addEventListener("click", async () => {
+    // timeout: 0 - stays until close() is called
+    const instance = toast("Uploading...", { timeout: 0, closeButton: false });
+
+    await new Promise((resolve) => setTimeout(resolve, 2000)); // the upload
+
+    await instance.close(); // resolved when the exit animation ends
+    toast("Uploaded", { type: "success" });
+  });
+</script>

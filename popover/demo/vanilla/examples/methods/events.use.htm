@@ -1,0 +1,16 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+
+<button id="my-button" popovertarget="my-popover">Open</button>
+
+<div id="my-popover" popover data-popover class="right">close me any way you like</div>
+
+<script type="module">
+  const popover = document.getElementById("my-popover");
+  const button = document.getElementById("my-button");
+
+  // beforetoggle: before the change, toggle: after. Both: e.oldState, e.newState ("open" / "closed")
+  popover.addEventListener("toggle", (e) => {
+    button.textContent = e.newState === "open" ? "Close" : "Open";
+  });
+</script>

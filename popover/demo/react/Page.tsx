@@ -8,7 +8,7 @@ import { createUseQueryParams, useLocationSearch } from "../../queryparams/react
 import { Tabs, Tab } from "../tabs/Tabs.tsx";
 import "../tabs/vanilla-tabs.css";
 
-import { demos, sourceUrl } from "../demos.ts";
+import { demos, explanation, sourceUrl } from "../demos.ts";
 import type { Demo } from "../demos.ts";
 import { codeConfig, codeKey, pageConfig } from "../urlState.ts";
 import UrlBar from "./UrlBar.tsx";
@@ -81,6 +81,10 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
           {index + 1}. {demo.title}
         </h1>
         <span className="flavour">React</span>
+        {/* the page without its query string: every state kept in the url back to its default */}
+        <a href={`./${demo.slug}.html`} className="gcp-css" data-testid="reset">
+          reset
+        </a>
         <a href="../../" className="gcp-css secondary">
           up ..
         </a>
@@ -121,7 +125,7 @@ export default function Page({ demo, examples }: { demo: Demo; examples: Loaded[
           return (
             <Tab key={example.name} label={`${i + 1}. ${example.title}`}>
               <section className="example" id={example.name}>
-                <div className="text gcp-css" dangerouslySetInnerHTML={{ __html: example.text }} />
+                <div className="text gcp-css" dangerouslySetInnerHTML={{ __html: explanation(example) }} />
                 <div className="columns">
                   <div className="live" style={example.height ? { minHeight: example.height } : undefined}>
                     <Component />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import "../../../../lib/popover.css";
+import "../../../../skills/popover-api/popover.css";
 
 // not in the types of TypeScript yet
 type InterestEvent = Event & { source: Element };

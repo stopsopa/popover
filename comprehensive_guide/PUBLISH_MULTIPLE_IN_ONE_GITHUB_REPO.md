@@ -18,7 +18,7 @@ Read [PUBLISH.md](PUBLISH.md) first - publishing many skills works the same way,
 skills/
   popover-api/
     SKILL.md
-    assets/popover.css
+    popover.css
   tooltip-api/
     SKILL.md
 ```

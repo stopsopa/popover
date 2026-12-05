@@ -1,4 +1,4 @@
-// GENERATED from popover.ts by scripts/transpile.ts - do not edit, edit the .ts file
+// GENERATED from popover.ts by popover/scripts/transpile.ts - do not edit, edit the .ts file
 /**
  * popover.ts (popover.js) - optional companion of popover.css.
  *

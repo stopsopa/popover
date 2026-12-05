@@ -23,13 +23,17 @@ kbd {
 kbd {
   border: 1px solid #dadce0;
 }
-/* current url of the page, at the very top (demo/vanilla/urlBar.ts, demo/react/UrlBar.tsx) */
+/*
+  current url of the page, at the very top (demo/vanilla/urlBar.ts, demo/react/UrlBar.tsx):
+  glued to the top, left and right edge of the window (body has padding: 20px), small font,
+  long url wraps, the copy button stays on the right
+*/
 .url-bar {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: -20px -20px 16px -20px;
-  padding: 8px 20px;
+  margin: -20px -20px 12px;
+  padding: 4px 4px 4px 8px;
   background: #f5f5f5;
   border-bottom: 1px solid #dadce0;
 }
@@ -40,11 +44,16 @@ kbd {
   /* long url wraps (anywhere, it has no spaces) instead of introducing a scrollbar */
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 11px;
+  line-height: 15px;
 }
 .url-bar button {
   flex: none;
+  font-size: 11px;
+  line-height: 15px;
+  padding: 2px 8px;
+  height: auto;
+  min-height: 0;
 }
 .nav {
   display: flex;
@@ -145,6 +154,9 @@ kbd {
 /* draggable box (data-drag), dragged by its [data-drag-handle] */
 .dragbox {
   position: absolute;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
   z-index: 5;
   width: max-content;
   padding: 6px;
@@ -152,37 +164,49 @@ kbd {
   border-radius: 4px;
   background: #fff;
 }
+/* a handle without text: a dotted grip strip on the side of the box */
+[data-drag-handle]:empty {
+  width: 18px;
+  border-radius: 3px;
+  background: radial-gradient(circle, #80868b 1.2px, transparent 1.6px) center / 6px 6px #f1f3f4;
+}
 [data-drag-handle] {
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
 }
-/* the grid of the positions */
+/* controls of "The grid" (radio-wrapper / checkbox-wrapper come from gcp-css.css, only the layout is here) */
+.grid-controls {
+  --gcp-css-field-gap: 0px;
+  --gcp-css-font-size: 14px;
+  margin-bottom: 12px;
+}
 .radios {
   display: inline-grid;
   grid-template-columns: repeat(5, auto);
-  gap: 5px;
-  padding: 10px;
-  border: 1px solid #ccc;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
 }
-.radios label {
+.radios .radio-wrapper {
+  column-gap: 8px;
+  padding: 4px 10px 6px 8px;
+  border-radius: 4px;
+}
+.radios .radio-wrapper:hover {
+  background: #f1f3f4;
+}
+/* positions over the anchor */
+.radios .radio-wrapper:has(input[value^="cover-"], input[value="center"]) {
+  background: #e8eaed;
+}
+.grid-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
-  padding: 3px 8px;
-  border: 1px solid #eee;
-  cursor: pointer;
-}
-.radios label:hover {
-  background: #f9f9f9;
-}
-.radios label:has(input[value^="cover-"]),
-.radios label:has(input[value="center"]) {
-  background: #f1f1f1;
-}
-.stage {
-  position: relative;
-  height: 230px;
+  gap: 8px 12px;
+  margin-top: 10px;
 }
 .log {
   background: #f1f3f4;
@@ -240,4 +264,16 @@ kbd {
   min-width: 1em;
   outline: 1px dashed #9aa0a6;
   outline-offset: 2px;
+}
+
+/* explanation + browser support above an example (<alert-box>) */
+.text alert-box {
+  margin: 0 0 10px;
+}
+.text alert-box p,
+.text alert-box ul {
+  margin: 0 0 6px;
+}
+.text alert-box ul {
+  padding-left: 20px;
 }

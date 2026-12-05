@@ -1,0 +1,30 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<button popovertarget="my-menu">Menu</button>
+
+<div id="my-menu" popover data-popover class="bottom-left">
+  <a href="/home">Home</a>
+  <!-- opens on press and on hover / focus -->
+  <button popovertarget="my-sub" popovertargetaction="show" interestfor="my-sub">Pizza &gt;</button>
+  <!-- inside of the parent popover: its child, opening it does not close the parent -->
+  <div id="my-sub" popover data-popover class="right-top">
+    <a href="/margherita">Margherita</a>
+    <a href="/pepperoni">Pepperoni</a>
+  </div>
+</div>
+
+<script type="module">
+  const menu = document.getElementById("my-menu");
+
+  // a click on a link closes the whole tree: the submenu goes with its parent
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) menu.hidePopover();
+  });
+</script>

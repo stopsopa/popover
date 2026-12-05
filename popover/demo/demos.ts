@@ -17,6 +17,8 @@ export type Example = {
   code?: boolean;
   /** min height of the live area in px, for examples with draggable (position: absolute) elements */
   height?: number;
+  /** native features this example presents, keys of `features` below: links to caniuse and MDN compat tables */
+  compat?: Feature[];
 };
 
 export type Demo = {
@@ -35,6 +37,176 @@ export const github = "https://github.com/stopsopa/popover";
 export const sourceUrl = (path: string) => `${github}/tree/main/popover/${path}`;
 
 const mdn = "https://developer.mozilla.org/en-US/docs/Web";
+
+/**
+ * Native features presented by the demos: where to check which browsers support them.
+ *   caniuse  https://caniuse.com/<id>   (mdn-* ids are tables generated from MDN browser-compat-data)
+ *   mdn      page of the feature, its "Browser compatibility" section
+ * The ids and pages were checked against @mdn/browser-compat-data (key in the comment).
+ */
+const compatTable = (page: string) => `${mdn}/${page}#browser_compatibility`;
+
+export const features = {
+  // html.global_attributes.popover
+  popover: {
+    label: "popover attribute",
+    caniuse: "mdn-html_global_attributes_popover",
+    mdn: compatTable("HTML/Reference/Global_attributes/popover"),
+  },
+  // html.global_attributes.popover.hint
+  hint: {
+    label: 'popover="hint"',
+    caniuse: "mdn-html_global_attributes_popover_hint",
+    mdn: compatTable("HTML/Reference/Global_attributes/popover"),
+  },
+  // html.elements.button.popovertargetaction
+  popovertargetaction: {
+    label: "popovertargetaction",
+    caniuse: "mdn-html_elements_button_popovertargetaction",
+    mdn: compatTable("HTML/Reference/Elements/button"),
+  },
+  // html.elements.button.interestfor
+  interestforButton: {
+    label: "interestfor on <button>",
+    caniuse: "mdn-html_elements_button_interestfor",
+    mdn: compatTable("HTML/Reference/Elements/button"),
+  },
+  // html.elements.a.interestfor
+  interestforA: {
+    label: "interestfor on <a>",
+    caniuse: "mdn-html_elements_a_interestfor",
+    mdn: compatTable("HTML/Reference/Elements/a"),
+  },
+  // css.properties.interest-delay-start
+  interestDelay: {
+    label: "interest-delay-start / -end",
+    caniuse: "mdn-css_properties_interest-delay-start",
+    mdn: compatTable("CSS/Reference/Properties/interest-delay-start"),
+  },
+  // css.selectors.interest-source
+  interestSource: {
+    label: ":interest-source",
+    caniuse: "mdn-css_selectors_interest-source",
+    mdn: compatTable("CSS/Reference/Selectors/:interest-source"),
+  },
+  // api.HTMLElement.interest_event
+  interestEvent: {
+    label: "interest / loseinterest events",
+    caniuse: "mdn-api_htmlelement_interest_event",
+    mdn: compatTable("API/HTMLElement/interest_event"),
+  },
+  // css.types.anchor (caniuse: its own table for the whole feature)
+  anchor: {
+    label: "CSS anchor positioning, anchor()",
+    caniuse: "css-anchor-positioning",
+    mdn: compatTable("CSS/Reference/Values/anchor"),
+  },
+  // css.properties.anchor-name
+  anchorName: {
+    label: "anchor-name",
+    caniuse: "mdn-css_properties_anchor-name",
+    mdn: compatTable("CSS/Reference/Properties/anchor-name"),
+  },
+  // css.properties.position-anchor
+  positionAnchor: {
+    label: "position-anchor",
+    caniuse: "mdn-css_properties_position-anchor",
+    mdn: compatTable("CSS/Reference/Properties/position-anchor"),
+  },
+  // css.properties.anchor-scope
+  anchorScope: {
+    label: "anchor-scope",
+    caniuse: "mdn-css_properties_anchor-scope",
+    mdn: compatTable("CSS/Reference/Properties/anchor-scope"),
+  },
+  // css.properties.position-try-fallbacks
+  positionTry: {
+    label: "position-try-fallbacks (flipping)",
+    caniuse: "mdn-css_properties_position-try-fallbacks",
+    mdn: compatTable("CSS/Reference/Properties/position-try-fallbacks"),
+  },
+  // css.selectors.has
+  has: {
+    label: ":has()",
+    caniuse: "css-has",
+    mdn: compatTable("CSS/Reference/Selectors/:has"),
+  },
+  // css.selectors.backdrop
+  backdrop: {
+    label: "::backdrop",
+    caniuse: "mdn-css_selectors_backdrop",
+    mdn: compatTable("CSS/Reference/Selectors/::backdrop"),
+  },
+  // css.selectors.popover-open
+  popoverOpen: {
+    label: ":popover-open",
+    caniuse: "mdn-css_selectors_popover-open",
+    mdn: compatTable("CSS/Reference/Selectors/:popover-open"),
+  },
+  // css.at-rules.starting-style
+  startingStyle: {
+    label: "@starting-style",
+    caniuse: "mdn-css_at-rules_starting-style",
+    mdn: compatTable("CSS/Reference/At-rules/@starting-style"),
+  },
+  // css.properties.transition-behavior
+  allowDiscrete: {
+    label: "transition-behavior: allow-discrete",
+    caniuse: "mdn-css_properties_transition-behavior",
+    mdn: compatTable("CSS/Reference/Properties/transition-behavior"),
+  },
+  // css.properties.overlay
+  overlay: {
+    label: "overlay",
+    caniuse: "mdn-css_properties_overlay",
+    mdn: compatTable("CSS/Reference/Properties/overlay"),
+  },
+  // api.HTMLElement.showPopover
+  methods: {
+    label: "showPopover() / hidePopover() / togglePopover()",
+    caniuse: "mdn-api_htmlelement_showpopover",
+    mdn: compatTable("API/HTMLElement/showPopover"),
+  },
+  // api.HTMLElement.showPopover.options_source_parameter
+  source: {
+    label: "showPopover({ source })",
+    caniuse: "mdn-api_htmlelement_showpopover_options_source_parameter",
+    mdn: compatTable("API/HTMLElement/showPopover"),
+  },
+  // api.HTMLElement.beforetoggle_event
+  beforetoggle: {
+    label: "beforetoggle event",
+    caniuse: "mdn-api_htmlelement_beforetoggle_event",
+    mdn: compatTable("API/HTMLElement/beforetoggle_event"),
+  },
+  // api.HTMLElement.toggle_event
+  toggle: {
+    label: "toggle event",
+    caniuse: "mdn-api_htmlelement_toggle_event",
+    mdn: compatTable("API/HTMLElement/toggle_event"),
+  },
+};
+
+export type Feature = keyof typeof features;
+
+const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/**
+ * Html shown above an example, the same in both flavours: the explanation, and the browser support of
+ * the native features it presents (<alert-box> web component, loaded in the html of every page).
+ */
+export function explanation(example: Example): string {
+  const compat = (example.compat || [])
+    .map((key) => {
+      const { label, caniuse, mdn } = features[key];
+      return `<li>${escape(label)}: <a href="https://caniuse.com/${caniuse}" target="_blank">caniuse</a>,
+        <a href="${mdn}" target="_blank">MDN</a></li>`;
+    })
+    .join("");
+  return `<alert-box type="note">${example.text}</alert-box>${
+    compat ? `<alert-box type="tip" alert="Browser support"><ul>${compat}</ul></alert-box>` : ""
+  }`;
+}
 
 export const demos: Demo[] = [
   {
@@ -56,7 +228,9 @@ export const demos: Demo[] = [
       {
         name: "playground",
         title: "The grid",
+        compat: ["anchor", "positionTry"],
         code: false,
+        height: 600, // room under the snippet for the draggable boxes and their popovers
         text: `
 <p>
   Choose a class, then <strong>drag the boxes</strong> (a handle on each side, one can be covered by the popover) towards the edges of the window: the popover follows its
@@ -70,6 +244,7 @@ export const demos: Demo[] = [
       {
         name: "minimal",
         title: "All you need",
+        compat: ["popover", "anchor"],
         text: `
 <p>
   One stylesheet, <code>data-popover</code> and a class. Without a class the popover goes to <code>top</code>.
@@ -103,6 +278,7 @@ export const demos: Demo[] = [
       {
         name: "toggle",
         title: "The simplest popover",
+        compat: ["popover"],
         text: `
 <p>
   Press the button again, click outside or press <kbd>Esc</kbd> to close. Clicking <em>inside</em> does not close
@@ -112,6 +288,7 @@ export const demos: Demo[] = [
       {
         name: "actions",
         title: "Show only, hide only",
+        compat: ["popovertargetaction"],
         text: `
 <p>
   <code>popovertargetaction</code> is <code>toggle</code> by default. <code>show</code> and <code>hide</code> do
@@ -139,6 +316,7 @@ export const demos: Demo[] = [
       {
         name: "positioned",
         title: "One step further: next to its button",
+        compat: ["anchor"],
         text: `
 <p>
   The same as "A button inside closes it" plus popover.css: <code>data-popover</code> and a class. Still no
@@ -157,6 +335,7 @@ export const demos: Demo[] = [
       {
         name: "open-only",
         title: "Opens with the button, closes only from inside",
+        compat: ["popovertargetaction"],
         text: `
 <p>
   <code>popover="manual"</code> plus <code>popovertargetaction="show"</code> on the outer button: pressing it
@@ -176,7 +355,7 @@ export const demos: Demo[] = [
     <tr><th></th><th><code>interestfor="id"</code></th><th><code>popovertarget="id" data-popover-hover</code></th></tr>
   </thead>
   <tbody>
-    <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <code>lib/popover.js</code></td></tr>
+    <tr><td>what it is</td><td>native attribute (<a href="${mdn}/API/Popover_API/Using_interest_invokers" target="_blank">interest invokers</a>)</td><td>convention of <a href="${github}/blob/main/skills/popover-api/popover.ts" target="_blank">popover.js</a></td></tr>
     <tr><td>JavaScript</td><td>none in Chrome / Edge 142+. Other browsers need the <a href="https://github.com/mfreed7/interestfor" target="_blank">polyfill</a> (these pages load it when needed)</td><td>one <code>&lt;script&gt;</code>, works in every browser with the Popover API</td></tr>
     <tr><td>on which elements</td><td><code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;area&gt;</code></td><td>any element</td></tr>
     <tr><td>triggered by</td><td>mouse hover, keyboard focus, long press on touch screens</td><td>mouse hover only</td></tr>
@@ -194,11 +373,13 @@ export const demos: Demo[] = [
       {
         name: "interestfor",
         title: "interestfor: native",
+        compat: ["interestforButton"],
         text: `<p>No <code>popovertarget</code> at all. Hover the button or reach it with <kbd>Tab</kbd>.</p>`,
       },
       {
         name: "data-popover-hover",
         title: "data-popover-hover: popover.js",
+        compat: ["source"],
         text: `
 <p>
   <code>popovertarget</code> says which popover, <code>data-popover-hover</code> says "on hover". The script is
@@ -208,6 +389,7 @@ export const demos: Demo[] = [
       {
         name: "side-by-side",
         title: "Next to each other, with content to interact with",
+        compat: ["interestforButton"],
         text: `
 <p>
   Move the mouse from the button into the popover: it stays. The "Close" button is the same declarative one in
@@ -217,6 +399,7 @@ export const demos: Demo[] = [
       {
         name: "delays",
         title: "Delays",
+        compat: ["interestDelay"],
         text: `<p>One second to show, two to hide: in CSS for <code>interestfor</code>, in the attribute for popover.js.</p>`,
       },
     ],
@@ -235,6 +418,7 @@ export const demos: Demo[] = [
       {
         name: "toolbar",
         title: "Hover mode: many buttons, shared tooltips",
+        compat: ["interestforButton", "interestSource", "has"],
         height: 150,
         text: `
 <p>
@@ -247,6 +431,7 @@ export const demos: Demo[] = [
       {
         name: "click",
         title: "Press mode",
+        compat: ["popover"],
         text: `
 <p>
   The same tooltip opened by a press: <code>popovertarget</code> in place of <code>interestfor</code>. Closed by
@@ -256,6 +441,7 @@ export const demos: Demo[] = [
       {
         name: "hint",
         title: 'popover="hint": a tooltip which does not close other popovers',
+        compat: ["hint"],
         text: `
 <p>
   A tooltip with <code>popover</code> (auto) closes every other auto popover when it shows up.
@@ -276,7 +462,7 @@ export const demos: Demo[] = [
   On a <code>&lt;span&gt;</code> both are ignored.
 </p>
 <p>
-  <code>lib/popover.js</code> removes that limit and keeps the markup declarative: load it once and
+  <a href="${github}/blob/main/skills/popover-api/popover.ts" target="_blank">popover.js</a> removes that limit and keeps the markup declarative: load it once and
   <code>popovertarget</code> works on any element (click), with <code>data-popover-hover</code> also on hover.
   The popover is anchored to the element, so the classes of popover.css work as with a button. What the script
   does inside is two lines shown in <a href="./methods.html">Methods and events</a>.
@@ -285,6 +471,7 @@ export const demos: Demo[] = [
       {
         name: "link",
         title: "<a>: interestfor works natively",
+        compat: ["interestforA"],
         text: `
 <p>
   A link can not have <code>popovertarget</code>, but it can have <code>interestfor</code>: a preview on hover
@@ -294,6 +481,7 @@ export const demos: Demo[] = [
       {
         name: "span-click",
         title: "<span> and <td>: press mode with popover.js",
+        compat: ["source"],
         text: `
 <p>
   The same attributes as on a button. <code>tabindex="0"</code> makes the element reachable with the keyboard,
@@ -303,6 +491,7 @@ export const demos: Demo[] = [
       {
         name: "span-hover",
         title: "<span>: hover mode with popover.js",
+        compat: ["source"],
         text: `<p>Add <code>data-popover-hover</code>. A click toggles it as well, the button inside closes it.</p>`,
       },
     ],
@@ -314,15 +503,16 @@ export const demos: Demo[] = [
     intro: `
 <p>
   Two CSS hooks come with the Popover API:
-  <a href="${mdn}/CSS/::backdrop" target="_blank"><code>::backdrop</code></a>, a box covering the whole window
+  <a href="${mdn}/CSS/::backdrop" target="_blank">::backdrop</a>, a box covering the whole window
   right under the popover, and
-  <a href="${mdn}/CSS/:popover-open" target="_blank"><code>:popover-open</code></a>, which matches a popover only
+  <a href="${mdn}/CSS/:popover-open" target="_blank">:popover-open</a>, which matches a popover only
   while it is shown.
 </p>`,
     examples: [
       {
         name: "backdrop",
         title: "::backdrop",
+        compat: ["backdrop"],
         text: `
 <p>
   The page behind looks blocked but it is not: a popover is never modal, the first click outside closes it and
@@ -332,6 +522,7 @@ export const demos: Demo[] = [
       {
         name: "popover-open",
         title: ":popover-open",
+        compat: ["popoverOpen", "has"],
         text: `
 <p>
   Most useful for <code>display</code>: <code>[popover] { display: flex }</code> would override the browser's
@@ -343,6 +534,7 @@ export const demos: Demo[] = [
       {
         name: "animation",
         title: "Animated entry and exit",
+        compat: ["startingStyle", "allowDiscrete", "overlay"],
         text: `
 <p>
   A popover jumps between <code>display: none</code> and the top layer, which normally can not be animated. Three
@@ -369,6 +561,7 @@ export const demos: Demo[] = [
       {
         name: "css-only",
         title: "Anchor positioning without any popover",
+        compat: ["anchorName", "anchor"],
         height: 110,
         text: `
 <p>
@@ -379,6 +572,7 @@ export const demos: Demo[] = [
       {
         name: "implicit",
         title: "Popover + implicit anchor",
+        compat: ["positionAnchor", "positionTry"],
         text: `
 <p>
   No names: <code>anchor()</code> refers to the button which opened the popover. The default
@@ -390,6 +584,7 @@ export const demos: Demo[] = [
       {
         name: "named",
         title: "Popover anchored to another element than its button",
+        compat: ["anchorName", "positionAnchor"],
         text: `
 <p>
   A named anchor overrides the implicit one. popover.css still does the positioning, you only choose what it is
@@ -399,6 +594,7 @@ export const demos: Demo[] = [
       {
         name: "scope",
         title: "anchor-scope",
+        compat: ["anchorScope"],
         text: `
 <p>
   A repeated component uses the same anchor name in every copy. Names are global, so every positioned element
@@ -430,6 +626,7 @@ export const demos: Demo[] = [
       {
         name: "methods",
         title: "The three methods",
+        compat: ["methods"],
         text: `
 <p>
   The same as <code>popovertargetaction="show | hide | toggle"</code>, called from code. And one thing no
@@ -439,6 +636,7 @@ export const demos: Demo[] = [
       {
         name: "source",
         title: "{ source }: anchor it to any element",
+        compat: ["source"],
         text: `
 <p>
   A popover opened from code has no implicit anchor, so popover.css has nothing to position it against.
@@ -451,6 +649,7 @@ export const demos: Demo[] = [
       {
         name: "events",
         title: "beforetoggle and toggle",
+        compat: ["beforetoggle", "toggle"],
         text: `
 <p>
   Both carry <code>oldState</code> and <code>newState</code> (<code>"open"</code> / <code>"closed"</code>) and
@@ -461,16 +660,19 @@ export const demos: Demo[] = [
       {
         name: "prevent",
         title: "beforetoggle can refuse to open",
+        compat: ["beforetoggle"],
         text: `<p>Only opening can be cancelled, closing can not.</p>`,
       },
       {
         name: "lazy",
         title: "Content loaded when it opens",
+        compat: ["beforetoggle"],
         text: `<p><code>beforetoggle</code> is the place to prepare the content: it runs before the popover is rendered.</p>`,
       },
       {
         name: "interest",
         title: "interest and loseinterest",
+        compat: ["interestEvent"],
         text: `
 <p>
   Events of <code>interestfor</code>, fired on the <em>target</em> (the popover). <code>event.source</code> is the
@@ -485,7 +687,8 @@ export const demos: Demo[] = [
     summary: "A small toast component on top of popover=\"manual\": toast(message, options), instance.close().",
     intro: `
 <p>
-  A separate little project: <code>lib/toast/toast.js</code> + <code>lib/toast/toast.css</code>. All toasts live
+  A separate little project: <a href="${github}/blob/main/skills/popover-api/toast.ts" target="_blank">toast.js</a>
+  + <a href="${github}/blob/main/skills/popover-api/toast.css" target="_blank">toast.css</a>. All toasts live
   in one container with <code>popover="manual"</code>: the top layer puts them above everything
   (<code>&lt;dialog&gt;</code> and other popovers included) with no z-index, and "manual" means no light dismiss
   and no closing of other popovers. Entry and exit are CSS transitions (<code>@starting-style</code>), the
@@ -499,6 +702,7 @@ export const demos: Demo[] = [
       {
         name: "basic",
         title: "toast(message, { type })",
+        compat: ["popover", "startingStyle"],
         text: `<p>Closes itself after <code>toast.defaults.timeout</code> (3000 ms), or with the × button.</p>`,
       },
       {
@@ -531,6 +735,7 @@ export const demos: Demo[] = [
       {
         name: "nested",
         title: "Nested popovers",
+        compat: ["popover", "interestforButton"],
         text: `
 <p>
   Only buttons, so no library script. The submenu opens on press (<code>popovertarget</code> with
@@ -541,6 +746,7 @@ export const demos: Demo[] = [
       {
         name: "menu",
         title: "Burger menu, any depth",
+        compat: ["popover", "has"],
         text: `
 <p>
   Rows which open a submenu are <code>&lt;li popovertarget&gt;</code>, handled by popover.js. Every level is

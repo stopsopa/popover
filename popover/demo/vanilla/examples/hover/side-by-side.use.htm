@@ -1,0 +1,23 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
+<script type="module" src="./popover-api/popover.js"></script>
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<button interestfor="my-native">interestfor</button>
+<button popovertarget="my-js" data-popover-hover>data-popover-hover</button>
+
+<!-- the mouse can move into the popover: it stays open -->
+<div id="my-native" popover data-popover class="bottom">
+  native, <a href="#">a link</a>
+  <button popovertarget="my-native" popovertargetaction="hide">Close</button>
+</div>
+<div id="my-js" popover="manual" data-popover class="bottom">
+  popover.js, <a href="#">a link</a>
+  <button popovertarget="my-js" popovertargetaction="hide">Close</button>
+</div>

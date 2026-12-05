@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import "../../../../lib/popover.css";
+import "../../../../skills/popover-api/popover.css";
 
 export default function Prevent() {
   const [agree, setAgree] = useState(false);

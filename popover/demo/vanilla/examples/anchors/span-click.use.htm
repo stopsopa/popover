@@ -1,0 +1,9 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- once per page: popovertarget on any element and data-popover-hover, nothing to call -->
+<script type="module" src="./popover-api/popover.js"></script>
+
+<!-- tabindex="0": reachable with the keyboard, Enter and Space open it -->
+<p>A <span popovertarget="my-popover" tabindex="0">span</span> in a sentence.</p>
+
+<div id="my-popover" popover data-popover>anchored to the span</div>

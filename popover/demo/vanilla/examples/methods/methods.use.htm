@@ -1,0 +1,21 @@
+<!-- nothing to load: native HTML -->
+
+<button id="my-open">open</button>
+
+<div id="my-popover" popover="manual">
+  Opened from JavaScript
+  <button popovertarget="my-popover" popovertargetaction="hide">Close</button>
+</div>
+
+<script type="module">
+  const popover = document.getElementById("my-popover");
+
+  document.getElementById("my-open").addEventListener("click", () => popover.showPopover());
+
+  // also: popover.hidePopover(), popover.togglePopover()
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey && e.code === "KeyP") {
+      popover.togglePopover();
+    }
+  });
+</script>

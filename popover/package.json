@@ -9,9 +9,12 @@
   "scripts": {
     "dev": "node scripts/transpile.ts && (node scripts/transpile.ts --watch & vite)",
     "transpile": "node scripts/transpile.ts",
-    "build": "node scripts/transpile.ts && tsc -b && vite build && node scripts/assemble.ts",
+    "transpile:check": "node scripts/transpile.ts --check",
     "typecheck": "tsc -b",
     "lint": "eslint .",
+    "build:vite": "vite build",
+    "assemble": "node scripts/assemble.ts",
+    "build": "npm run transpile && npm run typecheck && npm run build:vite && npm run assemble",
     "preview": "vite preview"
   },
   "dependencies": {

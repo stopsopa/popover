@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import "../../../../lib/popover.css";
+import "../../../../skills/popover-api/popover.css";
 
 export default function Source() {
   const popover = useRef<HTMLDivElement>(null);

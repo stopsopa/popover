@@ -1,42 +1,43 @@
-<link rel="stylesheet" href="../../lib/popover.css" />
-<script type="module" src="../../lib/popover.js"></script>
+<link rel="stylesheet" href="../../skills/popover-api/popover.css" />
+<script type="module" src="../../skills/popover-api/popover.js"></script>
 
-<div class="radios" id="pos-radios"></div>
-<p>
-  <label>
-    --popover-offset
+<!-- controls of the demo, styled by gcp-css.css (the popovers below are plain popover.css) -->
+<div class="gcp-css grid-controls">
+  <div class="radios" id="pos-radios"></div>
+  <div class="grid-row">
+    <label for="pos-offset">--popover-offset</label>
     <input type="range" id="pos-offset" min="0" max="60" value="10" />
     <output id="pos-offset-value">10px</output>
-  </label>
-  &nbsp;
-  <label><input type="checkbox" id="pos-lock" /> no horizontal scroll (easier to reach the right edge)</label>
-</p>
-
-<div class="stage">
-  <div class="dragbox" data-drag="press" style="left: 130px; top: 100px">
-    <span data-drag-handle>⠿ drag</span>
-    <button id="pos-button" popovertarget="pos-press">press</button>
-    <span data-drag-handle>⠿ drag</span>
-  </div>
-  <div id="pos-press" popover="manual" data-popover>
-    <div class="editable" id="pos-press-text" contenteditable="plaintext-only"></div>
-    <button popovertarget="pos-press" popovertargetaction="hide">Close</button>
-  </div>
-
-  <div class="dragbox" data-drag="hover" style="left: 470px; top: 100px; border-color: forestgreen">
-    <span data-drag-handle>⠿ drag</span>
-    <span class="target" popovertarget="pos-hover" data-popover-hover>hover (a span)</span>
-    <span data-drag-handle>⠿ drag</span>
-  </div>
-  <div id="pos-hover" popover="manual" data-popover>
-    <div class="editable" id="pos-hover-text" contenteditable="plaintext-only"></div>
-    <a href="#playground">a link</a>
+    <div class="checkbox-wrapper">
+      <input type="checkbox" id="pos-lock" />
+      <label for="pos-lock">no horizontal scroll (easier to reach the right edge)</label>
+    </div>
   </div>
 </div>
 
 <div class="code">
   <div class="cue"><span>not live: written by the grid above, edits are not run</span></div>
   <ace-editor id="pos-code" lang="html"></ace-editor>
+</div>
+
+<div class="dragbox" data-drag="press" style="left: 130px; top: 470px">
+  <span data-drag-handle></span>
+  <button id="pos-button" popovertarget="pos-press">press</button>
+  <span data-drag-handle></span>
+</div>
+<div id="pos-press" popover="manual" data-popover>
+  <div class="editable" id="pos-press-text" contenteditable="plaintext-only"></div>
+  <button popovertarget="pos-press" popovertargetaction="hide">Close</button>
+</div>
+
+<div class="dragbox" data-drag="hover" style="left: 470px; top: 470px; border-color: forestgreen">
+  <span data-drag-handle></span>
+  <span class="target" popovertarget="pos-hover" data-popover-hover>hover (a span)</span>
+  <span data-drag-handle></span>
+</div>
+<div id="pos-hover" popover="manual" data-popover>
+  <div class="editable" id="pos-hover-text" contenteditable="plaintext-only"></div>
+  <a href="#playground">a link</a>
 </div>
 
 <script type="module">
@@ -54,7 +55,12 @@
   const popovers = [document.getElementById("pos-press"), document.getElementById("pos-hover")];
 
   radios.innerHTML = positions
-    .map((p) => `<label><input type="radio" name="position" value="${p}" />${p}</label>`)
+    .map(
+      (p) => `<div class="radio-wrapper">
+        <input type="radio" id="pos-r-${p}" name="position" value="${p}" />
+        <label for="pos-r-${p}">${p}</label>
+      </div>`,
+    )
     .join("");
 
   // contenteditable texts of the two popovers

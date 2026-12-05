@@ -1,0 +1,15 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" interestfor="my-preview">Popover API</a>
+
+<div id="my-preview" popover="hint" data-popover class="bottom-left">
+  <strong>developer.mozilla.org</strong><br />
+  a preview, the click still follows the link
+</div>

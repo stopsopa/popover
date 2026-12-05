@@ -87,7 +87,8 @@ cat <<EEE
     xx prod       http://localhost:${PROD_PORT}${PAGES_BASE_PATH}          static files from popover/dist/, like GitHub Pages
     xx typecheck  tsc -b
 
-  the library:    popover/lib/popover.css  popover/lib/popover.ts  popover/lib/toast/
+  the skill:      skills/popover-api/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
+                  the demos load the files from there (popover/skills -> ../skills)
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
 EEE
@@ -103,12 +104,16 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-# .js files next to .ts (lib, demo, demo/vanilla) for the pages using native ESM
+# restarts a command whenever it exits on its own (crash), with exponential backoff, until Ctrl+C.
+# Stopping it terminates the whole process tree of the command. See the comment at the top of the file.
+RESPAWN="${ctx.configDir}/bash/respawn.sh"
+
+# .js (+ .d.ts for the skill) next to .ts (skills/popover-api, demo, demo/vanilla) for the pages using native ESM
 node scripts/transpile.ts
 
-node scripts/transpile.ts --watch &
+/bin/bash "\${RESPAWN}" node scripts/transpile.ts --watch &
 WATCH_PID="\${!}"
-trap 'kill "\${WATCH_PID}" 2> /dev/null' EXIT
+trap 'kill -TERM "\${WATCH_PID}" 2> /dev/null; wait "\${WATCH_PID}" 2> /dev/null' EXIT
 
 cat <<EEE
 
@@ -117,9 +122,9 @@ cat <<EEE
 EEE
 
 # port: DEV_PORT, read in vite.config.ts
-DEV_PORT="${DEV_PORT}" ./node_modules/.bin/vite "\${@}"
+DEV_PORT="${DEV_PORT}" /bin/bash "\${RESPAWN}" ./node_modules/.bin/vite "\${@}"
 `,
-      description: `local server in vite dev mode + transpile watch on port ${DEV_PORT}  (extra arguments go to vite)`,
+      description: `local server in vite dev mode + transpile watch on port ${DEV_PORT}, both restarted when they crash (bash/respawn.sh)  (extra arguments go to vite)`,
     },
     [`build`]: {
       command: `
@@ -127,8 +132,12 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-# transpile + typecheck + vite build + copy of lib/ and demo/vanilla to dist/
-npm run build
+# the same steps as .github/workflows/pages.yml, in one go:
+npm run transpile        # skills/popover-api: .js + .d.ts (committed), demo glue .js
+npm run typecheck        # tsc -b
+npm run lint             # eslint
+npm run build:vite       # homepage + React demos -> dist/
+npm run assemble         # skill + native JS demos copied to dist/
 
 cat <<EEE
 
@@ -136,7 +145,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `build entire site to popover/dist/ (transpile, typecheck, vite build, assemble)`,
+      description: `build entire site to popover/dist/ (transpile, typecheck, lint, vite build, assemble) - what GitHub Actions run`,
     },
     [`prod`]: {
       command: `
@@ -171,7 +180,7 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-# tsconfig.json -> tsconfig.app.json  (browser code: lib/, demo/)
+# tsconfig.json -> tsconfig.app.json  (browser code: skills/popover-api, demo/)
 #               -> tsconfig.node.json (node code: scripts/, vite.config.ts)
 ./node_modules/.bin/tsc -b "\${@}"
 

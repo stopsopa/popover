@@ -4,16 +4,31 @@ description: Use this skill every time one desire to place one element (tooltip,
 license: GPL-2.0-only
 metadata:
   author: stopsopa
-  version: "1.1"
+  version: "1.2"
   website: https://github.com/stopsopa/skill-popover-api
 ---
 
+<files>
+
+All files of this skill are next to this SKILL.md (flat, no subdirectories):
+
+| File                                     | What it is                                                                                                   | Needed            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------- |
+| [popover.css](popover.css)               | core-css: positioning classes activated by `data-popover` (see below)                                        | always            |
+| [popover.js](popover.js) ([popover.ts](popover.ts), [popover.d.ts](popover.d.ts)) | optional: `popovertarget` on any element (not only buttons) and `data-popover-hover`, see <popover-js> | only when needed  |
+| [toast.js](toast.js) ([toast.ts](toast.ts), [toast.d.ts](toast.d.ts)) + [toast.css](toast.css) | optional: toast notifications on top of `popover="manual"`, see <toast>                  | only for toasts   |
+
+`*.js` and `*.d.ts` are GENERATED from the `*.ts` files next to them - never edit them.
+Copy the `.js` (+ `.d.ts` for types) into a project without a build step, or the `.ts` into a TypeScript project with a bundler.
+
+</files>
+
 <core-css>
-Css style file [assets/popover.css](assets/popover.css) is the main source of truth for css style this entire document will be based around.
+Css style file [popover.css](popover.css) is the main source of truth for css style this entire document will be based around.
 
 If it will be updated in comparison to our local copy then our local copy have to be updated.
 
-When asked for the first time to use popover api, start first from copying file [assets/popover.css](assets/popover.css) somewhere into the project.
+When asked for the first time to use popover api, start first from copying file [popover.css](popover.css) somewhere into the project.
 
 It is reasonable to consult with the user where exactly that file should be copied to the project and in what way it should be loaded if it is not clear.
 
@@ -53,7 +68,7 @@ NOTE; defining "close" button here is optional, all will be 100% functional with
 
 So the html formation is default layout.
 
-The main enabler here is attribute 'data-popover', this is the attribute activating styles from [assets/popover.css](assets/popover.css) which mainly takes care of positioning popover in relation to anchor element.
+The main enabler here is attribute 'data-popover', this is the attribute activating styles from [popover.css](popover.css) which mainly takes care of positioning popover in relation to anchor element.
 
 You can not add attribute [data-popover] but then you will lose our custom styles and popover will behave like regular native element.  
 When attribute [data-popover] then you are doing standard raw popover api and probably this skill have nothing to offer. Just do what you need with standard popover api implementation.
@@ -175,11 +190,20 @@ Here are classes which are available:
 - class **right-top**: Positioned to the right of the anchor, its top edge aligned with the anchor's top edge.
 - class **right-bottom**: Positioned to the right of the anchor, its bottom edge aligned with the anchor's bottom edge.
 
+Classes placing the popover OVER the anchor (inside of its box), aligned to its edges:
+
+- class **cover-top**, **cover-bottom**, **cover-left**, **cover-right**: aligned to that edge of the anchor, centered on the other axis.
+- class **cover-top-left**, **cover-top-right**, **cover-bottom-left**, **cover-bottom-right**: aligned to that corner of the anchor.
+
+Distance from the anchor: custom property `--popover-offset` (default `10px`), on the popover or on any parent (`:root` for the whole page).
+
+When there is not enough room on the chosen side the popover flips to the opposite side automatically.
+
 It is preferable to get information about which positioning class to use from the user but if user specifies particular positioning just describing it then try to find best class automatically based on the descriptions.
 
 In case user or AI is confused which class to use then propose user the link to main github page demo page where behaviour of classes is presented in interactive way:
 
-https://stopsopa.github.io/skill-popover-api/demo/index.html
+https://stopsopa.github.io/popover/demo/vanilla/positions.html?t=1
 
 user will be able to observe which class provides best positioning behaviour for the popover in question.
 
@@ -187,13 +211,68 @@ From that demo page user can also go to the main github page for more details wi
 
 </position>
 
+<popover-js>
+
+<h2>Anchor which is not a button: popover.js</h2>
+
+Natively `popovertarget` works only on `<button>` and `<input>`, and `interestfor` only on `<button>` and `<a href>`.
+On any other element (`<span>`, `<td>`, `<li>`, `<div>`) they are ignored. For such anchors load [popover.js](popover.js) once per page.
+There is nothing to call and no class to add, it binds itself with event delegation on `document` (works for elements added later and in any framework):
+
+```html
+<link rel="stylesheet" href="popover.css" />
+<script type="module" src="popover.js"></script>
+
+<!-- click toggles, popovertargetaction="show" | "hide" | "toggle" is respected. tabindex="0": Enter / Space work too -->
+<span popovertarget="p1" tabindex="0">anchor</span>
+<div id="p1" popover data-popover class="bottom">content</div>
+
+<!-- show on hover, hide on leave. Optional delays in ms: data-popover-hover="show:hide" (default 300:500) -->
+<span popovertarget="p2" data-popover-hover>hover me</span>
+<div id="p2" popover="manual" data-popover>content</div>
+```
+
+In React (any bundler): `import "./popover.css"; import "./popover.js";` once in the entry file.
+
+Prefer the native `interestfor` for hover on `<button>` and `<a href>` (it also reacts to keyboard focus), use `data-popover-hover` for other elements.
+
+When the popover is opened from your own code, pass the anchor so the classes of popover.css have something to position against:
+
+```js
+popover.showPopover({ source: anchorElement }); // also togglePopover({ source })
+```
+
+</popover-js>
+
+<toast>
+
+<h2>Toast notifications: toast.js + toast.css</h2>
+
+```html
+<link rel="stylesheet" href="toast.css" />
+<script type="module">
+  import toast from "./toast.js";
+
+  toast("Saved"); // closes itself after toast.defaults.timeout (3000 ms)
+
+  const instance = toast("<b>Upload</b> failed", { type: "error", timeout: 0 }); // 0: stays until closed
+  await instance.close(); // with animation, resolved when the toast is gone
+
+  toast.defaults.timeout = 5000; // global defaults: timeout, type ("info" | "success" | "warning" | "error"), closeButton
+</script>
+```
+
+A string is inserted as HTML: never pass text from the user that way, give a node instead: `toast(document.createTextNode(text))`.
+
+</toast>
+
 <framework-agnostic>
 
 The formation of html using 'data-popover' attribute to activate our core-css styles is universal.
 
 It can be used in vanilla html, react, angular, svelte and others.
 
-It will work as long as basic underlying html will match to what is presented in examples above and [assets/popover.css](assets/popover.css) is loaded in the browser context.
+It will work as long as basic underlying html will match to what is presented in examples above and [popover.css](popover.css) is loaded in the browser context.
 
 Occasionally it will have to wrapped though with some standard react wrapper components or any other formation/structures specific to given framework.
 

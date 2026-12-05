@@ -1,0 +1,20 @@
+<!-- nothing to load: CSS only -->
+
+<style>
+  /* every row: the same anchor name, visible only inside of its row */
+  .row {
+    anchor-scope: --row;
+  }
+  .row > span {
+    anchor-name: --row;
+  }
+  .row > em {
+    position: absolute;
+    position-anchor: --row;
+    left: calc(anchor(right) + 8px);
+    top: anchor(top);
+  }
+</style>
+
+<p class="row"><span>anchor 1</span> <em>label 1</em></p>
+<p class="row"><span>anchor 2</span> <em>label 2</em></p>

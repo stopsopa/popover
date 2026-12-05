@@ -1,0 +1,16 @@
+<!-- once per page: popover.css from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/popover.css" />
+<!-- interestfor: native in Chrome / Edge 142+, the polyfill for the other browsers (once per page) -->
+<script type="module">
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    await import("https://esm.sh/interestfor");
+  }
+</script>
+
+<button popovertarget="my-panel">Open a panel</button>
+<button interestfor="my-tip">hover me</button>
+
+<div id="my-panel" popover data-popover class="bottom-left">an auto popover, stays open</div>
+
+<!-- hint: does not close auto popovers -->
+<span id="my-tip" popover="hint" data-popover>a tooltip</span>

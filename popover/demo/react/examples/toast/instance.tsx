@@ -1,8 +1,8 @@
 import { useRef } from "react";
 
-import toast from "../../../../lib/toast/toast.ts";
-import type { ToastInstance } from "../../../../lib/toast/toast.ts";
-import "../../../../lib/toast/toast.css";
+import toast from "../../../../skills/popover-api/toast.ts";
+import type { ToastInstance } from "../../../../skills/popover-api/toast.ts";
+import "../../../../skills/popover-api/toast.css";
 
 export default function Instance() {
   const instance = useRef<ToastInstance>(null);

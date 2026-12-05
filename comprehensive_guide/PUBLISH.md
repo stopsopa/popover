@@ -22,7 +22,7 @@ This repo ([browse on GitHub](https://github.com/stopsopa/skill-popover-api/tree
 skills/
   popover-api/
     SKILL.md
-    assets/popover.css
+    popover.css
 ```
 
 Minimum content of `SKILL.md` (real one: [SKILL.md](https://github.com/stopsopa/skill-popover-api/blob/main/skills/popover-api/SKILL.md)):

@@ -3,7 +3,7 @@ import { createLocationStore, onLocationChange } from "../../queryparams/core/lo
 
 import vanillaTabs from "../tabs/vanilla-tabs.esm.js";
 
-import { demos, sourceUrl } from "../demos.ts";
+import { demos, explanation, sourceUrl } from "../demos.ts";
 import { codeConfig, codeKey, pageConfig } from "../urlState.ts";
 import bindDrag from "../bindDrag.ts";
 import interestPolyfill from "../interestPolyfill.ts";
@@ -51,6 +51,8 @@ page.innerHTML = `
 <nav class="nav">
   <h1>${index + 1}. ${demo.title}</h1>
   <span class="flavour">native JS</span>
+  <!-- the page without its query string: every state kept in the url back to its default -->
+  <a href="./${demo.slug}.html" class="gcp-css" data-testid="reset">reset</a>
   <a href="../../" class="gcp-css secondary">up ..</a>
   <a class="gcp-css secondary" id="other-flavour">the same in React</a>
   <a href="${sourceUrl(`demo/vanilla/examples/${demo.slug}`)}" class="gcp-css secondary" target="_blank">source</a>
@@ -87,7 +89,7 @@ const sections = demo.examples.map((example, i) => {
   section.className = "example";
   section.id = example.name;
   section.innerHTML = `
-<div class="text gcp-css">${example.text}</div>
+<div class="text gcp-css">${explanation(example)}</div>
 <div class="columns">
   <div class="live"></div>
   ${example.code === false ? "" : `<div class="code"><div class="cue"></div><ace-editor lang="html"></ace-editor></div>`}

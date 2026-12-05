@@ -55,6 +55,10 @@ popover/                  THE PROJECT (vite, node >= 24)
     drag.ts, bindDrag.ts  draggable boxes (mouse, touch, pen), positions in the url
     demo.css, menu.css    look of the frame / of the menu examples
     tabs/                 vanilla-tabs (https://github.com/stopsopa/tabs): css + React component
+    animations/           svg + gsap animations of the UI components of the guide (its README.md)
+      <slug>/index.ts     one animation = one directory, found by itself (import.meta.glob)
+      preview.ts          the icon in a cell + the popover playing the animation
+      index.html          all of them on one page (development only)
     vanilla/
       <slug>.html         one page per demo, an empty shell
       page.ts             renders any demo page from the registry
@@ -82,6 +86,7 @@ popover/                  THE PROJECT (vite, node >= 24)
 | Forms, buttons    | gcp-css. Callouts: `<alert-box>` web component (cdn)                                         |
 | `interestfor`     | polyfill always loaded, newest version: cdn in native JS, npm `interestfor` in React         |
 | Checks            | `tsc -b`, eslint, `transpile:check`. Behaviour is verified with Playwright in Chrome by hand |
+| Animations        | svg + gsap, in the guide only (loaded with the first animation shown)                        |
 | Hosting           | GitHub Pages, built by GitHub Actions                                                        |
 
 Why two build paths: the native JS pages must be exactly what a user without a bundler would write, so Vite
@@ -95,7 +100,7 @@ repository, it has to work without a build; CI fails when they are stale). `.js`
 
 ```sh
 xx dev      # http://localhost:5183/  vite + transpile watch
-xx build    # popover/dist/           = npm run build: transpile, typecheck, vite build, assemble
+xx build    # popover/dist/           = pnpm run build: transpile, typecheck, vite build, assemble
 xx prod     # http://localhost:4184/popover/  static dist/, like GitHub Pages
 xx type     # tsc -b
 ```
@@ -114,6 +119,8 @@ homepage (index.html)
 guide (guide.html)                      tabs, flavour of the links chosen with radios (?f)
   Glossary        native features: what it is, MDN, caniuse, demos
   UI components   names people use (tooltip, toast, dropdown ...) -> what builds them here
+                  icon in the cell of a name: toggles a popover glued to the right edge of the window
+                  with an svg animation of that component (arrow up / down: other rows, range: speed)
   Use cases       a situation -> the solution, each step a link to the exact example
 
 demo page (demo/<flavour>/<slug>.html)  10 demos: positions, declarative, hover, tooltips, anchors,
@@ -163,7 +170,7 @@ settings), so reload, back / forward and sharing a link restore the exact state,
    `:not([popover])`.
 5. **`interestfor` example = polyfill in it**, both flavours, and in its snippet.
 6. **Snippets** load the skill from `./popover/` and are ESM only.
-7. **A change in the skill's `.ts`**: `npm run transpile`, commit the generated `.js` / `.d.ts`. A change of
+7. **A change in the skill's `.ts`**: `pnpm run transpile`, commit the generated `.js` / `.d.ts`. A change of
    behaviour or API: `SKILL.md`, the examples, the snippets and the guide in the same change.
 8. **Verify in a browser**, both flavours, dev and `dist/`: typecheck and lint do not see broken behaviour.
 

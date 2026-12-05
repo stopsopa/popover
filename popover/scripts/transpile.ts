@@ -111,7 +111,7 @@ const sources = dirs.flatMap((dir) =>
 const results = [...sources.map(run), declarations()];
 
 if (results.includes(false)) {
-  console.error(`\nrun: npm run transpile (in popover/) and commit the files of ${skill}`);
+  console.error(`\nrun: pnpm run transpile (in popover/) and commit the files of ${skill}`);
   process.exit(1);
 }
 

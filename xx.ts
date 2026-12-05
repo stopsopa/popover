@@ -133,11 +133,11 @@ export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
 # the same steps as .github/workflows/pages.yml, in one go:
-npm run transpile        # skills/popover: .js + .d.ts (committed), demo glue .js
-npm run type        # tsc -b
-npm run lint             # eslint
-npm run build:vite       # homepage + React demos -> dist/
-npm run assemble         # skill + native JS demos copied to dist/
+pnpm run transpile       # skills/popover: .js + .d.ts (committed), demo glue .js
+pnpm run typecheck       # tsc -b
+pnpm run lint            # eslint
+pnpm run build:vite      # homepage + React demos -> dist/
+pnpm run assemble        # skill + native JS demos copied to dist/
 
 cat <<EEE
 
@@ -153,7 +153,7 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-npm run build
+pnpm run build
 
 # GitHub Pages would serve this project from a subdirectory: https://stopsopa.github.io${PAGES_BASE_PATH}
 # so serve dist/ the same way: plain static files (no vite) under PAGES_BASE_PATH

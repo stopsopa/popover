@@ -42,7 +42,7 @@ td.has-anim button.anim-icon.anim-icon:focus-visible {
   outline-offset: 1px;
 }
 
-/* ---- the preview: a manual popover glued to the right edge of the window, centered vertically ---- */
+/* ---- the preview: a manual popover. Docked: glued to the right edge of the window, centered vertically ---- */
 .anim-preview {
   /* [popover] is centered by default (inset: 0, margin: auto): keep the vertical part, pin it to the right */
   inset: 0 0 0 auto;
@@ -69,7 +69,7 @@ td.has-anim button.anim-icon.anim-icon:focus-visible {
     overlay 0.2s allow-discrete;
 }
 /*
-  dragged away from the edge (preview.ts sets left / top): placed by its top left corner, so it grows to the
+  not docked (how it starts; preview.ts sets left / top): placed by its top left corner, so it grows to the
   right and down. Its bottom right corner resizes it
 */
 .anim-preview.anim-moved {

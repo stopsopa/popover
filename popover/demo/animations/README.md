@@ -1,13 +1,13 @@
 # Animations of the UI components
 
 On the guide (`../../guide.html`, tab "UI components") every name in the first column has an icon in the top
-right corner of its cell. A press on it toggles a popover glued to the right edge of the window, which plays
+right corner of its cell. A press on it toggles a popover (it starts at left 420, top 210 of the window), which plays
 a short svg animation: the one thing which makes this component what it is. It stays open until the icon
 (or its x) is pressed again, a press on another icon switches the animation: one at a time. Arrow up / down
 go to the previous / next row, the range in the popover sets the speed (0.2x ... 6x, default 5x). Which animation plays
 and the speed are in the url (`?an=toast&sp=0.4`, `../urlState.ts`). The popover can be dragged by its header
-anywhere on the screen (`../drag.ts`; `?ap=left.top`): then it is placed by its top left corner and can be
-made wider by its bottom right corner; "dock" puts it back at the right edge.
+anywhere on the screen (`../drag.ts`; `?ap=left.top`): it is placed by its top left corner and can be
+made wider by its bottom right corner; "dock" glues it to the right edge of the window (`?ap=dock`).
 
 Development page with all of them playing: http://localhost:5183/demo/animations/index.html
 (`?only=<slug>` one, large; `?only=<slug>&t=1.5` paused at 1.5s of its timeline; `?speed=0.4`).

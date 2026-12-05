@@ -1,5 +1,7 @@
 <!-- once per page: popover.css from the popover skill, copied to ./popover/ -->
 <link rel="stylesheet" href="./popover/popover.css" />
+<!-- optional, class gcp-tooltip: the dark look of a tooltip. gcp-css.css from https://github.com/stopsopa/gcp-css -->
+<link rel="stylesheet" href="./gcp-css.css" />
 <!--
   interestfor polyfill (https://github.com/mfreed7/interestfor), once per page. Always load it: where
   interestfor is native (Chrome / Edge 142+) it does nothing. No version in the url = always the newest.
@@ -18,5 +20,5 @@
   <button interestfor="tip-italic" aria-label="Italic"><i>I</i></button>
 </div>
 
-<span id="tip-bold" popover="hint" data-popover class="bottom">Bold</span>
-<span id="tip-italic" popover="hint" data-popover class="bottom">Italic</span>
+<span id="tip-bold" popover="hint" data-popover class="bottom gcp-tooltip">Bold</span>
+<span id="tip-italic" popover="hint" data-popover class="bottom gcp-tooltip">Italic</span>

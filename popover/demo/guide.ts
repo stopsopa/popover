@@ -6,7 +6,7 @@ import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
 import { icon, preview } from "./animations/preview.ts";
 import { demos } from "./demos.ts";
 import { glossary, patterns, useCases } from "./useCases.ts";
-import { guideConfig, pageConfig, SPEED } from "./urlState.ts";
+import { guideConfig, pageConfig, PREVIEW_POS, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
 
 /**
@@ -137,6 +137,7 @@ const renderPreview = preview({
   get: () => store.getParams(),
   set: (update) => store.setParams(update),
   speed: SPEED,
+  home: PREVIEW_POS,
 });
 
 /** a[data-to="slug/name"] (+ data-use) -> url of that tab of the demo in the chosen flavour */

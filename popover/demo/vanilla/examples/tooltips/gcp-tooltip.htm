@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="../../skills/popover/popover.css" />
+<!-- class gcp-tooltip: the dark look of a tooltip (gcp-css.css, https://github.com/stopsopa/gcp-css) -->
+<link rel="stylesheet" href="../../gcp-css.css" />
+<!-- <button> and <a>: interestfor. Its polyfill: always load it, where interestfor is native it does nothing.
+     No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
+<!-- <span>: interestfor is ignored on it, popover.js gives the same with popovertarget + data-popover-hover -->
+<script type="module" src="../../skills/popover/popover.js"></script>
+
+<button interestfor="tip-gcp-button">a button</button>
+<a href="https://github.com/stopsopa/gcp-css" target="_blank" interestfor="tip-gcp-link">a link</a>
+<!-- tabindex="0": reachable with Tab, as the button and the link are -->
+<span class="target" popovertarget="tip-gcp-span" data-popover-hover tabindex="0" aria-describedby="tip-gcp-span"
+  >a span</span
+>
+
+<span id="tip-gcp-button" popover="hint" data-popover class="bottom gcp-tooltip">Tooltip of a button</span>
+<span id="tip-gcp-link" popover="hint" data-popover class="bottom gcp-tooltip">Tooltip of a link</span>
+<span id="tip-gcp-span" popover="hint" data-popover class="bottom gcp-tooltip">Tooltip of a span</span>

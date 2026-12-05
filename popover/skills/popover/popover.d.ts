@@ -17,10 +17,12 @@
  *    and the popover is anchored to the clicked element, so the classes of popover.css work.
  *    Add tabindex="0" to such element and Enter / Space will work too.
  *
- * 2. [data-popover-hover] - show on hover, hide on leave
+ * 2. [data-popover-hover] - show on hover and on keyboard focus, hide on leave / blur
  *    <span popovertarget="id" data-popover-hover>      default delays: 300ms to show, 500ms to hide
  *    <span popovertarget="id" data-popover-hover="0:1000">        show:hide in milliseconds
- *    The popover stays open while the mouse is over the element or over the popover itself.
+ *    <span popovertarget="id" data-popover-hover tabindex="0">    reachable with Tab: shown on focus too
+ *    The popover stays open while the mouse is over the element or over the popover itself, and while
+ *    the element (or something inside of the popover) has keyboard focus.
  *    Works on any element, <button> included. (Native alternative for <button> and <a>: interestfor)
  *
  * Everything else (light dismiss, Esc, close buttons inside the popover, top layer) is native.

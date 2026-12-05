@@ -402,6 +402,13 @@ export const glossary: Group[] = [
         demos: ["positions/offset"],
       },
       {
+        term: "gcp-tooltip",
+        kind: "CSS class (gcp-css.css)",
+        text: "The look of a tooltip on any box: dark gray background, small white text. Only the look, popover.css places it.",
+        source: "https://github.com/stopsopa/gcp-css",
+        demos: ["tooltips/gcp-tooltip"],
+      },
+      {
         term: "popover.js",
         kind: "ES module",
         text: "Loaded once, nothing to call: popovertarget on any element (span, td, li), via showPopover({ source }).",
@@ -410,10 +417,11 @@ export const glossary: Group[] = [
       {
         term: "data-popover-hover",
         kind: "HTML attribute (popover.js)",
-        text: 'Hover mode for popovertarget, on any element. Delays: data-popover-hover="show:hide" in ms.',
+        text: 'Hover mode for popovertarget, on any element: mouse hover and keyboard focus (tabindex="0" on elements not focusable by themselves). Delays: data-popover-hover="show:hide" in ms.',
         demos: [
           "hover/data-popover-hover",
           "anchors/span-hover",
+          "tooltips/gcp-tooltip",
           "hover/delays",
         ],
       },
@@ -460,7 +468,7 @@ export const patterns: Pattern[] = [
     name: "Tooltip",
     aka: ["hint", "infotip", "title tip", "hover text"],
     text: "Short text label of a control, shown on hover and keyboard focus, never interactive content.",
-    how: `${to("hover/interestfor", "interestfor")} + ${to("tooltips/hint", 'popover="hint"')} + ${to("positions/minimal", "popover.css")}. One tooltip for many buttons: ${to("tooltips/toolbar", "shared tooltips")}.`,
+    how: `${to("hover/interestfor", "interestfor")} + ${to("tooltips/hint", 'popover="hint"')} + ${to("positions/minimal", "popover.css")}. One tooltip for many buttons: ${to("tooltips/toolbar", "shared tooltips")}. Dark look, and a tooltip on a button, a link and a span reachable with Tab: ${to("tooltips/gcp-tooltip", "gcp-tooltip")}.`,
   },
   {
     name: "Toggletip",
@@ -631,6 +639,12 @@ export const useCases: UseCase[] = [
     solution: `Put ${to("hover/interestfor", "interestfor", true)} on every button and make the tooltips ${to("tooltips/hint", 'popover="hint"')} so they don't close open menus. Buttons with the same action share one tooltip: ${to("tooltips/toolbar", "toolbar example", true)}. Place them with ${to("positions/minimal", "popover.css")} (class bottom).`,
   },
   {
+    title: "Tooltips should look like tooltips: dark box, white text",
+    situation:
+      "A popover is a plain white box with a border by default. Tooltips of the whole application should have one look without writing CSS for each.",
+    solution: `Class gcp-tooltip of gcp-css.css on the tooltip, next to the position class: ${to("tooltips/gcp-tooltip", 'class="bottom gcp-tooltip"', true)}. It is only the look, so it works with every way of showing a tooltip: ${to("tooltips/toolbar", "hover")}, ${to("tooltips/click", "press")}, ${to("tooltips/hint", 'popover="hint"')}.`,
+  },
+  {
     title: "Help next to a form field",
     situation:
       "A password field needs its rules on demand, also on touch screens where hover does not exist.",
@@ -639,8 +653,8 @@ export const useCases: UseCase[] = [
   {
     title: "Tooltip on something which is not a button",
     situation:
-      "An abbreviation in text, a table cell or an icon in a &lt;span&gt; should show an explanation on hover.",
-    solution: `Native attributes don't work on a span. Load ${to("anchors/span-hover", "popover.js", true)} and write popovertarget + data-popover-hover; for a press instead: ${to("anchors/span-click", "span / td in press mode", true)}. Comparison of both ways: ${to("hover", "Show on hover")}.`,
+      "An abbreviation in text, a table cell or an icon in a &lt;span&gt; should show an explanation on hover, and for keyboard users on focus.",
+    solution: `Native attributes don't work on a span. Load ${to("anchors/span-hover", "popover.js", true)} and write popovertarget + data-popover-hover, plus tabindex="0" so Tab reaches it and the tooltip shows on focus: ${to("tooltips/gcp-tooltip", "button, link and span in one row", true)}. For a press instead: ${to("anchors/span-click", "span / td in press mode", true)}. Comparison of both ways: ${to("hover", "Show on hover")}.`,
   },
   {
     title: "Preview of a link",

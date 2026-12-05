@@ -1,0 +1,25 @@
+<!-- once per page: popover.css from the popover skill, copied to ./popover/ -->
+<link rel="stylesheet" href="./popover/popover.css" />
+<!-- once per page, class gcp-tooltip: the dark look of a tooltip. gcp-css.css from https://github.com/stopsopa/gcp-css -->
+<link rel="stylesheet" href="./gcp-css.css" />
+<!--
+  For <button> and <a href>: interestfor polyfill (https://github.com/mfreed7/interestfor), once per page.
+  Always load it: where interestfor is native (Chrome / Edge 142+) it does nothing. No version in the url = always the newest.
+  A local copy instead: curl -fsSLo interestfor.min.js https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js
+  (run it again to update)
+-->
+<script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
+<!-- For any other element (<span>, <td> ...), once per page: popovertarget + data-popover-hover, nothing to call -->
+<script type="module" src="./popover/popover.js"></script>
+
+<!-- a button or a link: interestfor="id of the tooltip" -->
+<button interestfor="tip-save">Save</button>
+<a href="/docs" interestfor="tip-docs">Docs</a>
+
+<!-- anything else: popovertarget + data-popover-hover. tabindex="0": reachable with Tab, the tooltip shows on focus -->
+<span popovertarget="tip-status" data-popover-hover tabindex="0" aria-describedby="tip-status">Draft</span>
+
+<!-- the tooltips: popover="hint" data-popover + where (bottom, top, right ...) + gcp-tooltip -->
+<span id="tip-save" popover="hint" data-popover class="bottom gcp-tooltip">Saves the project</span>
+<span id="tip-docs" popover="hint" data-popover class="bottom gcp-tooltip">Opens the documentation</span>
+<span id="tip-status" popover="hint" data-popover class="bottom gcp-tooltip">Not published yet</span>

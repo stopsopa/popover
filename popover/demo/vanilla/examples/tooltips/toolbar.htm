@@ -1,4 +1,6 @@
 <link rel="stylesheet" href="../../skills/popover/popover.css" />
+<!-- class gcp-tooltip: the dark look of a tooltip (gcp-css.css, https://github.com/stopsopa/gcp-css) -->
+<link rel="stylesheet" href="../../gcp-css.css" />
 <!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
      No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
@@ -17,6 +19,6 @@
   <button interestfor="tip-u"><u>U</u></button>
 </div>
 
-<span popover id="tip-b" data-popover class="bottom">Bold</span>
-<span popover id="tip-i" data-popover>Italic</span>
-<span popover id="tip-u" data-popover>Underline</span>
+<span popover id="tip-b" data-popover class="bottom gcp-tooltip">Bold</span>
+<span popover id="tip-i" data-popover class="gcp-tooltip">Italic</span>
+<span popover id="tip-u" data-popover class="gcp-tooltip">Underline</span>

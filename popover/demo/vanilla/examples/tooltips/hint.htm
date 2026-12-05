@@ -1,4 +1,6 @@
 <link rel="stylesheet" href="../../skills/popover/popover.css" />
+<!-- class gcp-tooltip: the dark look of a tooltip (gcp-css.css, https://github.com/stopsopa/gcp-css) -->
+<link rel="stylesheet" href="../../gcp-css.css" />
 <!-- interestfor polyfill: always load it, where interestfor is native it does nothing.
      No version in the url = the newest one (https://github.com/mfreed7/interestfor) -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/interestfor/src/interestfor.min.js"></script>
@@ -9,5 +11,5 @@
 
 <div id="tip-panel" popover data-popover class="bottom-left">popover (auto): now hover 2a and 2b</div>
 
-<span id="tip-auto" popover data-popover>auto: I have closed the other popover</span>
-<span id="tip-hint" popover="hint" data-popover>hint: the other popover stays open</span>
+<span id="tip-auto" popover data-popover class="gcp-tooltip">auto: I have closed the other popover</span>
+<span id="tip-hint" popover="hint" data-popover class="gcp-tooltip">hint: the other popover stays open</span>

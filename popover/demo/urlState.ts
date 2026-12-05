@@ -16,8 +16,8 @@
  *   ?f=react        guide page (guide.html): flavour of the demo links           (demo/guide.ts)
  *   ?an=toast       ... the animation playing in the preview of "UI components"  (demo/animations/preview.ts)
  *   ?sp=0.4         ... and the speed of the animations: 0.2, 0.4 ... 6 (1 = normal, default 5)
- *   ?ap=40.120      ... and where that preview was dragged to: left.top of its top left corner (none: docked
- *                   to the right edge of the window)
+ *   ?ap=40.120      ... and where that preview was dragged to: left.top of its top left corner (none: where it
+ *                   starts, PREVIEW_POS). ?ap=dock: docked to the right edge of the window
  *   ?s2=1           example 2 shows its variant (the checkbox above it, Example.variant in demos.ts)
  *   ?k2=left,3000   values of the knobs of example 2 (radios above it, Example.knobs in demos.ts, knobs.ts)
  */
@@ -77,19 +77,24 @@ export const guideConfig = {
     encode: (value: number) => String(value),
     decode: (value: string) => clampSpeed(Number(value)),
   },
-  // top left corner of the preview after it was dragged, null = docked to the right edge
+  // top left corner of the preview, null = docked to the right edge ("dock" in the url)
   pos: {
-    default: null as [number, number] | null,
+    default: [420, 210] as [number, number] | null, // PREVIEW_POS (declared below)
     key: "ap",
-    encode: (value: [number, number] | null) => (value ? value.join(".") : ""),
+    encode: (value: [number, number] | null) =>
+      value ? value.join(".") : "dock",
     decode: (value: string) => {
+      if (value === "dock") return null;
       const match = /^(-?\d+)\.(-?\d+)$/.exec(value);
       return match
         ? ([Number(match[1]), Number(match[2])] as [number, number])
-        : null;
+        : PREVIEW_POS;
     },
   },
 };
+
+/** where the preview of the animations starts: left, top of its top left corner (guideConfig.pos) */
+export const PREVIEW_POS: [number, number] = [420, 210];
 
 /** speeds of the animations: 0.2, 0.4 ... 1 ... 6. initial: what a visitor starts with (guideConfig.speed) */
 export const SPEED = { min: 0.2, max: 6, step: 0.2, initial: 5 };

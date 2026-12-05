@@ -16,7 +16,12 @@
   document.getElementById("toa-upload").addEventListener("click", () => {
     instance?.dismiss();
     // timeout: 0 - stays until dismissed
-    instance = show({ message: "Uploading 0%", timeout: 0, closeButton: false, onDismiss: () => (dismissButton.disabled = true) });
+    instance = show({
+      message: "Uploading 0%",
+      timeout: 0,
+      closeButton: false,
+      onDismiss: () => (dismissButton.disabled = true),
+    });
     dismissButton.disabled = false;
     let percent = 0;
     const timer = setInterval(() => {
@@ -26,7 +31,12 @@
         return;
       }
       clearInterval(timer);
-      instance.update({ message: "Uploaded", intent: "success", timeout: 3000, closeButton: true });
+      instance.update({
+        message: "Uploaded",
+        intent: "success",
+        timeout: 3000,
+        closeButton: true,
+      });
     }, 700);
   });
 
@@ -40,10 +50,18 @@
   // the same key: updates the toast which is on the screen instead of adding another one
   let clicks = 0;
   document.getElementById("toa-key").addEventListener("click", () => {
-    show({ key: "clicks", message: `clicked ${++clicks} times, still one toast` });
+    show({
+      key: "clicks",
+      message: `clicked ${++clicks} times, still one toast`,
+    });
   });
 
   document.getElementById("toa-clear").addEventListener("click", () => clear());
 
-  setInterval(() => (document.getElementById("toa-count").textContent = `getToasts(): ${getToasts().length}`), 300);
+  setInterval(
+    () =>
+      (document.getElementById("toa-count").textContent =
+        `getToasts(): ${getToasts().length}`),
+    300,
+  );
 </script>

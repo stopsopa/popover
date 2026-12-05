@@ -53,6 +53,15 @@
   float: right;
   margin-left: 16px;
 }
+/* the submenu opens to the left (class left-top): the arrow on the left side of the row */
+.menu li[popovertarget]:has(> .left-top)::after {
+  content: none;
+}
+.menu li[popovertarget]:has(> .left-top)::before {
+  content: "‹";
+  float: left;
+  margin-right: 16px;
+}
 .menu li:has(> :popover-open),
 .menu li:focus-visible,
 .menu li:hover:not(:has(li:hover)) {

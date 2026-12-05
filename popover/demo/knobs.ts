@@ -11,7 +11,7 @@
  * Lines with useKnobs (the import, const knob = useKnobs()) are removed: React runs the file itself and
  * reads the values with the hook (react/knobs.tsx), the code shown has the values written in.
  *
- * The url: ?k2=bottom-left~3000 (values of the knobs of example 2, in their order), none = defaults.
+ * The url: ?k2=bottom-left,3000 (values of the knobs of example 2, in their order), none = defaults.
  */
 export type Knob = {
   name: string;
@@ -25,7 +25,7 @@ export type KnobValues = Record<string, string | number>;
 
 /** values from the url (decoded string): unknown / missing ones are the defaults */
 export function knobValues(knobs: Knob[], raw: string): KnobValues {
-  const parts = raw ? raw.split("~") : [];
+  const parts = raw ? raw.split(",") : [];
   return Object.fromEntries(
     knobs.map((knob, i) => [
       knob.name,
@@ -37,7 +37,7 @@ export function knobValues(knobs: Knob[], raw: string): KnobValues {
 /** values -> the url, null when all are the defaults (the key goes away) */
 export function encodeKnobs(knobs: Knob[], values: KnobValues): string | null {
   if (knobs.every((knob) => values[knob.name] === knob.values[0])) return null;
-  return knobs.map((knob) => String(values[knob.name])).join("~");
+  return knobs.map((knob) => String(values[knob.name])).join(",");
 }
 
 const call = String.raw`knob(?:<[^>]*>)?\("(\w+)"\)`;

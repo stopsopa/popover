@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { dragBox } from "../bindDrag.ts";
 
 /**
- * Only for the demo pages: a position: absolute box which can be dragged (drag.js)
+ * Only for the demo pages: a position: absolute box which can be dragged (drag.ts)
  * by the element with data-drag-handle inside of it. Its position is kept in the url under the name.
  */
 type Props = {

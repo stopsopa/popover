@@ -22,7 +22,11 @@
  *   2. the toaster: <popover-toaster position="bottom-left" timeout="8000" max-toasts="3">
  *      or toaster.defaults = { ... } (any option), or the props of <ToasterContextProvider>
  *   3. defaults exported by this module: defaults.timeout = 5000 (every toaster of the page)
- *   4. built in: position "top-right", timeout 5000, intent "none", close button, pause on hover
+ *   4. built in: position "top-right", timeout 5000, theme "light", intent "none", close button, pause on hover
+ *
+ * Colors: theme "light" (default), "dark", "auto" (as the system), "tinted", "accent", "brand", or your own
+ * (.toast[data-theme="mine"] in your css), and single colors over it: colors: { background: "#fff" }.
+ * Both are settings like the others: per toast, per toaster / provider, or for all with defaults.
  *
  * The functions exported by this module use the default toaster: <popover-toaster default> of the page, or
  * one they create. More toasters: put more elements to the page and call their methods:
@@ -35,6 +39,14 @@
  * It is shown with the first toast and hidden with the last one. It covers the window but lets every click
  * through (pointer-events), only the toasts catch them. One stack of toasts per position.
  */
+export const themes = [
+    "light",
+    "dark",
+    "auto",
+    "tinted",
+    "accent",
+    "brand",
+];
 export const positions = [
     "top-left",
     "top",
@@ -45,6 +57,7 @@ export const positions = [
 ];
 /** for every toaster of the page, below the settings of the toaster itself */
 export const defaults = {
+    theme: "light",
     intent: "none",
     icon: true,
     timeout: 5000,
@@ -71,10 +84,11 @@ const attributes = {
         : {},
     timeout: (value) => Number.isFinite(Number(value)) ? { timeout: Number(value) } : {},
     intent: (value) => ({ intent: value }),
+    theme: (value) => ({ theme: value }),
     "max-toasts": (value) => Number.isFinite(Number(value)) ? { maxToasts: Number(value) } : {},
 };
 /**
- * <popover-toaster> - container of toasts. Attributes: position, timeout, intent, max-toasts.
+ * <popover-toaster> - container of toasts. Attributes: position, timeout, intent, theme, max-toasts.
  * Property defaults: any option (they win over the attributes). Methods: show, dismiss, clear, getToasts.
  */
 export class ToasterElement extends HTMLElement {
@@ -196,6 +210,12 @@ export class ToasterElement extends HTMLElement {
         const options = instance.options;
         const intent = options.intent || "none";
         element.className = `toast toast-${intent}${options.className ? ` ${options.className}` : ""}`;
+        element.dataset.theme = options.theme || "light";
+        element.removeAttribute("style");
+        for (const [name, color] of Object.entries(options.colors || {})) {
+            if (color)
+                element.style.setProperty(`--toast-${name}`, color);
+        }
         element.setAttribute("role", intent === "danger" || intent === "warning" ? "alert" : "status");
         element.replaceChildren();
         const icon = options.icon === true ? icons[intent] : options.icon;

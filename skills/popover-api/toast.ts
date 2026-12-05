@@ -21,7 +21,11 @@
  *   2. the toaster: <popover-toaster position="bottom-left" timeout="8000" max-toasts="3">
  *      or toaster.defaults = { ... } (any option), or the props of <ToasterContextProvider>
  *   3. defaults exported by this module: defaults.timeout = 5000 (every toaster of the page)
- *   4. built in: position "top-right", timeout 5000, intent "none", close button, pause on hover
+ *   4. built in: position "top-right", timeout 5000, theme "light", intent "none", close button, pause on hover
+ *
+ * Colors: theme "light" (default), "dark", "auto" (as the system), "tinted", "accent", "brand", or your own
+ * (.toast[data-theme="mine"] in your css), and single colors over it: colors: { background: "#fff" }.
+ * Both are settings like the others: per toast, per toaster / provider, or for all with defaults.
  *
  * The functions exported by this module use the default toaster: <popover-toaster default> of the page, or
  * one they create. More toasters: put more elements to the page and call their methods:
@@ -39,6 +43,36 @@ export type Intent = "none" | "primary" | "success" | "warning" | "danger";
 
 export type Position =
   "top-left" | "top" | "top-right" | "bottom-left" | "bottom" | "bottom-right";
+
+/** built in themes of toast.css. Your own: any name + .toast[data-theme="name"] { --toast-...: ... } */
+export type Theme =
+  "light" | "dark" | "auto" | "tinted" | "accent" | "brand" | (string & {});
+
+export const themes = [
+  "light",
+  "dark",
+  "auto",
+  "tinted",
+  "accent",
+  "brand",
+] as const;
+
+/** single colors, over the theme. Each one is a custom property of toast.css: --toast-<name> */
+export type ToastColors = Partial<
+  Record<
+    | "background"
+    | "color"
+    | "border"
+    | "action"
+    | "hover"
+    | "primary"
+    | "success"
+    | "warning"
+    | "danger"
+    | "accent",
+    string
+  >
+>;
 
 export const positions: Position[] = [
   "top-left",
@@ -67,6 +101,10 @@ export type ToastOptions = {
   icon?: boolean | string | Node;
   /** buttons on the right of the message, like "Undo", "View" */
   action?: ToastAction | ToastAction[];
+  /** look: "light" (default), "dark", "auto" (as the system), "tinted", "accent", "brand" or your own */
+  theme?: Theme;
+  /** single colors over the theme: { background: "#fff", action: "#e37400" } */
+  colors?: ToastColors;
   /** milliseconds after which the toast dismisses itself. 0: never (only dismiss() / the close button). Default 5000 */
   timeout?: number;
   /** corner / edge of the window. Default "top-right" */
@@ -107,8 +145,11 @@ export type ToasterDefaults = Omit<
 };
 
 /** for every toaster of the page, below the settings of the toaster itself */
-export const defaults: Required<Omit<ToasterDefaults, "icon" | "className">> &
-  Pick<ToasterDefaults, "icon" | "className"> = {
+export const defaults: Required<
+  Omit<ToasterDefaults, "icon" | "className" | "colors">
+> &
+  Pick<ToasterDefaults, "icon" | "className" | "colors"> = {
+  theme: "light",
   intent: "none",
   icon: true,
   timeout: 5000,
@@ -151,12 +192,13 @@ const attributes = {
   timeout: (value: string) =>
     Number.isFinite(Number(value)) ? { timeout: Number(value) } : {},
   intent: (value: string) => ({ intent: value as Intent }),
+  theme: (value: string) => ({ theme: value }),
   "max-toasts": (value: string) =>
     Number.isFinite(Number(value)) ? { maxToasts: Number(value) } : {},
 };
 
 /**
- * <popover-toaster> - container of toasts. Attributes: position, timeout, intent, max-toasts.
+ * <popover-toaster> - container of toasts. Attributes: position, timeout, intent, theme, max-toasts.
  * Property defaults: any option (they win over the attributes). Methods: show, dismiss, clear, getToasts.
  */
 export class ToasterElement extends HTMLElement {
@@ -304,6 +346,11 @@ export class ToasterElement extends HTMLElement {
     const intent = options.intent || "none";
 
     element.className = `toast toast-${intent}${options.className ? ` ${options.className}` : ""}`;
+    element.dataset.theme = options.theme || "light";
+    element.removeAttribute("style");
+    for (const [name, color] of Object.entries(options.colors || {})) {
+      if (color) element.style.setProperty(`--toast-${name}`, color);
+    }
     element.setAttribute(
       "role",
       intent === "danger" || intent === "warning" ? "alert" : "status",

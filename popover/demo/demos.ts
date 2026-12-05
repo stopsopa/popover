@@ -441,7 +441,7 @@ export const demos: Demo[] = [
   Two toolbars, six buttons, only three popovers: every tooltip serves two buttons and is placed next to the one
   which is hovered. Drag the toolbars by <code>||||</code> to the edges of the window. After the first tooltip
   shows up the neighbours open without delay (rule <code>:has(&gt; :interest-source)</code> at the end of
-  popover.css). <code>data-drag</code> belongs to this page only (drag.js), not to the solution.
+  popover.css). <code>data-drag</code> belongs to this page only (drag.ts), not to the solution.
 </p>`,
       },
       {
@@ -768,7 +768,43 @@ export const demos: Demo[] = [
       {
         name: "placement",
         title: "Placement and timing of one toast",
-        text: `<p>Six positions, one stack each: toasts with different positions can be on the screen at once. Both options win over the defaults of the toaster.</p>`,
+        knobs: [
+          {
+            name: "position",
+            values: [
+              "top-right",
+              "top",
+              "top-left",
+              "bottom-left",
+              "bottom",
+              "bottom-right",
+            ],
+          },
+          {
+            name: "timeout",
+            label: "timeout (ms)",
+            values: [5000, 2000, 10000, 0],
+          },
+        ],
+        text: `<p>Six positions, one stack each: toasts with different positions can be on the screen at once. Both options win over the defaults of the toaster. The radios write the values into the code. <code>timeout: 0</code>: until dismissed.</p>`,
+      },
+      {
+        name: "theme",
+        title: "Themes and colors",
+        knobs: [
+          {
+            name: "theme",
+            values: ["light", "dark", "auto", "tinted", "accent", "brand"],
+          },
+        ],
+        text: `
+<p>
+  Light by default. Presets: <code>dark</code>, <code>auto</code> (light or dark, as the system of the user),
+  <code>tinted</code> (background in the color of the intent), <code>accent</code> (a stripe of that color),
+  <code>brand</code> (filled blue). Your own: <code>.toast[data-theme="mine"] { --toast-background: ... }</code>.
+  <code>colors</code> sets single colors over any theme ("own colors"). Both are settings like the others: per
+  toast, per toaster / provider (this example: its own, bottom-right), or <code>defaults.theme</code> for all.
+</p>`,
       },
       {
         name: "toaster",
@@ -822,6 +858,7 @@ export const demos: Demo[] = [
       {
         name: "menubar",
         title: "Menu bar: dropdowns down, submenus sideways",
+        knobs: [{ name: "side", label: "submenus", values: ["right", "left"] }],
         compat: ["popover", "interestforButton", "has"],
         height: 340,
         text: `
@@ -832,7 +869,9 @@ export const demos: Demo[] = [
   another one closes it (auto popovers which are not nested). <strong>Sideways</strong>: rows with
   <code>&lt;li popovertarget data-popover-hover&gt;</code> hold the next level inside of them
   (<code>class="right-top"</code>, any depth), opened on press or hover by popover.js. The last item opens to the left
-  (<code>bottom-right</code> + <code>left-top</code>), and any level flips by itself when there is no room.
+  (<code>bottom-right</code> + <code>left-top</code>), and any level flips by itself when there is no room. The
+  radios above switch the other submenus between <code>right-top</code> and <code>left-top</code>: the arrows of
+  their rows follow (<code>:has(&gt; .left-top)</code> in menu.css).
 </p>`,
       },
     ],

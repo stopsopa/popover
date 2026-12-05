@@ -4,8 +4,7 @@
  *
  *   skills/popover-api/   the skill: SKILL.md, popover.css, popover.js, toast.js, toast.css (+ .ts, .d.ts)
  *   demo/vanilla/    raw html pages, their example fragments (.htm) and transpiled .js
- *   demo/*.js|css    registry of the demos and helpers shared by the vanilla pages
- *   demo/drag/       drag.js
+ *   demo/*.js|css    registry of the demos and helpers shared by the vanilla pages (drag.js too)
  *   queryparams/     url state library (https://github.com/stopsopa/queryParams), its .js files
  *   demo/tabs/       vanilla-tabs (https://github.com/stopsopa/tabs)
  *   gcp-css.css      look of the frame of the pages (navigation, texts)
@@ -36,5 +35,4 @@ copy("gcp-css.css");
 copy("queryparams", web);
 copy("demo/tabs", web);
 copy("demo/vanilla", web);
-copy("demo/drag", web);
 copy("demo", web, false);

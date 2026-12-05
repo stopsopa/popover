@@ -507,9 +507,11 @@ export const patterns: Pattern[] = [
       "flyout menu",
       "multi-level menu",
       "menubar menu",
+      "navigation bar dropdown",
+      "mega menu",
     ],
     text: "Menu items opening further menus on the side.",
-    how: `${to("menu/nested", "auto popovers nested in the DOM")}, opened on press and hover; ${to("menu/menu", "any depth with popover.js")}.`,
+    how: `${to("menu/nested", "auto popovers nested in the DOM")}, opened on press and hover; ${to("menu/menu", "any depth with popover.js")}; ${to("menu/menubar", "opening to the right or to the left, arrows on that side")}.`,
   },
   {
     name: "Hamburger menu",
@@ -532,7 +534,7 @@ export const patterns: Pattern[] = [
     name: "Toast",
     aka: ["snackbar", "notification", "flash message", "growl", "notice"],
     text: "A short message about the result of an action, in a corner, closes by itself.",
-    how: `${to("toast/basic", "show({ message, intent })")}, ${to("toast/content", "your own buttons and actions")}, ${to("toast/instance", "update() and dismiss()")} for long tasks, ${to("toast/placement", "position and timeout")}, ${to("toast/toaster", "defaults of a toaster / provider")}.`,
+    how: `${to("toast/basic", "show({ message, intent })")}, ${to("toast/content", "your own buttons and actions")}, ${to("toast/instance", "update() and dismiss()")} for long tasks, ${to("toast/placement", "position and timeout")}, ${to("toast/toaster", "defaults of a toaster / provider")}, ${to("toast/theme", "themes and colors")}.`,
   },
   {
     name: "Modal dialog",
@@ -653,6 +655,12 @@ export const useCases: UseCase[] = [
     solution: `${to("declarative/positioned", "popover + popovertarget + popover.css", true)} with class bottom-left. Close it when a link inside is clicked: see the script in ${to("menu/nested", "nested popovers", true)}. One menu for all rows: open it with ${to("methods/source", "showPopover({ source })", true)} from the pressed button.`,
   },
   {
+    title: "Main menu bar of a site",
+    situation:
+      "A horizontal navigation above the hero section: Products, Solutions, Docs open dropdowns, their rows open further levels on the side.",
+    solution: `${to("menu/menubar", "menu bar", true)}: each top item is a button with popovertarget + interestfor (press, hover, focus) followed by its dropdown (class bottom-left); rows of the dropdown are &lt;li popovertarget data-popover-hover&gt; with the next level inside (right-top or left-top, any depth). The last item opens to the left: bottom-right + left-top.`,
+  },
+  {
     title: "Site navigation with submenus",
     situation: "A ☰ menu on mobile, with sections that open further levels.",
     solution: `${to("menu/menu", "burger menu, any depth", true)}: every level is an auto popover inside of its row, rows are &lt;li popovertarget&gt; (popover.js). Two levels with only buttons, no library: ${to("menu/nested", "nested popovers", true)}.`,
@@ -661,7 +669,7 @@ export const useCases: UseCase[] = [
     title: "Feedback after saving",
     situation:
       '"Saved", "Upload failed" in a corner of the screen, gone after a few seconds, above dialogs and menus.',
-    solution: `${to("toast/basic", "show({ message, intent })", true)}; in React ${to("toast/basic", "ToasterContextProvider once in main.tsx and useToaster()", true)}. With an Undo button: ${to("toast/content", "action", true)}. A message which waits for the end of a task: ${to("toast/instance", "timeout: 0, update() and dismiss()", true)}. Corner and duration of one toast: ${to("toast/placement", "position, timeout", true)}; for the whole app: ${to("toast/toaster", "props of the provider / attributes of <popover-toaster>", true)}.`,
+    solution: `${to("toast/basic", "show({ message, intent })", true)}; in React ${to("toast/basic", "ToasterContextProvider once in main.tsx and useToaster()", true)}. With an Undo button: ${to("toast/content", "action", true)}. A message which waits for the end of a task: ${to("toast/instance", "timeout: 0, update() and dismiss()", true)}. Corner and duration of one toast: ${to("toast/placement", "position, timeout", true)}; for the whole app: ${to("toast/toaster", "props of the provider / attributes of <popover-toaster>", true)}. Light by default; dark, auto, tinted, accent, brand or your own colors: ${to("toast/theme", "theme, colors", true)}.`,
   },
   {
     title: "A notification the user can act on",

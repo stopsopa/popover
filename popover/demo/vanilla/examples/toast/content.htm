@@ -10,7 +10,8 @@
 <script type="module">
   import { show } from "../../skills/popover-api/toast.js";
 
-  const log = (text) => document.getElementById("toa-content-log").prepend(`${text}\n`);
+  const log = (text) =>
+    document.getElementById("toa-content-log").prepend(`${text}\n`);
 
   // message: text, never interpreted as HTML (safe for input of the user)
   document.getElementById("toa-text").addEventListener("click", () => {
@@ -19,7 +20,10 @@
 
   // html: markup
   document.getElementById("toa-html").addEventListener("click", () => {
-    show({ html: 'Saved to <b>reports/2026.pdf</b>, <a href="#content">open</a>', intent: "success" });
+    show({
+      html: 'Saved to <b>reports/2026.pdf</b>, <a href="#content">open</a>',
+      intent: "success",
+    });
   });
 
   // message: any DOM node, listeners included
@@ -30,7 +34,11 @@
     const toast = show({ message: node, intent: "warning", timeout: 0 });
     extend.addEventListener("click", () => {
       log("Extend clicked");
-      toast.update({ message: "Session extended", intent: "success", timeout: 3000 });
+      toast.update({
+        message: "Session extended",
+        intent: "success",
+        timeout: 3000,
+      });
     });
     signOut.addEventListener("click", () => {
       log("Sign out clicked");

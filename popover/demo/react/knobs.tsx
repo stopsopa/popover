@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components -- the context and its hook belong together */
 /**
  * Values of the knobs of an example (radios above it, ../knobs.ts) for its component. In an example:
  *

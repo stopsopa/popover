@@ -1,0 +1,28 @@
+<!-- once per page: toast.css + toast.js from the popover-api skill, copied to ./popover-api/ -->
+<link rel="stylesheet" href="./popover-api/toast.css" />
+
+<!-- the toaster the module functions use, with the theme of all its toasts:
+     light (default), dark, auto (as the system), tinted, accent, brand, or your own -->
+<popover-toaster default theme="dark"></popover-toaster>
+
+<style>
+  /* your own theme: theme="mine" */
+  .toast[data-theme="mine"] {
+    --toast-background: #fff8e1;
+    --toast-color: #5d4037;
+    --toast-action: #e65100;
+  }
+</style>
+
+<script type="module">
+  import { show, defaults } from "./popover-api/toast.js";
+
+  // every toaster of the page, below its own attribute: defaults.theme = "auto";
+
+  show({ message: "Saved", intent: "success" });
+  show({ message: "One toast in its own look", theme: "mine" }); // per toast
+  show({
+    message: "Single colors over the theme",
+    colors: { background: "#fff", action: "#e37400" },
+  });
+</script>

@@ -13,14 +13,15 @@
     <button popovertarget="men-products" popovertargetaction="show" interestfor="men-products">Products</button>
     <ul id="men-products" class="menu bottom-left" popover data-popover>
       <li><a href="#men-compute">Compute</a></li>
-      <!-- sideways: a row with a submenu inside of it, press or hover (popover.js) -->
+      <!-- sideways: a row with a submenu inside of it, press or hover (popover.js).
+           right-top / left-top: the side of the submenu and of the arrow of its row (demo/menu.css) -->
       <li popovertarget="men-storage" data-popover-hover tabindex="0">
         Storage
-        <ul id="men-storage" class="menu right-top" popover data-popover>
+        <ul id="men-storage" class="menu {{side}}-top" popover data-popover>
           <li><a href="#men-buckets">Buckets</a></li>
           <li popovertarget="men-disks" data-popover-hover tabindex="0">
             Disks
-            <ul id="men-disks" class="menu right-top" popover data-popover>
+            <ul id="men-disks" class="menu {{side}}-top" popover data-popover>
               <li><a href="#men-ssd">SSD</a></li>
               <li><a href="#men-hdd">HDD</a></li>
             </ul>
@@ -34,7 +35,7 @@
     <ul id="men-solutions" class="menu bottom-left" popover data-popover>
       <li popovertarget="men-by-industry" data-popover-hover tabindex="0">
         By industry
-        <ul id="men-by-industry" class="menu right-top" popover data-popover>
+        <ul id="men-by-industry" class="menu {{side}}-top" popover data-popover>
           <li><a href="#men-retail">Retail</a></li>
           <li><a href="#men-health">Healthcare</a></li>
         </ul>

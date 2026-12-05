@@ -387,7 +387,7 @@ for (const [i, example] of demo.examples.entries()) {
     bindEditor(useCode, codeStore, "useHtml", () => useHtml, {
       live: false,
       cue: `not run here: the minimal version for your page. Copy the files it loads from the
-        <a href="${github}/tree/main/skills/popover" target="_blank">popover skill</a> to ./popover/`,
+        <a href="${github}/tree/main/popover/skills/popover" target="_blank">popover skill</a> to ./popover/`,
     });
   }
 }

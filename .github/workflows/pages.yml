@@ -41,7 +41,7 @@ jobs:
       - name: install
         run: npm ci
 
-      # skills/popover/*.js and *.d.ts are committed (the skill is installed straight from the repository):
+      # popover/skills/popover/*.js and *.d.ts are committed (the skill is installed straight from the repository):
       # fail when somebody changed a .ts file of the skill and did not commit what it generates
       - name: committed files of the skill are up to date (.js, .d.ts)
         run: npm run transpile:check

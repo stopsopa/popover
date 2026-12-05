@@ -87,8 +87,8 @@ cat <<EEE
     xx prod       http://localhost:${PROD_PORT}${PAGES_BASE_PATH}          static files from popover/dist/, like GitHub Pages
     xx type  tsc -b
 
-  the skill:      skills/popover/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
-                  the demos load the files from there (popover/skills -> ../skills)
+  the skill:      popover/skills/popover/  SKILL.md + popover.css popover.ts toast.ts toast.css (+ generated .js .d.ts)
+                  the demos load the files from there
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
 EEE

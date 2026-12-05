@@ -32,7 +32,7 @@ Nothing is uploaded to it. The source of truth is always the [GitHub repo](https
 
 A skill is just a folder with a `SKILL.md` file (plus optional extra files). The format is an open standard: [agentskills.io](https://agentskills.io/specification).
 
-In this repo ([SKILL.md](https://github.com/stopsopa/popover/blob/main/skills/popover/SKILL.md), [popover.css](https://github.com/stopsopa/popover/blob/main/skills/popover/popover.css)):
+In this repo ([SKILL.md](https://github.com/stopsopa/popover/blob/main/popover/skills/popover/SKILL.md), [popover.css](https://github.com/stopsopa/popover/blob/main/popover/skills/popover/popover.css)):
 
 ```
 skills/

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import react from "@vitejs/plugin-react";
-import { defineConfig, searchForWorkspaceRoot } from "vite";
+import { defineConfig } from "vite";
 
 /**
  * Vite builds: the homepage and the React demos (multi page - every demo is a real html file).
@@ -18,16 +18,9 @@ const reactPages = fs
 export default defineConfig({
   base: "./",
   plugins: [react()],
-  // ../skills/popover/*.tsx lives outside of this directory, so outside of its node_modules: take React from here
-  resolve: { dedupe: ["react", "react-dom"] },
   server: {
     port: Number(process.env.DEV_PORT || 5183),
     strictPort: true,
-    fs: {
-      // skills/ is a symlink to ../skills (the directory of the skill, outside of this project):
-      // the files are served from their real place
-      allow: [searchForWorkspaceRoot(process.cwd()), "../skills"],
-    },
   },
   optimizeDeps: {
     entries: reactPages,

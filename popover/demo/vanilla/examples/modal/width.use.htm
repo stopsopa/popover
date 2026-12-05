@@ -1,0 +1,15 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="my-modal">Open the modal</button>
+
+<!-- width: 320px, 90%, 60rem ... Default 500px. Never wider than the window minus --modal-margin (24px) -->
+<popover-modal id="my-modal" header="Wide" width="90%">Content</popover-modal>
+
+<style>
+  /* the default width of every modal of the page (the attribute wins) */
+  popover-modal {
+    --modal-width: 640px;
+    --modal-margin: 16px;
+  }
+</style>

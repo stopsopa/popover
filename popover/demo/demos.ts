@@ -908,4 +908,174 @@ export const demos: Demo[] = [
       },
     ],
   },
+  {
+    slug: "modal",
+    title: "Modal",
+    summary:
+      "A <popover-modal> web component and its React <Modal>: backdrop, Esc, scrolling content, width, animations, any buttons.",
+    intro: `
+<p>
+  A separate little project, one file:
+  <a href="${github}/blob/main/popover/skills/popover/modal.ts" target="_blank">modal.js</a>, the
+  <code>&lt;popover-modal&gt;</code> web component, and for React
+  <a href="${github}/blob/main/popover/skills/popover/PopoverModal.tsx" target="_blank">PopoverModal.tsx</a>, a
+  thin wrapper which renders that element. Both have the same features under the same names: an attribute here is
+  a prop there.
+</p>
+<p>
+  The element is a <code>popover="manual"</code>: the top layer puts it above the page with no z-index, and
+  "manual" means the browser never closes it by itself. A <code>popovertarget</code> button opens and closes it
+  with no JavaScript. Its look lives in its shadow DOM: no stylesheet to load, the css of the page does not get in
+  and the css of the modal does not get out.
+</p>
+<table class="compare">
+  <thead><tr><th>attribute of &lt;popover-modal&gt;</th><th>prop of &lt;Modal&gt;</th><th>what</th></tr></thead>
+  <tbody>
+    <tr><td><code>open</code></td><td><code>open</code></td><td>shown or not</td></tr>
+    <tr><td><code>header="text"</code>, <code>slot="header"</code></td><td><code>header</code></td><td>title: text or markup. None: no header bar</td></tr>
+    <tr><td><code>slot="footer"</code></td><td><code>footer</code></td><td>any buttons, text. None: no footer bar</td></tr>
+    <tr><td><code>width="500px"</code></td><td><code>width</code></td><td>any css length</td></tr>
+    <tr><td><code>backdrop="false"</code></td><td><code>backdrop={false}</code></td><td>no dimmed and blurred layer: the page stays usable</td></tr>
+    <tr><td><code>light-dismiss</code></td><td><code>lightDismiss</code></td><td>a click on the backdrop closes it (default: it does not)</td></tr>
+    <tr><td><code>close-button="false"</code></td><td><code>closeButton={false}</code></td><td>no × in the header</td></tr>
+    <tr><td><code>animation="scale"</code></td><td><code>animation</code></td><td>none (default), scale, fade, slide-up, slide-down</td></tr>
+    <tr><td><code>buttons="right"</code></td><td><code>buttons</code></td><td>footer: right, left, center, between</td></tr>
+    <tr><td>event <code>close</code></td><td><code>onClose(reason)</code></td><td>Esc, ×, backdrop asked to close it</td></tr>
+    <tr><td>event <code>toggle</code></td><td><code>onToggle(open)</code></td><td>it opened / closed</td></tr>
+  </tbody>
+</table>`,
+    examples: [
+      {
+        name: "basic",
+        title: "Open, close, Esc",
+        compat: ["popover"],
+        text: `
+<p>
+  Native JS: no script of your own, the modal is a popover, so a <code>popovertarget</code> button opens it and a
+  <code>popovertargetaction="hide"</code> button closes it. React: <code>open</code> + <code>onClose</code>.
+  Esc and × close it, a click on the dimmed page does not. With the keyboard: focus moves into the modal, Tab
+  stays in it, and focus returns to the button when it closes.
+</p>`,
+      },
+      {
+        name: "backdrop",
+        title: "Backdrop: blocking or not, click to dismiss",
+        knobs: [
+          { name: "backdrop", values: [true, false] },
+          {
+            name: "dismiss",
+            label: "light-dismiss (a click on the backdrop closes)",
+            values: [false, true],
+          },
+        ],
+        text: `
+<p>
+  By default the backdrop dims and blurs the page and blocks it: nothing behind can be clicked, and a click on it
+  does not close the modal. <code>light-dismiss</code> makes that click close it. <code>backdrop="false"</code>
+  removes the layer: the page stays usable, try the same button again while the modal is open. The radios write
+  the values into the code.
+</p>`,
+      },
+      {
+        name: "width",
+        title: "Width: one attribute",
+        knobs: [{ name: "width", values: ["500px", "320px", "90%", "60rem"] }],
+        text: `
+<p>
+  Any css length, <code>500px</code> when not given. Percents are of the window. The modal is never wider than
+  the window: a margin (<code>--modal-margin</code>, 24px) is kept on every side, see <code>60rem</code> in a
+  narrow window.
+</p>`,
+      },
+      {
+        name: "scroll",
+        title: "More content than the window: it scrolls",
+        text: `
+<p>
+  The modal grows with its content until it reaches the height of the window (minus the margin). From there the
+  content scrolls, the header and the footer stay in place. The page behind does not scroll with the wheel over
+  the backdrop.
+</p>`,
+      },
+      {
+        name: "animation",
+        title: "Animations",
+        compat: ["startingStyle", "allowDiscrete", "overlay"],
+        knobs: [
+          {
+            name: "animation",
+            values: ["none", "scale", "fade", "slide-up", "slide-down"],
+          },
+        ],
+        text: `
+<p>
+  None by default: the modal appears and disappears at once. The <code>animation</code> attribute turns on an
+  entry and exit (the backdrop fades with it), the same technique as in
+  <a href="./styling.html?t=3">Animated entry and exit</a>: <code>@starting-style</code> and a transition of
+  <code>display</code> and <code>overlay</code>. Speed: <code>--modal-duration</code> (0.25s). Users who ask
+  their system for reduced motion get the fade only.
+</p>`,
+      },
+      {
+        name: "buttons",
+        title: "Any buttons, on the left or on the right",
+        knobs: [
+          { name: "buttons", values: ["right", "left", "center", "between"] },
+        ],
+        text: `
+<p>
+  The footer takes anything: your buttons with your classes and handlers, text, links. A button closes the modal
+  only when you say so ("Back" does not). <code>buttons</code> says where they go; <code>between</code> pushes
+  the first element to the left and the last to the right, so group the buttons in one element.
+</p>`,
+      },
+      {
+        name: "header",
+        title: "Header: text, markup, long titles, no ×",
+        knobs: [
+          { name: "close", label: "close-button", values: [true, false] },
+        ],
+        text: `
+<p>
+  Text: the <code>header</code> attribute. Markup: an element with <code>slot="header"</code> (React: any node in
+  the <code>header</code> prop). A long title wraps and the × keeps its place on the right.
+  <code>close-button="false"</code> removes the ×: Esc and your buttons still close the modal. No header at all:
+  no bar.
+</p>`,
+      },
+      {
+        name: "events",
+        title: "From code: show(), close(), events",
+        text: `
+<p>
+  Esc, × and the backdrop do not close the modal directly, they ask: a cancelable <code>close</code> event with
+  <code>detail.reason</code> (React: <code>onClose(reason)</code>, the modal stays open until
+  <code>open</code> is false). Refuse it while there are unsaved changes. <code>close()</code> does not ask.
+  <code>toggle</code> (<code>onToggle</code>) fires after every change.
+</p>`,
+      },
+      {
+        name: "styling",
+        title: "Look: custom properties and parts, nothing leaks",
+        text: `
+<p>
+  The inside of the modal is a shadow DOM: the first rule below, which would paint every <code>div</code> and
+  <code>button</code> red, reaches only what you put into the modal, never its own structure, and no rule of
+  the modal reaches the page. The look is changed through the doors left open: <code>--modal-*</code> custom
+  properties and <code>::part()</code>. Your content is styled by your css, as always.
+</p>`,
+      },
+      {
+        name: "stack",
+        title: "Modal over a modal, popovers inside",
+        compat: ["popover", "anchor"],
+        text: `
+<p>
+  Each modal opened later is above the previous one (top layer, no z-index) and Esc closes only the last one.
+  Popovers inside of a modal work as everywhere: the dropdown is positioned by popover.css and is not cut by the
+  scrolling content, and Esc closes it before the modal.
+</p>`,
+      },
+    ],
+  },
 ];

@@ -1,0 +1,24 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="my-modal">Open the modal</button>
+
+<!-- buttons: right (default), left, center, between -->
+<popover-modal id="my-modal" header="Save changes?" buttons="between">
+  Content
+
+  <!-- anything with slot="footer": your buttons, your classes, text, links -->
+  <a slot="footer" href="/help">Help</a>
+  <span slot="footer">
+    <button popovertarget="my-modal" popovertargetaction="hide">Cancel</button>
+    <button id="save" class="primary">Save</button>
+  </span>
+</popover-modal>
+
+<script type="module">
+  // a button closes the modal only when you tell it to: popovertargetaction="hide", or close()
+  document.getElementById("save").addEventListener("click", async () => {
+    // await save();
+    document.getElementById("my-modal").close();
+  });
+</script>

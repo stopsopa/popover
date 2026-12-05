@@ -1,6 +1,6 @@
 ---
 name: popover
-description: Use whenever an element has to appear next to, over or above other content - tooltip, popover, dropdown, (nested) menu, menu bar, burger menu, hover card, context menu, toast / notification, anything "floating". Builds it with the native Popover API and CSS anchor positioning (popover.css of this skill), declarative first, no positioning library, no z-index.
+description: Use whenever an element has to appear next to, over or above other content - tooltip, popover, dropdown, (nested) menu, menu bar, burger menu, hover card, context menu, toast / notification, modal dialog, anything "floating". Builds it with the native Popover API and CSS anchor positioning (popover.css of this skill), declarative first, no positioning library, no z-index.
 license: GPL-2.0-only
 metadata:
   author: stopsopa
@@ -33,6 +33,8 @@ All next to this file. Copy into the project only what the use case needs, load 
 | [popover.js](popover.js)                                 | invokers which are not `<button>` / `<a href>`: [popover-js]. Nothing to call         |
 | [toast.js](toast.js) + [toast.css](toast.css)            | toasts: [toast]                                                                       |
 | [ToasterContextProvider.tsx](ToasterContextProvider.tsx) | toasts in React (imports toast.js)                                                    |
+| [modal.js](modal.js)                                     | modal dialog: [modal]. A `<popover-modal>` web component, no stylesheet               |
+| [PopoverModal.tsx](PopoverModal.tsx)                     | modal in React: `<Modal>` (imports modal.js)                                          |
 | [popover-react.d.ts](popover-react.d.ts)                 | React + TypeScript: types of `interestfor`, `popoverTarget` on any element. Copy only |
 
 `.js` / `.d.ts` are generated from the `.ts` next to them (ES modules). No build step: copy `.js`.
@@ -54,7 +56,9 @@ TypeScript + bundler: copy `.ts`. Ask the user where the files should live when 
 | look: backdrop, open state, animation                  | [styling]                             | -                      |
 | anchor is not the invoker, or no popover at all        | [raw-anchor]                          | popover.css or none    |
 | toast / notification                                   | [toast]                               | toast.js, toast.css    |
-| true modal (focus trapped, page inert)                 | `<dialog>.showModal()`, not a popover | -                      |
+| modal dialog, confirm, form in a window                | [modal]                               | modal.js               |
+| panel which floats over a usable page                  | [modal] (`backdrop="false"`)          | modal.js               |
+| page must be inert for assistive technology            | `<dialog>.showModal()`, not a popover | -                      |
 | React                                                  | [react]                               |                        |
 
 ## [base] A popover opened by a button
@@ -331,6 +335,91 @@ import {
 
 const { show, dismiss, clear, getToasts } = useToaster();
 ```
+
+## [modal] Modal dialog
+
+```html
+<script type="module" src="modal.js"></script>
+<style>
+  /* until modal.js is loaded: keep the content out of the page */
+  popover-modal:not(:defined) {
+    display: none;
+  }
+</style>
+
+<button popovertarget="confirm">Delete</button>
+
+<popover-modal id="confirm" header="Delete the file?" width="400px">
+  <p>This can not be undone.</p>
+  <button slot="footer" popovertarget="confirm" popovertargetaction="hide">
+    Cancel
+  </button>
+  <button slot="footer" id="yes">Delete</button>
+</popover-modal>
+```
+
+The element is a `popover="manual"` (it sets that itself), so `popovertarget` buttons open and close it with no
+JavaScript, and it is above everything with no z-index. No stylesheet: its look (the dialog of the Google Cloud
+console) is in its shadow DOM, nothing leaks in or out. Put it anywhere in the page, not inside of a hidden
+element.
+
+| Attribute              | Default   | What                                                                                  |
+| ---------------------- | --------- | ------------------------------------------------------------------------------------- |
+| `open`                 | -         | shown. Also `.open`, `show()`, `close()`, `toggle()`                                  |
+| `header="text"`        | no header | title. Markup: `<span slot="header">`                                                 |
+| `width="500px"`        | `500px`   | any css length (`90%`, `60rem`). Never wider than the window minus `--modal-margin`   |
+| `backdrop="false"`     | on        | off: no dimmed + blurred layer, the page behind stays usable                          |
+| `light-dismiss`        | off       | a click on the backdrop closes the modal                                              |
+| `close-button="false"` | on        | off: no × in the header                                                               |
+| `animation`            | `none`    | `scale`, `fade`, `slide-up`, `slide-down`. Speed: `--modal-duration`                  |
+| `buttons`              | `right`   | footer: `left`, `center`, `between` (first element left, last right: group the rest)  |
+
+- Flags: present or `"true"` = on, `"false"` = off.
+- Slots: `slot="header"`, `slot="footer"` (any buttons, text), everything else is the content. Content taller than
+  the window scrolls, header and footer stay.
+- Esc (only the modal opened last), × and the backdrop ask before closing: a cancelable `close` event,
+  `event.detail.reason` = `escape` | `close-button` | `backdrop`. `event.preventDefault()` keeps it open
+  (unsaved changes). `close()` and `popovertargetaction="hide"` do not ask. After any change: the native
+  `toggle` event.
+- Keyboard, with the backdrop: focus moves in (`autofocus` on an element inside, or the dialog), Tab stays inside,
+  focus returns when it closes.
+- Look: `--modal-background`, `--modal-color`, `--modal-title-color`, `--modal-font`, `--modal-title-font`,
+  `--modal-border`, `--modal-radius`, `--modal-shadow`, `--modal-padding`, `--modal-width`, `--modal-margin`,
+  `--modal-backdrop`, `--modal-blur`, `--modal-duration` on the element or any parent, and
+  `popover-modal::part(dialog | header | close | body | footer | backdrop)`.
+- Buttons are the project's own. With gcp-css: `class="gcp-css"` on the modal, `class="secondary"` on a button
+  for the text-only buttons of the Google Cloud console.
+- A second modal over the first: a sibling element, not nested. Popovers ([base], [hover]) work inside.
+- The page behind is blocked for the pointer and Tab, but not inert for assistive technology: when that is
+  required use `<dialog>.showModal()`.
+
+React: [PopoverModal.tsx](PopoverModal.tsx) renders the same element, each attribute is a prop.
+
+```tsx
+import { Modal } from "./PopoverModal.tsx"; // + modal.js next to it
+
+const [open, setOpen] = useState(false);
+
+<Modal
+  open={open}
+  onClose={(reason) => setOpen(false)} // Esc, ×, backdrop asked. Not setting it = stays open
+  header="Delete the file?" // text or any node
+  footer={<button onClick={() => setOpen(false)}>Cancel</button>} // any node
+  width="400px"
+  backdrop={true}
+  lightDismiss={false}
+  closeButton={true}
+  animation="scale"
+  buttons="right"
+  onToggle={(open) => {}}
+>
+  <p>This can not be undone.</p>
+</Modal>;
+```
+
+It stays mounted while closed (state of the content is kept, the exit can animate) and needs no portal. Without
+the `open` prop it keeps its own state: `<Modal id="x">` + `<button popoverTarget="x">`, or a `ref`
+(`ref.current.show()`).
 
 ## [react]
 

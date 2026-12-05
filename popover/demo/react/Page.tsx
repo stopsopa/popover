@@ -166,12 +166,12 @@ function ExampleBody({
             <div className="knob" key={knob.name}>
               <span className="knob-label">{knob.label ?? knob.name}</span>
               {knob.values.map((value) => (
-                <div className="radio-wrapper" key={value}>
+                <div className="radio-wrapper" key={String(value)}>
                   <input
                     type="radio"
                     name={`knob-${number}-${knob.name}`}
                     id={knobId(number, knob.name, value)}
-                    value={value}
+                    value={String(value)}
                     checked={values[knob.name] === value}
                     onChange={() => {
                       // edits of the code were made for other values: dropped
@@ -183,7 +183,7 @@ function ExampleBody({
                     }}
                   />
                   <label htmlFor={knobId(number, knob.name, value)}>
-                    {value}
+                    {String(value)}
                   </label>
                 </div>
               ))}

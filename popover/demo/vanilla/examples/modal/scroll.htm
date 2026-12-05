@@ -1,0 +1,31 @@
+<button popovertarget="mod-scroll">Open the modal</button>
+
+<popover-modal class="gcp-css" id="mod-scroll" header="Terms of service" width="460px">
+  <div id="mod-scroll-text"></div>
+
+  <span slot="footer" id="mod-scroll-count"></span>
+  <button slot="footer" class="secondary" id="mod-scroll-add">Add 3 paragraphs</button>
+  <button slot="footer" class="secondary" popovertarget="mod-scroll" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>
+
+<script type="module">
+  import "../../skills/popover/modal.js";
+
+  const text = document.getElementById("mod-scroll-text");
+  const count = document.getElementById("mod-scroll-count");
+
+  // more content than the window is high: the content scrolls, header and footer stay
+  function add(n) {
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("p");
+      p.textContent = `Paragraph ${text.children.length + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`;
+      text.append(p);
+    }
+    count.textContent = `${text.children.length} paragraphs`;
+  }
+
+  add(2);
+  document.getElementById("mod-scroll-add").addEventListener("click", () => add(3));
+</script>

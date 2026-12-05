@@ -6,7 +6,7 @@
  *   {{name}}             html (attributes, text): the value as it is        class="menu {{side}}-top"
  *   knob("name")         JS / TSX: the value as a literal                    show({ position: knob("position") })
  *   ${knob("name")}      in a template literal: the value as it is
- *   ={knob("name")}      JSX attribute: ="value" for text, ={3000} for numbers
+ *   ={knob("name")}      JSX attribute: ="value" for text, ={3000} for numbers, ={true} for booleans
  *   knob<Position>("p")  the type is for TypeScript only, removed as well
  * Lines with useKnobs (the import, const knob = useKnobs()) are removed: React runs the file itself and
  * reads the values with the hook (react/knobs.tsx), the code shown has the values written in.
@@ -18,10 +18,10 @@ export type Knob = {
   /** shown before the radios. Default: the name */
   label?: string;
   /** the first one is the default */
-  values: (string | number)[];
+  values: (string | number | boolean)[];
 };
 
-export type KnobValues = Record<string, string | number>;
+export type KnobValues = Record<string, string | number | boolean>;
 
 /** values from the url (decoded string): unknown / missing ones are the defaults */
 export function knobValues(knobs: Knob[], raw: string): KnobValues {
@@ -55,12 +55,16 @@ export function applyKnobs(source: string, values: KnobValues): string {
     )
     .replace(new RegExp(`=\\{${call}\\}`, "g"), (_, name) => {
       const v = value(name);
-      return typeof v === "number" ? `={${v}}` : `="${v}"`;
+      return typeof v === "string" ? `="${v}"` : `={${v}}`;
     })
     .replace(new RegExp(call, "g"), (_, name) => JSON.stringify(value(name)))
     .replace(/\{\{(\w+)\}\}/g, (_, name) => String(value(name)));
 }
 
 /** the radios (gcp-css), the same markup for both flavours. Ids: knob-<example>-<name>-<value> */
-export const knobId = (example: number, name: string, value: string | number) =>
+export const knobId = (
+  example: number,
+  name: string,
+  value: string | number | boolean,
+) =>
   `knob-${example}-${name}-${String(value).replace(/\W+/g, "_")}`;

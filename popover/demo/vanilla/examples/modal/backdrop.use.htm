@@ -1,0 +1,21 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="blocking">Blocking (default)</button>
+<button popovertarget="dismissible">Click outside closes</button>
+<button popovertarget="panel">No backdrop</button>
+
+<!-- default: backdrop on, a click on it does nothing -->
+<popover-modal id="blocking" header="Blocking">
+  Only Esc, × or a button closes it.
+</popover-modal>
+
+<!-- light-dismiss: a click on the backdrop closes it -->
+<popover-modal id="dismissible" header="Dismissible" light-dismiss>
+  Click outside to close.
+</popover-modal>
+
+<!-- backdrop="false": no layer, the page behind stays usable -->
+<popover-modal id="panel" header="Panel" backdrop="false">
+  The page behind can be clicked.
+</popover-modal>

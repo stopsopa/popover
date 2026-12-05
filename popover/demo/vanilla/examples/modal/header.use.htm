@@ -1,0 +1,22 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/ -->
+<script type="module" src="./popover/modal.js"></script>
+
+<button popovertarget="simple">Text</button>
+<button popovertarget="rich">Markup, no ×</button>
+<button popovertarget="bare">No header</button>
+
+<!-- text -->
+<popover-modal id="simple" header="Settings">Content</popover-modal>
+
+<!-- markup: slot="header". close-button="false": no ×, Esc and your buttons still close it -->
+<popover-modal id="rich" close-button="false">
+  <span slot="header">🛡️ <em>Security</em> check</span>
+  Content
+  <button slot="footer" popovertarget="rich" popovertargetaction="hide">OK</button>
+</popover-modal>
+
+<!-- neither: no header bar -->
+<popover-modal id="bare">
+  Only content
+  <button slot="footer" popovertarget="bare" popovertargetaction="hide">OK</button>
+</popover-modal>

@@ -1,0 +1,14 @@
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<button popovertarget="mod-width">Open the modal</button>
+
+<popover-modal class="gcp-css" id="mod-width" header="Width" width="{{width}}">
+  <p>
+    width="{{width}}": any css length. Percents are of the window. It is
+    never wider than the window minus a margin.
+  </p>
+
+  <button slot="footer" class="secondary" popovertarget="mod-width" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>

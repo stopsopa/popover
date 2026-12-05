@@ -1,0 +1,17 @@
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<button popovertarget="mod-anim">Open the modal</button>
+
+<popover-modal
+  class="gcp-css"
+  id="mod-anim"
+  header="Animation"
+  width="360px"
+  animation="{{animation}}"
+>
+  <p>animation="{{animation}}": the same way in and out.</p>
+
+  <button slot="footer" class="secondary" popovertarget="mod-anim" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>

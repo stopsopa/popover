@@ -1,0 +1,29 @@
+<!-- once per page: modal.js from the popover skill, copied to ./popover/. No stylesheet -->
+<script type="module" src="./popover/modal.js"></script>
+
+<style>
+  /* until modal.js is loaded the browser does not know the element: keep its content out of the page */
+  popover-modal:not(:defined) {
+    display: none;
+  }
+</style>
+
+<button popovertarget="my-modal">Open the modal</button>
+
+<popover-modal id="my-modal" header="Delete the file?">
+  <p>This can not be undone.</p>
+
+  <button slot="footer" popovertarget="my-modal" popovertargetaction="hide">
+    Cancel
+  </button>
+  <button slot="footer" id="delete">Delete</button>
+</popover-modal>
+
+<script type="module">
+  const modal = document.getElementById("my-modal");
+
+  document.getElementById("delete").addEventListener("click", () => {
+    // ... delete, then:
+    modal.close();
+  });
+</script>

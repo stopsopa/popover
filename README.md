@@ -7,7 +7,7 @@ positioning**: no positioning library, no z-index, no JavaScript math. It is two
 
 - **an agent skill** (`popover`): teaches your coding agent to build such elements the native way, with one small
   stylesheet (`popover.css`: `data-popover` + a class like `bottom-left` places an element next to its anchor and
-  flips it when there is no room) and optional helpers (`popover.js`, toasts, React provider);
+  flips it when there is no room) and optional helpers (`popover.js`, toasts, a modal web component, React bindings);
 - **a demo site** of every feature, step by step, each one in plain HTML / JavaScript and in React, with live code
   and a "use it in your project" snippet. Start with [the guide](https://stopsopa.github.io/popover/guide.html):
   common UI patterns (tooltip, dropdown, menu bar, toast ...) and links straight to the solution.

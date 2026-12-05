@@ -1,0 +1,20 @@
+<script type="module" src="../../skills/popover/modal.js"></script>
+
+<!-- toggle: with backdrop="false" this button stays clickable while the modal is open -->
+<button popovertarget="mod-backdrop">Toggle the modal</button>
+
+<popover-modal
+  class="gcp-css"
+  id="mod-backdrop"
+  header="Backdrop"
+  width="360px"
+  backdrop="{{backdrop}}"
+  light-dismiss="{{dismiss}}"
+>
+  <p>backdrop: the page behind is dimmed, blurred and blocked.</p>
+  <p>light-dismiss: a click on the backdrop closes the modal.</p>
+
+  <button slot="footer" class="secondary" popovertarget="mod-backdrop" popovertargetaction="hide">
+    Close
+  </button>
+</popover-modal>

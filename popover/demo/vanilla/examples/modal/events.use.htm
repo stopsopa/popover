@@ -1,0 +1,32 @@
+<popover-modal id="editor" header="Edit profile" light-dismiss>
+  <textarea id="bio"></textarea>
+  <button slot="footer" id="save">Save</button>
+</popover-modal>
+
+<script type="module">
+  // modal.js from the popover skill, copied to ./popover/
+  import "./popover/modal.js";
+
+  const modal = document.getElementById("editor");
+  const bio = document.getElementById("bio");
+  let saved = "";
+
+  modal.show(); // also: modal.close(), modal.toggle(), modal.open = true, the attribute open
+
+  // Esc, × and the backdrop ask first: event.detail.reason = "escape" | "close-button" | "backdrop"
+  modal.addEventListener("close", (event) => {
+    if (bio.value !== saved && !confirm("Discard the changes?")) {
+      event.preventDefault(); // stays open
+    }
+  });
+
+  // after it opened / closed, whatever did it
+  modal.addEventListener("toggle", (event) => {
+    if (event.newState === "open") bio.focus();
+  });
+
+  document.getElementById("save").addEventListener("click", () => {
+    saved = bio.value;
+    modal.close(); // does not ask
+  });
+</script>

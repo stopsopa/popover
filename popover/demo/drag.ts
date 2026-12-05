@@ -24,7 +24,12 @@ export default function drag(
     event.preventDefault(); // no text selection, no emulated mouse events
     const start = { x: event.pageX, y: event.pageY };
     const origin = fetch();
-    const at = (e: PointerEvent) => [origin.x + e.pageX - start.x, origin.y + e.pageY - start.y] as const;
+    const at = (e: PointerEvent) =>
+      // whole pixels: touch and zoomed pages report fractions
+      [
+        Math.round(origin.x + e.pageX - start.x),
+        Math.round(origin.y + e.pageY - start.y),
+      ] as const;
 
     // every move of this pointer comes to the handle, also when the finger / mouse leaves it
     element.setPointerCapture(event.pointerId);

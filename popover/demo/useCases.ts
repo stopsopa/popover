@@ -352,10 +352,10 @@ export const glossary: Group[] = [
       {
         term: "<dialog> + showModal()",
         kind: "HTML element, DOM method",
-        text: "A real modal: the rest of the page is inert (no clicks, no focus). A popover never is.",
+        text: "A real modal: the rest of the page is inert (no clicks, no focus). A popover never is. The <popover-modal> of this project blocks the pointer and Tab with its backdrop, but not assistive technology.",
         mdn: "/HTML/Reference/Elements/dialog",
         caniuse: "dialog",
-        demos: ["styling/backdrop"],
+        demos: ["styling/backdrop", "modal/basic"],
       },
       {
         term: "commandfor / command",
@@ -547,8 +547,8 @@ export const patterns: Pattern[] = [
   {
     name: "Modal dialog",
     aka: ["modal", "lightbox", "overlay dialog", "confirm dialog"],
-    text: "Blocks the page until answered. Not a popover: use &lt;dialog&gt; + showModal().",
-    how: `A popover only looks like one: ${to("styling/backdrop", "::backdrop")} dims the page, but it stays usable.`,
+    text: "A window over the page which blocks it until answered or closed.",
+    how: `${to("modal/basic", "&lt;popover-modal&gt; / &lt;Modal&gt;")}: ${to("modal/backdrop", "blocking backdrop, click outside")}, ${to("modal/width", "width")}, ${to("modal/scroll", "scrolling content")}, ${to("modal/animation", "animations")}, ${to("modal/buttons", "any buttons, left or right")}, ${to("modal/header", "header")}, ${to("modal/events", "methods and events")}, ${to("modal/styling", "look")}, ${to("modal/stack", "modal over a modal")}. A plain popover only looks like one: ${to("styling/backdrop", "::backdrop")} dims the page, but it stays usable.`,
   },
   {
     name: "Non-modal dialog",
@@ -560,7 +560,7 @@ export const patterns: Pattern[] = [
       "drawer (non-modal)",
     ],
     text: "Stays open while the user works with the rest of the page.",
-    how: `${to("declarative/manual", 'popover="manual"')}, closed ${to("declarative/open-only", "only from inside")}.`,
+    how: `${to("declarative/manual", 'popover="manual"')}, closed ${to("declarative/open-only", "only from inside")}. With a header, footer and scrolling content: ${to("modal/backdrop", '&lt;popover-modal backdrop="false"&gt;')}.`,
   },
   {
     name: "Popconfirm",
@@ -692,10 +692,28 @@ export const useCases: UseCase[] = [
     solution: `Put your own markup with buttons into the toast: ${to("toast/content", "message as a DOM node or a React node", true)}, or use ${to("toast/content", "action", true)} for text buttons. Keep it until answered with timeout: 0 and change it in place with ${to("toast/instance", "update()", true)}.`,
   },
   {
+    title: "Confirm before deleting",
+    situation:
+      '"Delete the file?" with Cancel / Delete in the middle of the screen, the page behind blocked until answered.',
+    solution: `${to("modal/basic", "&lt;popover-modal&gt; opened by a popovertarget button; in React &lt;Modal open onClose&gt;", true)}. Buttons of your own in the footer, on the side you want: ${to("modal/buttons", "footer, buttons", true)}. A click outside should cancel: ${to("modal/backdrop", "light-dismiss", true)}. Asked from inside of another modal: ${to("modal/stack", "modal over a modal", true)}.`,
+  },
+  {
+    title: "A form in a modal which must not lose data",
+    situation:
+      "An edit form in a modal: Esc or × with unsaved changes should ask first, Save should close it.",
+    solution: `${to("modal/events", "the close event: reason + preventDefault(); in React onClose(reason)", true)}. Long forms scroll inside, header and buttons stay visible: ${to("modal/scroll", "scrolling content", true)}. Wider or narrower: ${to("modal/width", "width", true)}.`,
+  },
+  {
+    title: "Modals in the look of the application",
+    situation:
+      "Every modal should have the colors, corners and animation of the design system, and the css of the page should not break it.",
+    solution: `${to("modal/styling", "--modal-* custom properties and ::part()", true)}: the structure is in a shadow DOM, nothing leaks in or out. Entry and exit: ${to("modal/animation", "animation", true)}. Title with an icon, no ×: ${to("modal/header", "header", true)}.`,
+  },
+  {
     title: "A panel which stays open",
     situation:
       "Filters or a chat window: open while the user works with the page, closed only by its own button.",
-    solution: `${to("declarative/manual", 'popover="manual"', true)}: no light dismiss, no Esc, others can be open too. Only the inner button closes it: ${to("declarative/open-only", 'popovertargetaction="show"', true)}.`,
+    solution: `${to("declarative/manual", 'popover="manual"', true)}: no light dismiss, no Esc, others can be open too. Only the inner button closes it: ${to("declarative/open-only", 'popovertargetaction="show"', true)}. A ready window with a title, × and scrolling content over a usable page: ${to("modal/backdrop", '&lt;popover-modal backdrop="false"&gt;', true)}.`,
   },
   {
     title: "Only one popover open at a time",
@@ -706,7 +724,7 @@ export const useCases: UseCase[] = [
   {
     title: "Focus the attention on one popover",
     situation: "A first-run hint (coach mark) should dim the rest of the page.",
-    solution: `${to("styling/backdrop", "::backdrop", true)} dims the page. It is not modal: for a real modal use &lt;dialog&gt; (glossary). Point it at any element with ${to("methods/source", "showPopover({ source })", true)}.`,
+    solution: `${to("styling/backdrop", "::backdrop", true)} dims the page. It is not modal: for a modal see ${to("modal/basic", "&lt;popover-modal&gt;")}. Point it at any element with ${to("methods/source", "showPopover({ source })", true)}.`,
   },
   {
     title: "Animated open and close",

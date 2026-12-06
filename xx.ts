@@ -136,8 +136,17 @@ set -e
 export NODE_OPTIONS=""
 cd "${ctx.configDir}/popover"
 
-# the same steps as .github/workflows/pages.yml, in one go:
+# the same steps as .github/workflows/pages.yml, in one go. Where CI only checks (fails when something is
+# out of date), here it is made up to date. The order matters:
 pnpm run transpile       # skills/popover: .js + .d.ts (committed), demo glue .js
+                         # -> first: the .js / .d.ts are originals of the copies linked in the next step
+
+# copies of the skill's files in _skills/ = its originals again (stale ones replaced), = xx hardlink
+(cd "${ctx.configDir}" && node bash/hardlink/hardlink.ts hardlink.md --fix)
+
+# _skills/common.md at the end of every SKILL.md in _skills/, = xx skills
+/bin/bash "${ctx.configDir}/_skills/common.sh"
+
 pnpm run typecheck       # tsc -b
 pnpm run lint            # eslint
 pnpm run build:vite      # homepage + React demos -> dist/
@@ -149,7 +158,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `build entire site to popover/dist/ (transpile, type, lint, vite build, assemble) - what GitHub Actions run`,
+      description: `build entire site to popover/dist/ in order: transpile, relink _skills/ copies (--fix), common.md into _skills/ SKILL.md, type, lint, vite build, assemble - what GitHub Actions run`,
     },
     [`prod`]: {
       command: `

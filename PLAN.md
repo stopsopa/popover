@@ -109,15 +109,17 @@ repository, it has to work without a build; CI fails when they are stale). `.js`
 
 ```sh
 xx dev      # http://localhost:5183/  vite + transpile watch
-xx build    # popover/dist/           = pnpm run build: transpile, typecheck, vite build, assemble
+xx build    # popover/dist/           in order: transpile, xx hardlink, xx skills, typecheck, lint, vite build, assemble
 xx prod     # http://localhost:4184/popover/  static dist/, like GitHub Pages
 xx type     # tsc -b
 xx hardlink # _skills/: make the files of the small skills hardlinks of their originals again
 xx skills   # _skills/: put common.md at the end of every SKILL.md (--check: only verify)
 ```
 
-CI (`pages.yml`): `hardlink.ts hardlink.md` (no `--fix`) -> `transpile:check` -> `transpile` -> `typecheck` -> `lint` -> `build:vite` -> `assemble` ->
-`clean_before_artifact.sh` -> upload `dist/` -> deploy (main only).
+CI (`pages.yml`), the same order, but it only checks what `xx build` makes up to date: `transpile:check` ->
+`hardlink.ts hardlink.md` (no `--aggressive`) -> `_skills/common.sh --check` -> `transpile` -> `typecheck` -> `lint` ->
+`build:vite` -> `assemble` -> `clean_before_artifact.sh` -> upload `dist/` -> deploy (main only). The order: the
+`.js` / `.d.ts` of the skill are originals of the `_skills/` copies, so they are made (checked) first.
 
 ## 5. Structure of the site
 
@@ -245,7 +247,7 @@ the list is `hardlink.md`.
 
 - The files are **the same** as in `popover/skills/popover/` (`.css`, `.js`, `.ts`, `.d.ts`, `.tsx`). Copies
   would drift, so they are hardlinks: `hardlink.md` lists `original -> copy`, `xx hardlink`
-  (`node bash/hardlink/hardlink.ts hardlink.md --fix`) makes them.
+  (`node bash/hardlink/hardlink.ts hardlink.md --aggressive`) makes them.
 - They are **committed** (not gitignored, although the tool can do that): `npx skills add` reads the
   repository, a file which is not in git does not reach the user. Git stores a hardlink as an ordinary file.
 - `SKILL.md` is never linked.
@@ -264,24 +266,25 @@ So the links survive `xx dev` / `pnpm run transpile` for the generated `.js` and
 `.ts`, `.css` or `.tsx` by an agent, and every git operation which touches the file, breaks them without a
 word. `hardlink.ts` refuses a copy with other content on purpose: it never decides which side is right.
 
-**`--fix`** says it: path A wins. The option was added to the tool for this project (2026-12-06), together
+**`--aggressive`** says it: path A wins. The option was added to the tool for this project (2026-12-06), first
+named `--fix`, renamed the same day: it overwrites whatever is in the way, the name should warn about that. Together
 with `--delete` (removes every path B, then a plain run links from scratch):
 
-- with `--fix` a copy "in the way" (other content, broken symlink ...) is replaced atomically and reported as
-  `FIXED: <what was wrong>`. Everything else is validated as before, so nothing is changed when any original is
+- with `--aggressive` a copy "in the way" (other content, broken symlink ...) is replaced atomically and reported as
+  `OVERWRITTEN: <what was wrong>`. Everything else is validated as before, so nothing is changed when any original is
   missing (the copy may be the last place with that content), and a real directory is never removed.
-- **`xx hardlink`** is that one line: `node bash/hardlink/hardlink.ts hardlink.md --fix`. No wrapper script.
-- CI runs the plain `node bash/hardlink/hardlink.ts hardlink.md` (no `--fix`) right after `install`: a committed
+- **`xx hardlink`** is that one line: `node bash/hardlink/hardlink.ts hardlink.md --aggressive`. No wrapper script.
+- CI runs the plain `node bash/hardlink/hardlink.ts hardlink.md` (no `--aggressive`) right after `install`: a committed
   stale copy fails the build. A copy missing from git would be created there silently, not reported.
 
 Where the tool lives: `bash/hardlink/hardlink.ts` here is a **copy**. The source, its bash port
 (`hardlink.sh`, the same options and messages) and the tests for both are in another repository of the owner
 (`SPECIAL_web`, `bash/hardlink/`, linked here as `__linked/SPECIAL_web`; tests:
 `CALL="node $(pwd)/bash/hardlink/hardlink.ts" /bin/bash bash/hardlink/tests/test.sh`, tests 040 to 042 cover
-`--fix` and `--delete`). Change it there, run both suites, then copy the `.ts` here. Never edit the copy.
+`--aggressive` and `--delete`). Change it there, run both suites, then copy the `.ts` here. Never edit the copy.
 
 First version of `hardlink.sh` (same day) did the job itself in bash: parsed `hardlink.md`, compared, removed
-the stale copies, then called the tool. Replaced by `--fix` in the tool: one parser instead of two, atomic
+the stale copies, then called the tool. Replaced by `--aggressive` in the tool: one parser instead of two, atomic
 replacement (a copy is never missing), and every other project using the tool gets it. Then the wrapper
 shrank to that one line and was removed: `xx hardlink` calls the tool. A `--check` mode went with it: the plain
 run of the tool (CI) is that check.
@@ -344,7 +347,7 @@ The "UI components" table has a last column, "skill": links to the two directori
   not check that a copy is missing from git, nor that `common.md` is appended (`xx skills --check` exists, it is
   not in the workflow).
 - The `hardlink` skill installed for the agent (`~/.claude/skills/hardlink/`) still has the tool without
-  `--fix` / `--delete` until it is updated from its source.
+  `--aggressive` / `--delete` until it is updated from its source.
 - Nothing runs `xx hardlink` automatically (not `xx dev`, not `xx build`, no git hook): it is a manual step,
   CI is the safety net.
 - Keeping 34 files in step with the big one is manual. If that becomes a burden: generate them from pieces.

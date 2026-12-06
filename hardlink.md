@@ -1,7 +1,7 @@
 # Hardlinks: files of the split skills
 
 Config of `bash/hardlink/hardlink.ts`. Run it with `xx hardlink`
-(= `NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md --fix`): copies gone stale are replaced with links.
+(= `NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md --aggressive`): copies gone stale are replaced with links.
 Never with `--gitignore`, never list the copies in any `.gitignore`: they have to be committed, `npx skills add`
 installs only what is in the repository.
 

@@ -142,7 +142,7 @@ pnpm run transpile       # skills/popover: .js + .d.ts (committed), demo glue .j
                          # -> first: the .js / .d.ts are originals of the copies linked in the next step
 
 # copies of the skill's files in _skills/ = its originals again (stale ones replaced), = xx hardlink
-(cd "${ctx.configDir}" && node bash/hardlink/hardlink.ts hardlink.md --fix)
+(cd "${ctx.configDir}" && node bash/hardlink/hardlink.ts hardlink.md --aggressive)
 
 # _skills/common.md at the end of every SKILL.md in _skills/, = xx skills
 /bin/bash "${ctx.configDir}/_skills/common.sh"
@@ -158,7 +158,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `build entire site to popover/dist/ in order: transpile, relink _skills/ copies (--fix), common.md into _skills/ SKILL.md, type, lint, vite build, assemble - what GitHub Actions run`,
+      description: `build entire site to popover/dist/ in order: transpile, relink _skills/ copies (--aggressive), common.md into _skills/ SKILL.md, type, lint, vite build, assemble - what GitHub Actions run`,
     },
     [`prod`]: {
       command: `
@@ -215,12 +215,12 @@ cd "${ctx.configDir}"
 # the copies are what every small skill in _skills/ carries next to its SKILL.md (see PLAN.md, section 9).
 # Run it after a clone / pull / checkout, after an original was edited by something which replaces the file
 # (the link breaks, the copy goes stale) and after adding a pair to hardlink.md.
-# --fix: a stale copy is replaced with the link (the original always wins); without it such copy is an error.
+# --aggressive: a stale copy is replaced with the link (the original always wins); without it such copy is an error.
 # node runs the .ts directly: nothing to transpile. Extra arguments go to it (--help lists them)
 # NEVER --gitignore: the copies have to be committed, npx skills add installs only what is in the repository
-node bash/hardlink/hardlink.ts hardlink.md --fix "\${@}"
+node bash/hardlink/hardlink.ts hardlink.md --aggressive "\${@}"
 `,
-      description: `make the files of the small skills (_skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --fix]`,
+      description: `make the files of the small skills (_skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --aggressive]`,
     },
     [`skills`]: {
       command: `

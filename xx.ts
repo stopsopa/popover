@@ -208,6 +208,7 @@ cd "${ctx.configDir}"
 # (the link breaks, the copy goes stale) and after adding a pair to hardlink.md.
 # --fix: a stale copy is replaced with the link (the original always wins); without it such copy is an error.
 # node runs the .ts directly: nothing to transpile. Extra arguments go to it (--help lists them)
+# NEVER --gitignore: the copies have to be committed, npx skills add installs only what is in the repository
 node bash/hardlink/hardlink.ts hardlink.md --fix "\${@}"
 `,
       description: `make the files of the small skills (_skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --fix]`,
@@ -218,10 +219,10 @@ set -e
 cd "${ctx.configDir}"
 
 # puts the current content of _skills/common.md at the end of every SKILL.md in _skills/
-# (replaces the block when it is already there: safe to run again)
-/bin/bash bash/skills/common.sh "\${@}"
+# (the section is found by its header = first line of common.md, replaced from there to the end: safe to run again)
+/bin/bash _skills/common.sh "\${@}"
 `,
-      description: `append _skills/common.md to every SKILL.md in _skills/, or update it there  [bash/skills/common.sh]  (--check: change nothing, fail when out of date)`,
+      description: `append _skills/common.md to every SKILL.md in _skills/, or update it there  [_skills/common.sh]  (--check: change nothing, fail when out of date)`,
     },
     [`server`]: {
       command: `

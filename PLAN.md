@@ -33,11 +33,11 @@ DEV.md                    notes about publishing to skills.sh
 xx.ts                     menu of the commands of the project (xx dev, xx build, xx prod ...)
 bash/proc/respawn.sh      restarts a crashed process with growing delay (used by xx dev)
 bash/hardlink/hardlink.ts keeps pairs of files hardlinked, pairs in hardlink.md. A copy: its source and tests live elsewhere (section 9)
-bash/skills/common.sh     puts _skills/common.md at the end of every SKILL.md of _skills/ (xx skills), section 9
 hardlink.md               original -> copy: which file of the big skill each small skill carries
 skills.sh.json            where the skills CLI looks for skills: popover/skills, _skills
 _skills/                  the big skill split into small ones, one UI component in one technology each (section 9)
   common.md               the few lines every small skill ends with
+  common.sh               puts common.md at the end of every SKILL.md of _skills/, or updates it there (xx skills)
   vanilla/popover-vanilla-<component>/   SKILL.md + hardlinked files, plain HTML / JS
   react/popover-react-<component>/       SKILL.md + hardlinked files, React
 .github/workflows/pages.yml         CI: checks + build + GitHub Pages
@@ -295,10 +295,14 @@ siblings, a file with the same name in two of them is the same file, changes to 
 Kept very short on purpose: it is repeated in every skill, and an agent given three skills reads it three
 times.
 
-`bash/skills/common.sh` (`xx skills`) puts it at the end of every `SKILL.md` found in `_skills/`, between
-`<!-- common.md vvv ... -->` and `<!-- common.md ^^^ -->`. Run again it replaces the block (edit `common.md`,
-run, all 34 are updated) and does not touch a file which is already right. `--check` changes nothing and fails
-when one is out of date. Nothing may be written below the block.
+`_skills/common.sh` (`xx skills`) puts it at the end of every `SKILL.md` found in `_skills/`. The section is
+found by its header, the first line of `common.md` (`## This skill is one of a family`): everything from that
+line to the end of the `SKILL.md` is replaced with the current `common.md`, no header = appended. So edit
+`common.md`, run, all 34 are updated; a file which is already right is not touched. Only the header has to stay
+the same (a changed one would not find the old section: it would be appended below it). `--check` changes
+nothing and fails when one is out of date. Nothing may be written below the section. (Earlier the block sat
+between `<!-- common.md vvv -->` / `<!-- common.md ^^^ -->` comments, with the script in `bash/skills/`:
+dropped, the header is enough and the script belongs next to what it serves.)
 
 ### Discovery by the `skills` CLI
 

@@ -114,8 +114,6 @@ modal.addEventListener("toggle", (event) => {}); // after any change: event.newS
 - The page behind is blocked for the pointer and Tab, but not inert for assistive technology: when that is
   required use `<dialog>.showModal()`.
 
-<!-- common.md vvv appended by bash/skills/common.sh from _skills/common.md: edit it there, nothing below this line -->
-
 ## This skill is one of a family
 
 Split from one big skill, `popover` (https://github.com/stopsopa/popover, demos: https://stopsopa.github.io/popover/guide.html),
@@ -126,5 +124,3 @@ into `popover-<vanilla|react>-<component>`: tooltip, toggletip, popover, hover-c
 - A file of the skill needs a change (a bug, a missing option): patching the copy in the project is fine, but
   tell the user at once what, why, and that it belongs upstream: `popover/skills/popover/` of that repository
   (the `.ts`, never the generated `.js` / `.d.ts`).
-
-<!-- common.md ^^^ -->

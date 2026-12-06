@@ -328,9 +328,39 @@ kbd {
   display: block;
   white-space: nowrap;
 }
-/* UI components: names of the two small skills of a component (links to GitHub) */
-.guide td.skills a {
+/* UI components: names of the two small skills of a component, to copy, + icon linking to GitHub */
+.guide td.skills .skill {
+  display: flex;
+  align-items: center;
+  gap: 2px;
   white-space: nowrap;
+}
+.guide td.skills .skill + .skill {
+  margin-top: 4px;
+}
+.guide td.skills input {
+  box-sizing: content-box;
+  padding: 2px 6px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  background: #f8f9fa;
+  color: #3c4043;
+  font: 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: text;
+}
+.guide td.skills input:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 0;
+  background: #fff;
+}
+/* only the external link icon of gcp-css (a[target=_blank]::after), no text */
+.guide td.skills a {
+  display: inline-flex;
+  padding: 2px;
+  text-decoration: none;
+}
+.guide td.skills a::after {
+  margin-left: 0;
 }
 .guide-flavour {
   --gcp-css-field-gap: 0px;

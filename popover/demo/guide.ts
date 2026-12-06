@@ -29,15 +29,18 @@ function title(target: string) {
   return escape(example ? example.title : demo ? demo.title : target);
 }
 
-/** links to the two small skills of a UI component on GitHub (directories with their SKILL.md) */
+/**
+ * the two small skills of a UI component: the name in a read-only input (to copy it, selected on focus) and an
+ * icon linking to its directory on GitHub (with its SKILL.md)
+ */
 const skills = (skill?: string) =>
   skill
     ? (["vanilla", "react"] as const)
-        .map(
-          (tech) =>
-            `<a href="${github}/tree/main/_skills/${tech}/popover-${tech}-${skill}" target="_blank" data-testid="skill-${tech}-${skill}">popover-${tech}-${skill}</a>`,
-        )
-        .join("<br />")
+        .map((tech) => {
+          const name = `popover-${tech}-${skill}`;
+          return `<div class="skill"><input type="text" readonly value="${name}" size="${name.length}" aria-label="name of the skill" data-testid="skill-name-${tech}-${skill}" /><a href="${github}/tree/main/_skills/${tech}/${name}" target="_blank" title="${name} on GitHub" aria-label="${name} on GitHub" data-testid="skill-${tech}-${skill}"></a></div>`;
+        })
+        .join("")
     : "-";
 
 const tabs = ["Glossary", "UI components", "Use cases"];
@@ -190,6 +193,12 @@ tabsElement.addEventListener("vanilla-tabs:change", (event) => {
   if (parent === tabsElement) {
     store.setParams(index === 1 ? { tab: index } : { tab: index, anim: "" });
   }
+});
+
+// name of a skill: the whole text selected on focus / click, ready to copy
+page.addEventListener("focusin", (event) => {
+  const input = event.target as HTMLElement;
+  if (input.matches("td.skills input")) (input as HTMLInputElement).select();
 });
 
 page.querySelector(".guide-flavour")!.addEventListener("change", (event) => {

@@ -92,7 +92,7 @@ cat <<EEE
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
   small skills:   _skills/<vanilla|react>/popover-<vanilla|react>-<component>/  one UI component each, split from the big one
-    xx hardlink   link their files to the originals in popover/skills/popover/ (pairs: hardlink.md)
+    xx hardlink   link their files to the originals in popover/skills/popover/ again, stale copies replaced (pairs: hardlink.md)
     xx skills     put _skills/common.md at the end of every SKILL.md in _skills/
 
 EEE
@@ -204,11 +204,13 @@ cd "${ctx.configDir}"
 
 # hardlink.md: pairs "original -> copy". The originals are the files of the big skill (popover/skills/popover/),
 # the copies are what every small skill in _skills/ carries next to its SKILL.md (see PLAN.md, section 9).
-# Run it after a clone / pull / checkout (git writes separate files) and after adding a pair to hardlink.md.
-# node runs the .ts directly (native type stripping): nothing to transpile.
-node bash/hardlink/hardlink.ts hardlink.md "\${@}"
+# Run it after a clone / pull / checkout, after an original was edited by something which replaces the file
+# (the link breaks, the copy goes stale) and after adding a pair to hardlink.md.
+# --fix: a stale copy is replaced with the link (the original always wins); without it such copy is an error.
+# node runs the .ts directly: nothing to transpile. Extra arguments go to it (--help lists them)
+node bash/hardlink/hardlink.ts hardlink.md --fix "\${@}"
 `,
-      description: `link the files of the small skills (_skills/) to their originals in popover/skills/popover/, pairs in hardlink.md  [bash/hardlink/hardlink.ts]  (extra arguments go to it, e.g. --unlink)`,
+      description: `make the files of the small skills (_skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --fix]`,
     },
     [`skills`]: {
       command: `

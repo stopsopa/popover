@@ -57,6 +57,13 @@ jobs:
       - name: install
         run: pnpm install --frozen-lockfile
 
+      # _skills/: every small skill carries copies of the files of popover/skills/popover/ (hardlinks locally,
+      # ordinary files in git, pairs in hardlink.md). A copy with other content than its original was
+      # committed stale. The plain run (no --fix) fails on such copy. Fix: xx hardlink and commit
+      - name: copies of the files of the skill in _skills/ are up to date
+        working-directory: .
+        run: NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md
+
       # popover/skills/popover/*.js and *.d.ts are committed (the skill is installed straight from the repository):
       # fail when somebody changed a .ts file of the skill and did not commit what it generates
       - name: committed files of the skill are up to date (.js, .d.ts)

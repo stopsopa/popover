@@ -1,13 +1,15 @@
 # Hardlinks: files of the split skills
 
-Config of `bash/hardlink/hardlink.ts` (run: `xx hardlink`, or
-`NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md` in the root of the repository).
+Config of `bash/hardlink/hardlink.ts`. Run it with `xx hardlink`
+(= `NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md --fix`): copies gone stale are replaced with links.
 
 Every skill in `_skills/` carries its own copy of the files it needs (the `skills` CLI installs only the
 directory of a skill). The originals live in `popover/skills/popover/`. The copies are hardlinks, so they can not drift
-on this machine, and they are committed: git stores them as ordinary files. After a clone, a pull or a checkout
-they are separate files again: run the command to link them back (same content: relinked, different content:
-an error naming the file).
+while the originals are written in place, and they are committed: git stores them as ordinary files. A link
+breaks when the original is replaced with a new file (git, an editor saving through a temporary file, Edit /
+Write of an agent): the copy keeps the old content. Run the command: the original always wins.
+
+(No arrow is written in this text on purpose: a line with one outside of a block is an error for `hardlink.ts`.)
 
 `SKILL.md` files are not linked: each skill has its own. Why and how: `PLAN.md`, section 9.
 

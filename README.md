@@ -36,6 +36,19 @@ npx skills update popover --project   # installed with the first command
 npx skills update popover --global    # installed with --global
 ```
 
+## One component only
+
+The skill above covers everything in one file. The same content is also split into small skills, one UI
+component in one technology each: `popover-<vanilla|react>-<component>` (tooltip, toggletip, popover, hover-card,
+dropdown-menu, nested-menu, hamburger-menu, context-menu, toast, modal-dialog, non-modal-dialog, popconfirm,
+combobox-list, picker, coach-mark, floating-toolbar, badge-anchored-label). They live in [\_skills/](_skills/),
+the [guide](https://stopsopa.github.io/popover/guide.html?t=1) links each one. Point your agent to them by name.
+
+```sh
+npx skills add stopsopa/popover --skill popover-react-tooltip
+npx skills add stopsopa/popover --skill popover-vanilla-modal-dialog
+```
+
 # Examples of prompts
 
 ```

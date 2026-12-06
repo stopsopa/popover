@@ -328,6 +328,10 @@ kbd {
   display: block;
   white-space: nowrap;
 }
+/* UI components: names of the two small skills of a component (links to GitHub) */
+.guide td.skills a {
+  white-space: nowrap;
+}
 .guide-flavour {
   --gcp-css-field-gap: 0px;
   --gcp-css-font-size: 14px;

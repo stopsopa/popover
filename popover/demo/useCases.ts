@@ -460,30 +460,39 @@ export type Pattern = {
   text: string;
   /** html: what builds it here, with links */
   how: string;
+  /**
+   * its own small skills: _skills/vanilla/popover-vanilla-<skill>/ and _skills/react/popover-react-<skill>/
+   * (split from the big one, PLAN.md section 9). None: no such skill
+   */
+  skill?: string;
 };
 
 /** canonical names of UI components and where the pieces of these demos fit */
 export const patterns: Pattern[] = [
   {
     name: "Tooltip",
+    skill: "tooltip",
     aka: ["hint", "infotip", "title tip", "hover text"],
     text: "Short text label of a control, shown on hover and keyboard focus, never interactive content.",
     how: `${to("hover/interestfor", "interestfor")} + ${to("tooltips/hint", 'popover="hint"')} + ${to("positions/minimal", "popover.css")}. One tooltip for many buttons: ${to("tooltips/toolbar", "shared tooltips")}. Dark look, and a tooltip on a button, a link and a span reachable with Tab: ${to("tooltips/gcp-tooltip", "gcp-tooltip")}.`,
   },
   {
     name: "Toggletip",
+    skill: "toggletip",
     aka: ["info button", "help bubble", "click tooltip", '"?" icon'],
     text: "A tooltip opened by a press of a small button, typically help text next to a form field.",
     how: `${to("tooltips/click", "popovertarget on the ? button")}, light dismiss closes it.`,
   },
   {
     name: "Popover",
+    skill: "popover",
     aka: ["popup", "flyout", "callout", "popup panel", "bubble"],
     text: "Non-modal floating panel next to the element which opened it, may contain anything.",
     how: `${to("declarative/positioned", "popover + popovertarget + popover.css")}, a ${to("declarative/close-button", "close button")} inside.`,
   },
   {
     name: "Hover card",
+    skill: "hover-card",
     aka: [
       "preview card",
       "link preview",
@@ -496,6 +505,7 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Dropdown menu",
+    skill: "dropdown-menu",
     aka: [
       "menu button",
       "action menu",
@@ -509,6 +519,7 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Nested menu",
+    skill: "nested-menu",
     aka: [
       "cascading menu",
       "submenu",
@@ -523,6 +534,7 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Hamburger menu",
+    skill: "hamburger-menu",
     aka: [
       "burger menu",
       "navigation menu",
@@ -534,24 +546,28 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Context menu",
+    skill: "context-menu",
     aka: ["right-click menu", "popup menu"],
     text: "A menu of actions for the element under the mouse.",
     how: `${to("methods/source", "showPopover({ source })")} from a contextmenu handler, a ${to("menu/nested", "menu")} inside.`,
   },
   {
     name: "Toast",
+    skill: "toast",
     aka: ["snackbar", "notification", "flash message", "growl", "notice"],
     text: "A short message about the result of an action, in a corner, closes by itself.",
     how: `${to("toast/basic", "show({ message, intent })")}, ${to("toast/content", "your own buttons and actions")}, ${to("toast/instance", "update() and dismiss()")} for long tasks, ${to("toast/placement", "position and timeout")}, ${to("toast/toaster", "defaults of a toaster / provider")}, ${to("toast/theme", "themes and colors")}.`,
   },
   {
     name: "Modal dialog",
+    skill: "modal-dialog",
     aka: ["modal", "lightbox", "overlay dialog", "confirm dialog"],
     text: "A window over the page which blocks it until answered or closed.",
     how: `${to("modal/basic", "&lt;popover-modal&gt; / &lt;Modal&gt;")}: ${to("modal/backdrop", "blocking backdrop, click outside")}, ${to("modal/width", "width")}, ${to("modal/scroll", "scrolling content")}, ${to("modal/animation", "animations")}, ${to("modal/buttons", "any buttons, left or right")}, ${to("modal/header", "header")}, ${to("modal/events", "methods and events")}, ${to("modal/styling", "look")}, ${to("modal/stack", "modal over a modal")}. A plain popover only looks like one: ${to("styling/backdrop", "::backdrop")} dims the page, but it stays usable.`,
   },
   {
     name: "Non-modal dialog",
+    skill: "non-modal-dialog",
     aka: [
       "panel",
       "inspector",
@@ -564,12 +580,14 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Popconfirm",
+    skill: "popconfirm",
     aka: ["inline confirmation", "are you sure? popover", "confirm popover"],
     text: "A small question next to a destructive button: yes / no.",
     how: `${to("declarative/close-button", "popover with buttons inside")}, positioned with ${to("positions/minimal", "popover.css")}.`,
   },
   {
     name: "Combobox list",
+    skill: "combobox-list",
     aka: [
       "autocomplete",
       "typeahead",
@@ -582,12 +600,14 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Picker",
+    skill: "picker",
     aka: ["date picker", "color picker", "emoji picker", "popover picker"],
     text: "A widget opened next to a field to choose a value.",
     how: `${to("anchor/named", "named anchor to the field")}, ${to("declarative/positioned", "popovertarget")} on its button.`,
   },
   {
     name: "Coach mark",
+    skill: "coach-mark",
     aka: [
       "onboarding tour",
       "product tour",
@@ -600,6 +620,7 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Floating toolbar",
+    skill: "floating-toolbar",
     aka: [
       "formatting toolbar",
       "selection toolbar",
@@ -611,6 +632,7 @@ export const patterns: Pattern[] = [
   },
   {
     name: "Badge / anchored label",
+    skill: "badge-anchored-label",
     aka: ["annotation", "marker", "callout label", "pin"],
     text: "A label attached to an element, which moves with it.",
     how: `${to("anchor/css-only", "anchor positioning without a popover")}; in repeated rows: ${to("anchor/scope", "anchor-scope")}.`,

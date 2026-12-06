@@ -32,6 +32,14 @@ PLAN.md                   this file
 DEV.md                    notes about publishing to skills.sh
 xx.ts                     menu of the commands of the project (xx dev, xx build, xx prod ...)
 bash/proc/respawn.sh      restarts a crashed process with growing delay (used by xx dev)
+bash/hardlink/hardlink.ts keeps pairs of files hardlinked, pairs in hardlink.md (xx hardlink), section 9
+bash/skills/common.sh     puts _skills/common.md at the end of every SKILL.md of _skills/ (xx skills), section 9
+hardlink.md               original -> copy: which file of the big skill each small skill carries
+skills.sh.json            where the skills CLI looks for skills: popover/skills, _skills
+_skills/                  the big skill split into small ones, one UI component in one technology each (section 9)
+  common.md               the few lines every small skill ends with
+  vanilla/popover-vanilla-<component>/   SKILL.md + hardlinked files, plain HTML / JS
+  react/popover-react-<component>/       SKILL.md + hardlinked files, React
 .github/workflows/pages.yml         CI: checks + build + GitHub Pages
 .github/clean_before_artifact.sh    removes from dist/ what the site does not need
 comprehensive_guide/      general notes how skills are published / installed (not about this demo)
@@ -104,6 +112,8 @@ xx dev      # http://localhost:5183/  vite + transpile watch
 xx build    # popover/dist/           = pnpm run build: transpile, typecheck, vite build, assemble
 xx prod     # http://localhost:4184/popover/  static dist/, like GitHub Pages
 xx type     # tsc -b
+xx hardlink # _skills/: link the files of the small skills to their originals (after clone / pull / checkout)
+xx skills   # _skills/: put common.md at the end of every SKILL.md (--check: only verify)
 ```
 
 CI (`pages.yml`): `transpile:check` -> `transpile` -> `typecheck` -> `lint` -> `build:vite` -> `assemble` ->
@@ -190,3 +200,108 @@ settings), so reload, back / forward and sharing a link restore the exact state,
 | `popover-react.d.ts`         | types of the attributes for React + TypeScript                                     |
 
 Install: `npx skills add stopsopa/popover`. Details for users of the skill are in `SKILL.md`, not here.
+
+## 9. Small skills: the big one split per UI component (`_skills/`)
+
+Written so that someone (or an agent) without the conversation which produced it can continue the work.
+
+### What and why
+
+- `popover/skills/popover/SKILL.md` grew to about 25 KB: every component, both technologies, in one file. An
+  agent pointed to it reads all of it to build one tooltip.
+- So it is split into **34 small skills**: one UI component in one technology each, about 3 to 9 KB. The
+  operator points the agent to exactly the one needed.
+- The big skill stays, unchanged, and stays the **source of truth**. The small ones are extracts of it.
+- The components are the rows of the "UI components" tab of the guide (`patterns` in `demo/useCases.ts`):
+  tooltip, toggletip, popover, hover-card, dropdown-menu, nested-menu, hamburger-menu, context-menu, toast,
+  modal-dialog, non-modal-dialog, popconfirm, combobox-list, picker, coach-mark, floating-toolbar,
+  badge-anchored-label. The slugs are the ones of `demo/animations/<slug>/`.
+
+### Layout and naming (decided by the owner of the project)
+
+```
+_skills/vanilla/popover-vanilla-<component>/SKILL.md   + the files that component needs
+_skills/react/popover-react-<component>/SKILL.md       + the files that component needs
+_skills/common.md                                      text shared by all of them
+```
+
+`name:` in the front matter = the name of the directory = `popover-<vanilla|react>-<component>`.
+
+### Rules of the content of a small skill
+
+| Rule                                                                                                    | Why                                                                                    |
+| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| One technology only: a vanilla skill has no React, a React skill has no vanilla instructions            | the point is to give the agent only what it needs                                      |
+| A React skill carries the vanilla files which power it (`modal.js` for `PopoverModal.tsx`, `toast.js`)  | the directory has to be complete; it says "keep it next to", not how the file works   |
+| Complete setup: what to load / import, the markup, the css, the script, then details and the rules      | usable with no other file read                                                         |
+| It carries every file it needs, next to its `SKILL.md`                                                  | the `skills` CLI installs only the directory of a skill, a shared `../common/` is lost |
+| `description:` as short as possible: "Tooltip, React. Only when the user names this skill."             | the operator points to them; an agent should not pick one on its own                   |
+| Ends with the block of `common.md`                                                                      | below                                                                                  |
+
+Which files a skill carries is decided per component (a toggletip needs only `popover.css`, a badge nothing):
+the list is `hardlink.md`.
+
+### Files: hardlinks, committed
+
+- The files are **the same** as in `popover/skills/popover/` (`.css`, `.js`, `.ts`, `.d.ts`, `.tsx`). Copies
+  would drift, so they are hardlinks: `hardlink.md` lists `original -> copy`, `xx hardlink` makes them
+  (`NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md`; node runs the `.ts` itself, no transpilation).
+- They are **committed** (not gitignored, although the tool can do that): `npx skills add` reads the
+  repository, a file which is not in git does not reach the user. Git stores a hardlink as an ordinary file.
+- Consequence: after `git clone`, `pull`, `checkout` the copies are separate files again. Run `xx hardlink`:
+  same content is relinked, different content is an error naming the file (delete that copy, run again).
+- `scripts/transpile.ts` writes the generated `.js` / `.d.ts` in place, so the links survive `xx dev` and
+  `pnpm run transpile`. An editor which saves by replacing the file breaks the link of that file: `xx hardlink`.
+- `SKILL.md` is never linked.
+
+### `common.md`
+
+A few lines which are true for all small skills: they are one family split from `popover`, do not read the
+siblings, a file with the same name in two of them is the same file, changes to the files belong upstream.
+Kept very short on purpose: it is repeated in every skill, and an agent given three skills reads it three
+times.
+
+`bash/skills/common.sh` (`xx skills`) puts it at the end of every `SKILL.md` found in `_skills/`, between
+`<!-- common.md vvv ... -->` and `<!-- common.md ^^^ -->`. Run again it replaces the block (edit `common.md`,
+run, all 34 are updated) and does not touch a file which is already right. `--check` changes nothing and fails
+when one is out of date. Nothing may be written below the block.
+
+### Discovery by the `skills` CLI
+
+`skills.sh.json` in the root lists `./popover/skills` and `./_skills`. Without it the CLI found everything
+only through its last-resort search of the whole repository, which stops working the day anything appears in
+one of the standard folders (`skills/`, `.claude/skills/` ...). Verified with
+`pnpm dlx skills add . --list`: 35 skills (34 + `popover`).
+
+Install one: `npx skills add stopsopa/popover --skill popover-react-tooltip`.
+
+### The guide
+
+The "UI components" table has a last column, "skill": links to the two directories on GitHub
+(`Pattern.skill` in `demo/useCases.ts`, rendered by `demo/guide.ts`). "Disclosure" has none.
+
+### Decisions
+
+- **No skill for "Disclosure"**: it is `<details>`, not a popover, and nothing of the big skill covers it.
+- **Context menu at the pointer**: the small skill adds one thing the big one does not have, setting
+  `left` / `top` from the event (no `data-popover`). It is the one case where coordinates are right.
+- **Non-modal dialog** shows two ways: `<popover-modal backdrop="false">` and a bare `popover="manual"`.
+- The `SKILL.md` files were produced once from shared pieces of text and are now **plain files, edited
+  directly**. The positions table, the polyfill note and the rules are repeated in most of them.
+
+### When something changes
+
+| Change                                                    | Do                                                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| a file of the big skill (`.ts`, `.css`, `.tsx`)           | nothing: the copies are the same file. After `transpile`, check `git status` in `_skills/` |
+| behaviour or API described in the big `SKILL.md`          | the same change in every small skill which describes it (both technologies)                |
+| a small skill needs one more file                         | a pair in `hardlink.md`, `xx hardlink`, a row in the Files table of its `SKILL.md`         |
+| a new UI component                                        | two directories + `SKILL.md`, pairs in `hardlink.md`, its name in `common.md`, `xx hardlink`, `xx skills`, `skill:` of its row in `useCases.ts` |
+| text shared by all                                        | `_skills/common.md`, then `xx skills`                                                      |
+
+### Open
+
+- Nothing checks in CI that the copies are identical to the originals or that `common.md` is appended
+  (`xx skills --check` exists, `hardlink.ts` has no check mode).
+- Keeping 34 files in step with the big one is manual. If that becomes a burden: generate them from pieces.
+- The small skills are not published on skills.sh until each one is installed once (it learns from installs).

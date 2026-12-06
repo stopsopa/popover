@@ -4,7 +4,7 @@ import { createLocationStore } from "../queryparams/core/locationStore.ts";
 import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
 
 import { icon, preview } from "./animations/preview.ts";
-import { demos } from "./demos.ts";
+import { demos, github } from "./demos.ts";
 import { glossary, patterns, useCases } from "./useCases.ts";
 import { guideConfig, pageConfig, PREVIEW_POS, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
@@ -28,6 +28,17 @@ function title(target: string) {
   const example = demo?.examples.find((example) => example.name === name);
   return escape(example ? example.title : demo ? demo.title : target);
 }
+
+/** links to the two small skills of a UI component on GitHub (directories with their SKILL.md) */
+const skills = (skill?: string) =>
+  skill
+    ? (["vanilla", "react"] as const)
+        .map(
+          (tech) =>
+            `<a href="${github}/tree/main/_skills/${tech}/popover-${tech}-${skill}" target="_blank" data-testid="skill-${tech}-${skill}">popover-${tech}-${skill}</a>`,
+        )
+        .join("<br />")
+    : "-";
 
 const tabs = ["Glossary", "UI components", "Use cases"];
 
@@ -89,11 +100,12 @@ page.innerHTML = `
     <div class="guide gcp-css">
       <p>
         The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
-        these demos build them. Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
+        these demos build them. The last column: a small agent skill for that one component, one for plain HTML / JS
+        and one for React (the big <code>popover</code> skill has all of them in one file). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
       </p>
       <table class="compare">
         <thead>
-          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th></tr>
+          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th><th>skill</th></tr>
         </thead>
         <tbody>
           ${patterns
@@ -104,6 +116,7 @@ page.innerHTML = `
             <td>${pattern.aka.map(escape).join(", ")}</td>
             <td>${pattern.text}</td>
             <td>${pattern.how}</td>
+            <td class="skills">${skills(pattern.skill)}</td>
           </tr>`,
             )
             .join("")}

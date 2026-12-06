@@ -91,6 +91,10 @@ cat <<EEE
                   the demos load the files from there
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
+  small skills:   _skills/<vanilla|react>/popover-<vanilla|react>-<component>/  one UI component each, split from the big one
+    xx hardlink   link their files to the originals in popover/skills/popover/ (pairs: hardlink.md)
+    xx skills     put _skills/common.md at the end of every SKILL.md in _skills/
+
 EEE
 
       `,
@@ -191,6 +195,31 @@ cat <<EEE
 EEE
 `,
       description: `type entire TypeScript codebase in popover/: library, demos, scripts, configs  (extra arguments go to tsc -b)`,
+    },
+    [`hardlink`]: {
+      command: `
+set -e
+export NODE_OPTIONS=""
+cd "${ctx.configDir}"
+
+# hardlink.md: pairs "original -> copy". The originals are the files of the big skill (popover/skills/popover/),
+# the copies are what every small skill in _skills/ carries next to its SKILL.md (see PLAN.md, section 9).
+# Run it after a clone / pull / checkout (git writes separate files) and after adding a pair to hardlink.md.
+# node runs the .ts directly (native type stripping): nothing to transpile.
+node bash/hardlink/hardlink.ts hardlink.md "\${@}"
+`,
+      description: `link the files of the small skills (_skills/) to their originals in popover/skills/popover/, pairs in hardlink.md  [bash/hardlink/hardlink.ts]  (extra arguments go to it, e.g. --unlink)`,
+    },
+    [`skills`]: {
+      command: `
+set -e
+cd "${ctx.configDir}"
+
+# puts the current content of _skills/common.md at the end of every SKILL.md in _skills/
+# (replaces the block when it is already there: safe to run again)
+/bin/bash bash/skills/common.sh "\${@}"
+`,
+      description: `append _skills/common.md to every SKILL.md in _skills/, or update it there  [bash/skills/common.sh]  (--check: change nothing, fail when out of date)`,
     },
     [`server`]: {
       command: `

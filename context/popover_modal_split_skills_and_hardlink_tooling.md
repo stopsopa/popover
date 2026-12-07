@@ -1,3 +1,12 @@
+---
+filename: popover_modal_split_skills_and_hardlink_tooling.md
+description: >
+  Modal web component + React wrapper and its demo; splitting the big popover skill into 34 small
+  per-component skills in _skills/ with hardlinked files; hardlink.ts --aggressive / --delete upstream,
+  _skills/common.sh, xx build order and CI checks.
+date: "2026-12-07 14:48:02"
+---
+
 # Conversation Context
 
 ## Overview

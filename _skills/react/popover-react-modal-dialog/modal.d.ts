@@ -29,6 +29,10 @@
  *   animation="scale"     entry and exit: none (default), scale, fade, slide-up, slide-down
  *   buttons="right"       where the footer puts its content: right (default), left, center, between
  *
+ * Position: horizontally centered, vertically its center is on the line at 1/3 of the window height (not
+ * 1/2). A taller dialog moves up to --modal-margin from the top and grows down to the same margin from the
+ * bottom, never past the window: then only its content scrolls, header and footer stay.
+ *
  * Slots: header (instead of the attribute), footer (any buttons / text), the rest is the content. The content
  * scrolls when it is taller than the window, the header and the footer stay in place.
  *

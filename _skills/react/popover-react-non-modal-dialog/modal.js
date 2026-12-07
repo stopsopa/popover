@@ -29,6 +29,10 @@
  *   animation="scale"     entry and exit: none (default), scale, fade, slide-up, slide-down
  *   buttons="right"       where the footer puts its content: right (default), left, center, between
  *
+ * Position: horizontally centered, vertically its center is on the line at 1/3 of the window height (not
+ * 1/2). A taller dialog moves up to --modal-margin from the top and grows down to the same margin from the
+ * bottom, never past the window: then only its content scrolls, header and footer stay.
+ *
  * Slots: header (instead of the attribute), footer (any buttons / text), the rest is the content. The content
  * scrolls when it is taller than the window, the header and the footer stay in place.
  *
@@ -82,8 +86,11 @@ const css = `
   overflow: visible !important;
   /* the element covers the window, only the backdrop and the dialog catch the pointer */
   pointer-events: none !important;
-  /* here, not under :popover-open: the exit is animated when the element is not "open" anymore */
-  place-items: center !important;
+  /* here, not under :popover-open: the exit is animated when the element is not "open" anymore.
+     3 equal rows, the dialog sits in the first two: its center is at 1/3 of the window height, not 1/2.
+     minmax(0, ...): a tall dialog must not stretch the rows */
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  justify-items: center !important;
   transition:
     display var(--_duration) allow-discrete,
     overlay var(--_duration) allow-discrete;
@@ -134,9 +141,15 @@ const css = `
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  /* centered in the top 2/3 of the window = its center on the line at 1/3 of the height.
+     safe: when it does not fit there it sticks to the top margin and grows down, never past the window */
+  grid-row: 1 / span 2;
+  align-self: safe center;
+  margin-block: var(--modal-margin, 24px);
   width: var(--modal-width, 500px);
   max-width: calc(100% - 2 * var(--modal-margin, 24px));
-  max-height: calc(100% - 2 * var(--modal-margin, 24px));
+  /* the grid area is 2/3 of the window: 150% of it = the whole window height */
+  max-height: calc(150% - 2 * var(--modal-margin, 24px));
   border: 1px solid var(--modal-border, transparent);
   border-radius: var(--modal-radius, 8px);
   background: var(--modal-background, #fff);

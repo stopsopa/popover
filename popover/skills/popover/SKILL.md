@@ -435,6 +435,9 @@ modal.addEventListener("toggle", (event) => {}); // event.newState: "open" | "cl
 
 **Details.**
 
+- Position: centered horizontally; vertically its center is at 1/3 of the window height, not 1/2. Taller: it
+  moves up to `--modal-margin` from the top and grows down to the bottom margin, never past the window, only
+  the content scrolls (vertically).
 - Keyboard, with the backdrop: focus moves in (`autofocus` on an element inside, otherwise the dialog), Tab
   stays inside, focus returns to where it was when it closes.
 - Look: `--modal-background`, `--modal-color`, `--modal-title-color`, `--modal-font`, `--modal-title-font`,

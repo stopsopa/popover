@@ -23,6 +23,7 @@ import {
 import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
 import { KnobsContext } from "./knobs.tsx";
 import UrlBar from "./UrlBar.tsx";
+import { techIcons, techNames } from "../techIcons.ts";
 
 import "../../gcp-css.css";
 import "../demo.css";
@@ -266,6 +267,14 @@ export default function Page({
     <>
       <UrlBar />
       <nav className="nav">
+        <span
+          className="tech-icon"
+          role="img"
+          title={techNames.react}
+          aria-label={techNames.react}
+          data-testid="tech-icon"
+          dangerouslySetInnerHTML={{ __html: techIcons.react }}
+        />
         <h1>
           {index + 1}. {demo.title}
         </h1>

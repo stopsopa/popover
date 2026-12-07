@@ -141,7 +141,7 @@ demo page (demo/<flavour>/<slug>.html)  11 demos: positions, declarative, hover,
                                         styling, anchor, methods, toast, menu, modal
   url bar (the current url + copy)
   title, flavour, link "the same in React / native JS" (carries the whole state)
-  tabs: About | 1. example | 2. example ...
+  tabs: About | 1. example | 2. example ...Ŕ
     explanation + browser support links (caniuse, MDN)
     [checkbox: variant]  [radios: knobs]
     +--------------------+----------------------------------------------+

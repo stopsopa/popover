@@ -68,6 +68,15 @@ kbd {
   font-size: 18px;
   margin: 0;
 }
+/* icon of the flavour of the demo page (vanilla / React), left of the title */
+.nav .tech-icon {
+  display: inline-flex;
+  margin-right: -6px;
+}
+.nav .tech-icon svg {
+  width: 22px;
+  height: 22px;
+}
 .nav .spacer {
   flex: 1;
 }
@@ -329,14 +338,44 @@ kbd {
   white-space: nowrap;
 }
 /* UI components: names of the two small skills of a component, to copy, + icon linking to GitHub */
+.guide td.skills .skill-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .guide td.skills .skill {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   white-space: nowrap;
 }
 .guide td.skills .skill + .skill {
   margin-top: 4px;
+}
+.guide td.skills .tech {
+  display: inline-flex;
+  flex: none;
+}
+.guide td.skills button.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #5f6368;
+  cursor: pointer;
+}
+.guide td.skills button.copy:hover,
+.guide td.skills button.copy:focus-visible {
+  border-color: #dadce0;
+  background: #f1f3f4;
+  color: #1a73e8;
 }
 .guide td.skills input {
   box-sizing: content-box;
@@ -353,14 +392,18 @@ kbd {
   outline-offset: 0;
   background: #fff;
 }
-/* only the external link icon of gcp-css (a[target=_blank]::after), no text */
-.guide td.skills a {
-  display: inline-flex;
-  padding: 2px;
-  text-decoration: none;
+/* last item: GitHub links to the directories of the two skills, text + external link icon of gcp-css */
+.guide td.skills .github {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-top: 4px;
+  gap: 8px;
+  font-size: 12px;
+  color: #5f6368;
 }
-.guide td.skills a::after {
-  margin-left: 0;
+.guide td.skills .github a {
+  font: 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .guide-flavour {
   --gcp-css-field-gap: 0px;

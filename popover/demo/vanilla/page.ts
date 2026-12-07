@@ -19,6 +19,7 @@ import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
 import type { Knob } from "../knobs.ts";
 import bindDrag from "../bindDrag.ts";
 import urlBar from "./urlBar.ts";
+import { techIcons, techNames } from "../techIcons.ts";
 
 /**
  * Renders a native JS demo page: <html data-demo="slug"> says which one.
@@ -61,6 +62,7 @@ const page = document.getElementById("page")!;
 page.innerHTML = `
 <div id="url-bar"></div>
 <nav class="nav">
+  <span class="tech-icon" role="img" title="${techNames.vanilla}" aria-label="${techNames.vanilla}" data-testid="tech-icon">${techIcons.vanilla}</span>
   <h1>${index + 1}. ${demo.title}</h1>
   <span class="flavour">native JS</span>
   <!-- the page without its query string: every state kept in the url back to its default -->

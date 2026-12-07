@@ -5,6 +5,7 @@ import vanillaTabs from "./tabs/vanilla-tabs.esm.js";
 
 import { icon, preview } from "./animations/preview.ts";
 import { demos, github } from "./demos.ts";
+import { techIcons, techNames } from "./techIcons.ts";
 import { glossary, patterns, useCases } from "./useCases.ts";
 import { guideConfig, pageConfig, PREVIEW_POS, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
@@ -29,18 +30,27 @@ function title(target: string) {
   return escape(example ? example.title : demo ? demo.title : target);
 }
 
+/** icon "copy" on the right of the name of a skill (the flavour icon on the left: ./techIcons.ts) */
+const copyIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
 /**
- * the two small skills of a UI component: the name in a read-only input (to copy it, selected on focus) and an
- * icon linking to its directory on GitHub (with its SKILL.md)
+ * the two small skills of a UI component, a list: icon of the flavour (vanilla / React), the name in a read-only
+ * input (selected on focus) and a button copying it to the clipboard; the last item: links to their directories on
+ * GitHub (with the SKILL.md), _skills/<vanilla|react>/<name>, the text shows the part that differs
  */
 const skills = (skill?: string) =>
   skill
-    ? (["vanilla", "react"] as const)
+    ? `<ul class="skill-list">${(["vanilla", "react"] as const)
         .map((tech) => {
           const name = `popover-${tech}-${skill}`;
-          return `<div class="skill"><input type="text" readonly value="${name}" size="${name.length}" aria-label="name of the skill" data-testid="skill-name-${tech}-${skill}" /><a href="${github}/tree/main/_skills/${tech}/${name}" target="_blank" title="${name} on GitHub" aria-label="${name} on GitHub" data-testid="skill-${tech}-${skill}"></a></div>`;
+          return `<li class="skill"><span class="tech" title="${techNames[tech]}" aria-label="${techNames[tech]}" role="img">${techIcons[tech]}</span><input type="text" readonly value="${name}" size="${name.length}" aria-label="name of the skill" data-testid="skill-name-${tech}-${skill}" /><button type="button" class="copy" data-copy="${name}" title="copy ${name}" aria-label="copy ${name}" data-testid="skill-copy-${tech}-${skill}">${copyIcon}</button></li>`;
         })
-        .join("")
+        .join("")}<li class="github">GitHub: ${(["vanilla", "react"] as const)
+        .map((tech) => {
+          const name = `popover-${tech}-${skill}`;
+          return `<a href="${github}/tree/main/_skills/${tech}/${name}" target="_blank" title="_skills/${tech}/${name} on GitHub" data-testid="skill-${tech}-${skill}">${tech}/</a>`;
+        })
+        .join(" ")}</li></ul>`
     : "-";
 
 const tabs = ["Glossary", "UI components", "Use cases"];
@@ -49,6 +59,7 @@ const page = document.getElementById("page")!;
 
 page.innerHTML = `
 <div id="url-bar"></div>
+<span id="skill-copied" popover="manual" data-popover class="top gcp-tooltip" role="status" data-testid="skill-copied">copied</span>
 <nav class="nav">
   <h1>Glossary, UI components, use cases</h1>
   <a href="./guide.html" class="gcp-css" data-testid="reset">reset</a>
@@ -199,6 +210,22 @@ tabsElement.addEventListener("vanilla-tabs:change", (event) => {
 page.addEventListener("focusin", (event) => {
   const input = event.target as HTMLElement;
   if (input.matches("td.skills input")) (input as HTMLInputElement).select();
+});
+
+// copy button next to the name of a skill: "copied" in a tooltip of this project (popover.css + gcp-tooltip)
+// above the pressed button, one tooltip for all buttons, anchored to the pressed one through showPopover({ source })
+const copied = page.querySelector<HTMLElement>("#skill-copied")!;
+let hideCopied: ReturnType<typeof setTimeout> | undefined;
+page.addEventListener("click", async (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+    "td.skills button.copy",
+  );
+  if (!button) return;
+  await navigator.clipboard.writeText(button.dataset.copy!);
+  clearTimeout(hideCopied);
+  copied.hidePopover(); // shown at another button: show again, anchored to this one
+  copied.showPopover({ source: button });
+  hideCopied = setTimeout(() => copied.hidePopover(), 1200);
 });
 
 page.querySelector(".guide-flavour")!.addEventListener("change", (event) => {

@@ -48,7 +48,7 @@ __linked/                 other repositories linked for reference (not part of t
 
 popover/                  THE PROJECT (vite, node >= 24)
   index.html              homepage: what is in the box + table of the demos (demo/home.ts)
-  guide.html              guide: glossary / UI components / use cases (demo/guide.ts)
+  guide.html              guide: UI components / glossary / use cases (demo/guide.ts)
   gcp-css.css             look of forms and buttons of the frame (https://github.com/stopsopa/gcp-css)
   skills/popover/         THE SKILL: SKILL.md, popover.css, popover.ts, toast.ts, toast.css,
                           ToasterContextProvider.tsx, modal.ts, PopoverModal.tsx, popover-react.d.ts
@@ -130,11 +130,11 @@ homepage (index.html)
   table: demo | React | Native JS
 
 guide (guide.html)                      tabs, flavour of the links chosen with radios (?f)
-  Glossary        native features: what it is, MDN, caniuse, demos
   UI components   names people use (tooltip, toast, dropdown ...) -> what builds them here
                   icon in the cell of a name: toggles a draggable popover (it can be docked to the right
                   edge of the window) with an svg animation of that component (arrow up / down: other
                   rows, range: speed)
+  Glossary        native features: what it is, MDN, caniuse, demos
   Use cases       a situation -> the solution, each step a link to the exact example
 
 demo page (demo/<flavour>/<slug>.html)  11 demos: positions, declarative, hover, tooltips, anchors,

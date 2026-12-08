@@ -11,7 +11,7 @@ import { guideConfig, pageConfig, PREVIEW_POS, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
 
 /**
- * The guide page (../guide.html): tabs Glossary | UI components | Use cases, texts from ./useCases.ts.
+ * The guide page (../guide.html): tabs UI components | Glossary | Use cases, texts from ./useCases.ts.
  * In the url: the open tab (?t=1), the flavour the demo links open (?f=react), the animation playing in the
  * preview of "UI components" and its speed (?an=toast&sp=0.4).
  */
@@ -53,7 +53,7 @@ const skills = (skill?: string) =>
         .join(" ")}</li></ul>`
     : "-";
 
-const tabs = ["Glossary", "UI components", "Use cases"];
+const tabs = ["UI components", "Glossary", "Use cases"];
 
 const page = document.getElementById("page")!;
 
@@ -61,7 +61,7 @@ page.innerHTML = `
 <div id="url-bar"></div>
 <span id="skill-copied" popover="manual" data-popover class="top gcp-tooltip" role="status" data-testid="skill-copied">copied</span>
 <nav class="nav">
-  <h1>Glossary, UI components, use cases</h1>
+  <h1>UI components, glossary, use cases</h1>
   <a href="./guide.html" class="gcp-css" data-testid="reset">reset</a>
   <a href="./" class="gcp-css secondary">up ..</a>
   <span class="spacer"></span>
@@ -80,6 +80,32 @@ page.innerHTML = `
 <div data-vanilla-tabs id="tabs">
   <div data-buttons>${tabs.map((tab) => `<span>${tab}</span>`).join("")}</div>
   <div data-tabs>
+    <div class="guide gcp-css">
+      <p>
+        The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
+        these demos build them. The last column: a small agent skill for that one component, one for plain HTML / JS
+        and one for React (the big <code>popover</code> skill has all of them in one file). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
+      </p>
+      <table class="compare">
+        <thead>
+          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th><th>skill</th></tr>
+        </thead>
+        <tbody>
+          ${patterns
+            .map(
+              (pattern) => `
+          <tr>
+            <td class="has-anim"><strong>${escape(pattern.name)}</strong>${icon(pattern.name)}</td>
+            <td>${pattern.aka.map(escape).join(", ")}</td>
+            <td>${pattern.text}</td>
+            <td>${pattern.how}</td>
+            <td class="skills">${skills(pattern.skill)}</td>
+          </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>
+    </div>
     <div class="guide gcp-css">
       <p>
         Names of the native features (HTML, CSS, DOM) used by the demos and of the pieces of this project. MDN:
@@ -110,32 +136,6 @@ page.innerHTML = `
       </table>`,
         )
         .join("")}
-    </div>
-    <div class="guide gcp-css">
-      <p>
-        The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
-        these demos build them. The last column: a small agent skill for that one component, one for plain HTML / JS
-        and one for React (the big <code>popover</code> skill has all of them in one file). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
-      </p>
-      <table class="compare">
-        <thead>
-          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th><th>skill</th></tr>
-        </thead>
-        <tbody>
-          ${patterns
-            .map(
-              (pattern) => `
-          <tr>
-            <td class="has-anim"><strong>${escape(pattern.name)}</strong>${icon(pattern.name)}</td>
-            <td>${pattern.aka.map(escape).join(", ")}</td>
-            <td>${pattern.text}</td>
-            <td>${pattern.how}</td>
-            <td class="skills">${skills(pattern.skill)}</td>
-          </tr>`,
-            )
-            .join("")}
-        </tbody>
-      </table>
     </div>
     <div class="guide gcp-css">
       <p>
@@ -202,7 +202,7 @@ tabsElement.addEventListener("vanilla-tabs:change", (event) => {
   ).detail;
   // the preview belongs to the tab "UI components": leaving the tab closes it
   if (parent === tabsElement) {
-    store.setParams(index === 1 ? { tab: index } : { tab: index, anim: "" });
+    store.setParams(index === 0 ? { tab: index } : { tab: index, anim: "" });
   }
 });
 

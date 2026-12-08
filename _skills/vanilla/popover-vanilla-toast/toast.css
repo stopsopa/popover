@@ -267,6 +267,8 @@ popover-toaster[popover]:popover-open {
 .toast-close {
   display: flex;
   flex: none;
+  /* the top right corner, also when the message has many lines */
+  align-self: flex-start;
   align-items: center;
   justify-content: center;
   width: 36px;

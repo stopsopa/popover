@@ -465,6 +465,11 @@ export type Pattern = {
    * (split from the big one, PLAN.md section 9). None: no such skill
    */
   skill?: string;
+  /**
+   * instead of `skill`: one skill (plain HTML / JS) which lives in another repository.
+   * name: of the skill, url: its directory on GitHub (with the SKILL.md)
+   */
+  external?: { name: string; url: string };
 };
 
 /** canonical names of UI components and where the pieces of these demos fit */
@@ -638,10 +643,14 @@ export const patterns: Pattern[] = [
     how: `${to("anchor/css-only", "anchor positioning without a popover")}; in repeated rows: ${to("anchor/scope", "anchor-scope")}.`,
   },
   {
-    name: "Disclosure",
-    aka: ["accordion", "expander", "collapsible", "show more"],
-    text: "Content shown in place, pushing the page. Not a popover: &lt;details&gt;.",
-    how: "Not in these demos, see the glossary.",
+    name: "Link popup",
+    external: {
+      name: "link-popup",
+      url: "https://github.com/stopsopa/link-popup/tree/main/skills/link-popup",
+    },
+    aka: ["url popup", "link actions", "copy link bubble", "copy / open link"],
+    text: "A small &quot;Copy | Open link&quot; bubble above a url when it is pressed, also a url which is only text: in a paragraph, &lt;pre&gt;, a code editor.",
+    how: `Its own web component, &lt;link-popup&gt;, in <a href="https://github.com/stopsopa/link-popup" target="_blank">its own repository</a> (<a href="https://stopsopa.github.io/link-popup/" target="_blank">demo</a>): a ${to("declarative/manual", 'popover="manual"')} opened with ${to("methods/methods", "showPopover()")}, placed in JS at the pressed url.`,
   },
 ];
 

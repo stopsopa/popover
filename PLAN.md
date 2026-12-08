@@ -319,11 +319,13 @@ Install one: `npx skills add stopsopa/popover --skill popover-react-tooltip`.
 ### The guide
 
 The "UI components" table has a last column, "skill": links to the two directories on GitHub
-(`Pattern.skill` in `demo/useCases.ts`, rendered by `demo/guide.ts`). "Disclosure" has none.
+(`Pattern.skill` in `demo/useCases.ts`, rendered by `demo/guide.ts`). The last row, "Link popup", shows one skill of another repository
+(`Pattern.external`): https://github.com/stopsopa/link-popup.
 
 ### Decisions
 
-- **No skill for "Disclosure"**: it is `<details>`, not a popover, and nothing of the big skill covers it.
+- **No row for "Disclosure"**: it is `<details>`, not a popover (it stays in the glossary, "Related, not a
+  popover").
 - **Context menu at the pointer**: the small skill adds one thing the big one does not have, setting
   `left` / `top` from the event (no `data-popover`). It is the one case where coordinates are right.
 - **Non-modal dialog** shows two ways: `<popover-modal backdrop="false">` and a bare `popover="manual"`.

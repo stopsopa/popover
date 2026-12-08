@@ -329,6 +329,10 @@ kbd {
 .guide {
   max-width: 1100px;
 }
+/* UI components: one column more (install) */
+.guide.wide {
+  max-width: 1400px;
+}
 .guide .compare {
   width: 100%;
   margin-bottom: 8px;
@@ -376,6 +380,13 @@ kbd {
   border-color: #dadce0;
   background: #f1f3f4;
   color: #1a73e8;
+}
+/* column "install": the buttons are words (local / global), not the icon */
+.guide td.skills button.copy.text {
+  padding: 2px 6px;
+  border-color: #dadce0;
+  font-size: 12px;
+  line-height: 18px;
 }
 .guide td.skills input {
   box-sizing: content-box;

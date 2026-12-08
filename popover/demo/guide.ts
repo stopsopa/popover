@@ -7,6 +7,7 @@ import { icon, preview } from "./animations/preview.ts";
 import { demos, github } from "./demos.ts";
 import { techIcons, techNames } from "./techIcons.ts";
 import { glossary, patterns, useCases } from "./useCases.ts";
+import type { Pattern } from "./useCases.ts";
 import { guideConfig, pageConfig, PREVIEW_POS, SPEED } from "./urlState.ts";
 import urlBar from "./vanilla/urlBar.ts";
 
@@ -33,25 +34,92 @@ function title(target: string) {
 /** icon "copy" on the right of the name of a skill (the flavour icon on the left: ./techIcons.ts) */
 const copyIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 
+type Skill = {
+  tech: keyof typeof techIcons;
+  /** in the data-testid */
+  id: string;
+  name: string;
+  /** its directory on GitHub */
+  url: string;
+  /** text of the link to it */
+  link: string;
+  /** title of the link to it */
+  path: string;
+  /** what `npx skills add` takes to install this one skill */
+  source: string;
+};
+
 /**
- * the two small skills of a UI component, a list: icon of the flavour (vanilla / React), the name in a read-only
+ * the skills of a UI component, a list: icon of the flavour (vanilla / React), the name in a read-only
  * input (selected on focus) and a button copying it to the clipboard; the last item: links to their directories on
- * GitHub (with the SKILL.md), skills/<vanilla|react>/<name>, the text shows the part that differs
+ * GitHub (with the SKILL.md).
+ *
+ * Pattern.skill: the two small ones of this repository, skills/<vanilla|react>/<name>, the text of a link
+ * shows the part that differs. Pattern.external: one, plain HTML / JS, in a repository of its own
  */
-const skills = (skill?: string) =>
+const skillsOf = ({ skill, external }: Pattern): Skill[] =>
   skill
-    ? `<ul class="skill-list">${(["vanilla", "react"] as const)
-        .map((tech) => {
-          const name = `popover-${tech}-${skill}`;
-          return `<li class="skill"><span class="tech" title="${techNames[tech]}" aria-label="${techNames[tech]}" role="img">${techIcons[tech]}</span><input type="text" readonly value="${name}" size="${name.length}" aria-label="name of the skill" data-testid="skill-name-${tech}-${skill}" /><button type="button" class="copy" data-copy="${name}" title="copy ${name}" aria-label="copy ${name}" data-testid="skill-copy-${tech}-${skill}">${copyIcon}</button></li>`;
-        })
-        .join("")}<li class="github">GitHub: ${(["vanilla", "react"] as const)
-        .map((tech) => {
-          const name = `popover-${tech}-${skill}`;
-          return `<a href="${github}/tree/main/skills/${tech}/${name}" target="_blank" title="skills/${tech}/${name} on GitHub" data-testid="skill-${tech}-${skill}">${tech}/</a>`;
-        })
-        .join(" ")}</li></ul>`
-    : "-";
+    ? (["vanilla", "react"] as const).map((tech) => {
+        const name = `popover-${tech}-${skill}`;
+        return {
+          tech,
+          id: `${tech}-${skill}`,
+          name,
+          url: `${github}/tree/main/skills/${tech}/${name}`,
+          link: `${tech}/`,
+          path: `skills/${tech}/${name}`,
+          source: `stopsopa/popover --skill ${name}`,
+        };
+      })
+    : external
+      ? [
+          {
+            tech: "vanilla",
+            id: external.name,
+            name: external.name,
+            url: external.url,
+            link: `${external.name}/`,
+            path: external.url.replace("https://github.com/", ""),
+            source: external.url.replace("https://github.com/", "").split("/tree/")[0],
+          },
+        ]
+      : [];
+
+const techIcon = (tech: Skill["tech"]) =>
+  `<span class="tech" title="${techNames[tech]}" aria-label="${techNames[tech]}" role="img">${techIcons[tech]}</span>`;
+
+const skills = (pattern: Pattern) => {
+  const list = skillsOf(pattern);
+  if (!list.length) return "-";
+  return `<ul class="skill-list">${list
+    .map(
+      ({ tech, id, name }) =>
+        `<li class="skill">${techIcon(tech)}<input type="text" readonly value="${name}" size="${name.length}" aria-label="name of the skill" data-testid="skill-name-${id}" /><button type="button" class="copy" data-copy="${name}" title="copy ${name}" aria-label="copy ${name}" data-testid="skill-copy-${id}">${copyIcon}</button></li>`,
+    )
+    .join("")}<li class="github">GitHub: ${list
+    .map(
+      ({ id, url, link, path }) =>
+        `<a href="${url}" target="_blank" title="${path} on GitHub" data-testid="skill-${id}">${link}</a>`,
+    )
+    .join(" ")}</li></ul>`;
+};
+
+/**
+ * how to install the skills of a UI component: per skill the command in a read-only input (selected on focus)
+ * and two buttons copying it: "local" as shown (into the project), "global" with -g at the end (for the user)
+ */
+const install = (pattern: Pattern) => {
+  const list = skillsOf(pattern);
+  if (!list.length) return "-";
+  return `<ul class="skill-list">${list
+    .map(({ tech, id, source }) => {
+      const command = `npx skills add ${source} -a claude-code universal -y`;
+      const button = (scope: "local" | "global", text: string) =>
+        `<button type="button" class="copy text" data-copy="${text}" title="copy: ${text}" data-testid="install-${scope}-${id}">${scope}</button>`;
+      return `<li class="skill">${techIcon(tech)}<input type="text" readonly value="${command}" size="22" aria-label="command installing the skill" data-testid="install-${id}" />${button("local", command)}${button("global", `${command} -g`)}</li>`;
+    })
+    .join("")}</ul>`;
+};
 
 const tabs = ["UI components", "Glossary", "Use cases"];
 
@@ -80,15 +148,15 @@ page.innerHTML = `
 <div data-vanilla-tabs id="tabs">
   <div data-buttons>${tabs.map((tab) => `<span>${tab}</span>`).join("")}</div>
   <div data-tabs>
-    <div class="guide gcp-css">
+    <div class="guide wide gcp-css">
       <p>
         The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
         these demos build them. The last column: a small agent skill for that one component, one for plain HTML / JS
-        and one for React (the big <code>popover</code> skill has all of them in one file). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
+        and one for React (the big <code>popover</code> skill has all of them in one file; the last row: a skill of another repository), then the command which installs it: "local" copies it as shown (into your project), "global" with <code>-g</code> at the end (for all your projects). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
       </p>
       <table class="compare">
         <thead>
-          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th><th>skill</th></tr>
+          <tr><th>component</th><th>also called</th><th>what it is</th><th>built with</th><th>skill</th><th>install</th></tr>
         </thead>
         <tbody>
           ${patterns
@@ -99,7 +167,8 @@ page.innerHTML = `
             <td>${pattern.aka.map(escape).join(", ")}</td>
             <td>${pattern.text}</td>
             <td>${pattern.how}</td>
-            <td class="skills">${skills(pattern.skill)}</td>
+            <td class="skills">${skills(pattern)}</td>
+            <td class="skills install">${install(pattern)}</td>
           </tr>`,
             )
             .join("")}

@@ -91,9 +91,9 @@ cat <<EEE
                   the demos load the files from there
   the demos:      popover/demo/demos.ts (registry)  popover/demo/vanilla/  popover/demo/react/
 
-  small skills:   _skills/<vanilla|react>/popover-<vanilla|react>-<component>/  one UI component each, split from the big one
+  small skills:   skills/<vanilla|react>/popover-<vanilla|react>-<component>/  one UI component each, split from the big one
     xx hardlink   link their files to the originals in popover/skills/popover/ again, stale copies replaced (pairs: hardlink.md)
-    xx skills     put _skills/common.md at the end of every SKILL.md in _skills/
+    xx skills     put skills/common.md at the end of every SKILL.md in skills/
 
 EEE
 
@@ -141,11 +141,11 @@ cd "${ctx.configDir}/popover"
 pnpm run transpile       # skills/popover: .js + .d.ts (committed), demo glue .js
                          # -> first: the .js / .d.ts are originals of the copies linked in the next step
 
-# copies of the skill's files in _skills/ = its originals again (stale ones replaced), = xx hardlink
+# copies of the skill's files in skills/ = its originals again (stale ones replaced), = xx hardlink
 (cd "${ctx.configDir}" && node bash/hardlink/hardlink.ts hardlink.md --aggressive)
 
-# _skills/common.md at the end of every SKILL.md in _skills/, = xx skills
-/bin/bash "${ctx.configDir}/_skills/common.sh"
+# skills/common.md at the end of every SKILL.md in skills/, = xx skills
+/bin/bash "${ctx.configDir}/skills/common.sh"
 
 pnpm run typecheck       # tsc -b
 pnpm run lint            # eslint
@@ -158,7 +158,7 @@ cat <<EEE
 
 EEE
 `,
-      description: `build entire site to popover/dist/ in order: transpile, relink _skills/ copies (--aggressive), common.md into _skills/ SKILL.md, type, lint, vite build, assemble - what GitHub Actions run`,
+      description: `build entire site to popover/dist/ in order: transpile, relink skills/ copies (--aggressive), common.md into skills/ SKILL.md, type, lint, vite build, assemble - what GitHub Actions run`,
     },
     [`prod`]: {
       command: `
@@ -212,7 +212,7 @@ export NODE_OPTIONS=""
 cd "${ctx.configDir}"
 
 # hardlink.md: pairs "original -> copy". The originals are the files of the big skill (popover/skills/popover/),
-# the copies are what every small skill in _skills/ carries next to its SKILL.md (see PLAN.md, section 9).
+# the copies are what every small skill in skills/ carries next to its SKILL.md (see PLAN.md, section 9).
 # Run it after a clone / pull / checkout, after an original was edited by something which replaces the file
 # (the link breaks, the copy goes stale) and after adding a pair to hardlink.md.
 # --aggressive: a stale copy is replaced with the link (the original always wins); without it such copy is an error.
@@ -220,18 +220,18 @@ cd "${ctx.configDir}"
 # NEVER --gitignore: the copies have to be committed, npx skills add installs only what is in the repository
 node bash/hardlink/hardlink.ts hardlink.md --aggressive "\${@}"
 `,
-      description: `make the files of the small skills (_skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --aggressive]`,
+      description: `make the files of the small skills (skills/) hardlinks of their originals in popover/skills/popover/ again, stale copies replaced. Pairs in hardlink.md  [bash/hardlink/hardlink.ts hardlink.md --aggressive]`,
     },
     [`skills`]: {
       command: `
 set -e
 cd "${ctx.configDir}"
 
-# puts the current content of _skills/common.md at the end of every SKILL.md in _skills/
+# puts the current content of skills/common.md at the end of every SKILL.md in skills/
 # (the section is found by its header = first line of common.md, replaced from there to the end: safe to run again)
-/bin/bash _skills/common.sh "\${@}"
+/bin/bash skills/common.sh "\${@}"
 `,
-      description: `append _skills/common.md to every SKILL.md in _skills/, or update it there  [_skills/common.sh]  (--check: change nothing, fail when out of date)`,
+      description: `append skills/common.md to every SKILL.md in skills/, or update it there  [skills/common.sh]  (--check: change nothing, fail when out of date)`,
     },
     [`server`]: {
       command: `

@@ -1,9 +1,9 @@
 ---
-filename: popover_modal_split_skills_and_hardlink_tooling.md
+filename: popover_modal_splitskills_and_hardlink_tooling.md
 description: >
   Modal web component + React wrapper and its demo; splitting the big popover skill into 34 small
-  per-component skills in _skills/ with hardlinked files; hardlink.ts --aggressive / --delete upstream,
-  _skills/common.sh, xx build order and CI checks.
+  per-component skills in skills/ with hardlinked files; hardlink.ts --aggressive / --delete upstream,
+  skills/common.sh, xx build order and CI checks.
 date: "2026-12-07 14:48:02"
 ---
 
@@ -19,7 +19,7 @@ build floating UI with the native Popover API and CSS anchor positioning, plus a
 Three threads, in order:
 
 1. A **Modal** component (web component + React wrapper), its demo section and its part of the skill.
-2. **Splitting the big skill** into 34 small per-component, per-technology skills in `_skills/`, with their
+2. **Splitting the big skill** into 34 small per-component, per-technology skills in `skills/`, with their
    files brought in as **hardlinks** (tool `bash/hardlink/hardlink.ts`, config `hardlink.md`).
 3. **Upgrading the hardlink tool** upstream (new `--aggressive` and `--delete` flags) and wiring everything into
    `xx` commands and CI.
@@ -52,9 +52,9 @@ conversation). This file captures decisions, reasoning and preferences around it
   `place-items: center` was only under `:host(:popover-open)`, moved to base `:host` with `!important`.
 - `[modal]` section added to the big `SKILL.md` (compact, vanilla + React).
 
-## 2. Small skills in `_skills/`
+## 2. Small skills in `skills/`
 
-- Naming: `_skills/<vanilla|react>/popover-<vanilla|react>-<component>/SKILL.md`, 17 components x 2 = 34:
+- Naming: `skills/<vanilla|react>/popover-<vanilla|react>-<component>/SKILL.md`, 17 components x 2 = 34:
   tooltip, toggletip, popover, hover-card, dropdown-menu, nested-menu, hamburger-menu, context-menu, toast,
   modal-dialog, non-modal-dialog, popconfirm, combobox-list, picker, coach-mark, floating-toolbar,
   badge-anchored-label.
@@ -70,11 +70,11 @@ conversation). This file captures decisions, reasoning and preferences around it
   `##` section per skill. Pairs are written as **markdown links** `[path](./path) -> [path](./path)` so the IDE
   navigates on click (user request). No line with a spaced arrow outside a block (tool parses it as a pair).
 - `SKILL.md` files are not linked; each skill has its own.
-- `skills.sh.json`: `{"paths": ["./popover/skills", "./_skills"]}`; the CLI discovers 35 skills.
+- `skills.sh.json`: `{"paths": ["./popover/skills", "./skills"]}`; the CLI discovers 35 skills.
 - Guide page (`popover/demo/guide.ts`): rightmost "skill" column - read-only input with the skill name
   (selects on focus, for copying) + small GitHub icon link to the skill's directory.
-- `_skills/common.md`: short family note appended to every small `SKILL.md`.
-  - Script `_skills/common.sh` (moved from `bash/skills/common.sh` at user request: belongs next to what it
+- `skills/common.md`: short family note appended to every small `SKILL.md`.
+  - Script `skills/common.sh` (moved from `bash/skills/common.sh` at user request: belongs next to what it
     serves). It finds the section **by its header**, the first line of `common.md`
     (`## This skill is one of a family`): from that line to the end of `SKILL.md` is replaced with current
     `common.md`; no header = appended. Old `<!-- common.md vvv/^^^ -->` marker comments were dropped.
@@ -111,13 +111,13 @@ The plain tool refuses a copy with other content (never decides which side wins)
 
 ### xx commands and CI
 
-- `xx hardlink`: relink with `--aggressive`. `xx skills`: `_skills/common.sh`.
+- `xx hardlink`: relink with `--aggressive`. `xx skills`: `skills/common.sh`.
 - `xx build` runs in order (user: "should run all in right order"): transpile (the `.js`/`.d.ts` are originals
-  of the copies, so first) -> hardlink `--aggressive` -> `_skills/common.sh` -> typecheck -> lint -> vite build
+  of the copies, so first) -> hardlink `--aggressive` -> `skills/common.sh` -> typecheck -> lint -> vite build
   -> assemble.
 - CI `.github/workflows/pages.yml`, same order but only checks: install -> `transpile:check` ->
   `hardlink.ts hardlink.md` (plain, no `--aggressive`: a committed stale copy fails) ->
-  `_skills/common.sh --check` -> transpile -> typecheck -> lint -> build:vite -> assemble -> clean -> deploy.
+  `skills/common.sh --check` -> transpile -> typecheck -> lint -> build:vite -> assemble -> clean -> deploy.
 
 ## User Preferences (explicit)
 
@@ -129,7 +129,7 @@ The plain tool refuses a copy with other content (never decides which side wins)
   the wrapper).
 - Every new demo/use case -> entry in `popover/demo/useCases.ts` + snippets; knobs update code live.
 - Default modal animation `none`; GCP look.
-- Never gitignore `_skills` copies.
+- Never gitignore `skills` copies.
 - Names should say what they do (`--fix` -> `--aggressive`).
 
 ## Lessons
@@ -146,14 +146,14 @@ The plain tool refuses a copy with other content (never decides which side wins)
   Claude memory note); `xx hardlink` -> 87 `Already linked`; `xx build` ran fully green; common.sh check clean.
 - Not committed: everything after commit `6309bbd` in this repo (branch `small-skills`), and all hardlink tool
   changes in SPECIAL_web.
-- `_skills/common.md` contains the typo `belvongs` (user's edit, possibly a propagation test); it has been
+- `skills/common.md` contains the typo `belvongs` (user's edit, possibly a propagation test); it has been
   propagated to all 34 `SKILL.md`.
 
 ## Open Questions / Next Steps
 
 - Upstream `hardlink.js` (generated, gitignored) not regenerated: lacks `--delete` / `--aggressive`.
 - Installed skill `~/.agents/skills/hardlink/` (dated 2026-12-05) predates both flags: reinstall after push.
-- `xx prod` still uses `pnpm run build` (no lint, no `_skills` steps) - offered to switch it to `xx build`,
+- `xx prod` still uses `pnpm run build` (no lint, no `skills` steps) - offered to switch it to `xx build`,
   no answer yet.
 - Confirm/fix the `belvongs` typo in `common.md`.
 - Commits in both repositories when the user asks (attribution `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`).

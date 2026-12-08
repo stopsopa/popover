@@ -62,18 +62,18 @@ jobs:
       - name: committed files of the skill are up to date (.js, .d.ts)
         run: pnpm run transpile:check
 
-      # _skills/: every small skill carries copies of the files of popover/skills/popover/ (hardlinks locally,
+      # skills/: every small skill carries copies of the files of popover/skills/popover/ (hardlinks locally,
       # ordinary files in git, pairs in hardlink.md). A copy with other content than its original was
       # committed stale. The plain run (no --aggressive) fails on such copy. Fix: xx hardlink and commit
-      - name: copies of the files of the skill in _skills/ are up to date
+      - name: copies of the files of the skill in skills/ are up to date
         working-directory: .
         run: NODE_OPTIONS= node bash/hardlink/hardlink.ts hardlink.md
 
-      # SKILL.md files in _skills/ end with the section from _skills/common.md (found by its header).
+      # SKILL.md files in skills/ end with the section from skills/common.md (found by its header).
       # Fix: xx skills and commit
-      - name: SKILL.md files in _skills/ end with the current _skills/common.md
+      - name: SKILL.md files in skills/ end with the current skills/common.md
         working-directory: .
-        run: /bin/bash _skills/common.sh --check
+        run: /bin/bash skills/common.sh --check
 
       - name: transpile (skill .js + .d.ts, glue of the native JS demo pages)
         run: pnpm run transpile

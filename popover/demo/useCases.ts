@@ -461,7 +461,7 @@ export type Pattern = {
   /** html: what builds it here, with links */
   how: string;
   /**
-   * its own small skills: _skills/vanilla/popover-vanilla-<skill>/ and _skills/react/popover-react-<skill>/
+   * its own small skills: skills/vanilla/popover-vanilla-<skill>/ and skills/react/popover-react-<skill>/
    * (split from the big one, PLAN.md section 9). None: no such skill
    */
   skill?: string;

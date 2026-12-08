@@ -36,7 +36,7 @@ const copyIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="t
 /**
  * the two small skills of a UI component, a list: icon of the flavour (vanilla / React), the name in a read-only
  * input (selected on focus) and a button copying it to the clipboard; the last item: links to their directories on
- * GitHub (with the SKILL.md), _skills/<vanilla|react>/<name>, the text shows the part that differs
+ * GitHub (with the SKILL.md), skills/<vanilla|react>/<name>, the text shows the part that differs
  */
 const skills = (skill?: string) =>
   skill
@@ -48,7 +48,7 @@ const skills = (skill?: string) =>
         .join("")}<li class="github">GitHub: ${(["vanilla", "react"] as const)
         .map((tech) => {
           const name = `popover-${tech}-${skill}`;
-          return `<a href="${github}/tree/main/_skills/${tech}/${name}" target="_blank" title="_skills/${tech}/${name} on GitHub" data-testid="skill-${tech}-${skill}">${tech}/</a>`;
+          return `<a href="${github}/tree/main/skills/${tech}/${name}" target="_blank" title="skills/${tech}/${name} on GitHub" data-testid="skill-${tech}-${skill}">${tech}/</a>`;
         })
         .join(" ")}</li></ul>`
     : "-";

@@ -1,10 +1,10 @@
 #
-# Puts the content of _skills/common.md (next to this script) at the end of every SKILL.md found in _skills/
+# Puts the content of skills/common.md (next to this script) at the end of every SKILL.md found in skills/
 # (any depth), or replaces it there with the current content.
 #
-# Why: _skills/ holds many small skills split from the big one (popover/skills/popover/SKILL.md), see
+# Why: skills/ holds many small skills split from the big one (popover/skills/popover/SKILL.md), see
 # PLAN.md section 9. A few lines are the same for all of them (they are one family, files with the same
-# name are the same file, where changes belong). They are written once, in _skills/common.md, and this
+# name are the same file, where changes belong). They are written once, in skills/common.md, and this
 # script copies them to every SKILL.md.
 #
 # How the section is found: by its header = the first line of common.md ("## This skill is one of a family").
@@ -18,8 +18,8 @@
 #
 # Usage, from any directory:
 #
-#   /bin/bash _skills/common.sh            # update all SKILL.md
-#   /bin/bash _skills/common.sh --check    # change nothing, exit 1 when any SKILL.md is out of date
+#   /bin/bash skills/common.sh            # update all SKILL.md
+#   /bin/bash skills/common.sh --check    # change nothing, exit 1 when any SKILL.md is out of date
 #
 # or through the menu of the project: xx skills
 #
@@ -121,7 +121,7 @@ while IFS=$'\n' read -r FILE; do
 done <<< "${LIST}"
 
 if [[ "${CHECK}" == "1" && "${CHANGED}" != "0" ]]; then
-  echo "${0} error: ${CHANGED} of ${TOTAL} SKILL.md files don't end with the current content of COMMON=>${COMMON}<, run: /bin/bash _skills/common.sh"
+  echo "${0} error: ${CHANGED} of ${TOTAL} SKILL.md files don't end with the current content of COMMON=>${COMMON}<, run: /bin/bash skills/common.sh"
   exit 1
 fi
 

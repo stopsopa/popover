@@ -34,10 +34,10 @@ xx.ts                     menu of the commands of the project (xx dev, xx build,
 bash/proc/respawn.sh      restarts a crashed process with growing delay (used by xx dev)
 bash/hardlink/hardlink.ts keeps pairs of files hardlinked, pairs in hardlink.md. A copy: its source and tests live elsewhere (section 9)
 hardlink.md               original -> copy: which file of the big skill each small skill carries
-skills.sh.json            where the skills CLI looks for skills: popover/skills, _skills
-_skills/                  the big skill split into small ones, one UI component in one technology each (section 9)
+skills.sh.json            where the skills CLI looks for skills: popover/skills, skills
+skills/                  the big skill split into small ones, one UI component in one technology each (section 9)
   common.md               the few lines every small skill ends with
-  common.sh               puts common.md at the end of every SKILL.md of _skills/, or updates it there (xx skills)
+  common.sh               puts common.md at the end of every SKILL.md of skills/, or updates it there (xx skills)
   vanilla/popover-vanilla-<component>/   SKILL.md + hardlinked files, plain HTML / JS
   react/popover-react-<component>/       SKILL.md + hardlinked files, React
 .github/workflows/pages.yml         CI: checks + build + GitHub Pages
@@ -112,14 +112,14 @@ xx dev      # http://localhost:5183/  vite + transpile watch
 xx build    # popover/dist/           in order: transpile, xx hardlink, xx skills, typecheck, lint, vite build, assemble
 xx prod     # http://localhost:4184/popover/  static dist/, like GitHub Pages
 xx type     # tsc -b
-xx hardlink # _skills/: make the files of the small skills hardlinks of their originals again
-xx skills   # _skills/: put common.md at the end of every SKILL.md (--check: only verify)
+xx hardlink # skills/: make the files of the small skills hardlinks of their originals again
+xx skills   # skills/: put common.md at the end of every SKILL.md (--check: only verify)
 ```
 
 CI (`pages.yml`), the same order, but it only checks what `xx build` makes up to date: `transpile:check` ->
-`hardlink.ts hardlink.md` (no `--aggressive`) -> `_skills/common.sh --check` -> `transpile` -> `typecheck` -> `lint` ->
+`hardlink.ts hardlink.md` (no `--aggressive`) -> `skills/common.sh --check` -> `transpile` -> `typecheck` -> `lint` ->
 `build:vite` -> `assemble` -> `clean_before_artifact.sh` -> upload `dist/` -> deploy (main only). The order: the
-`.js` / `.d.ts` of the skill are originals of the `_skills/` copies, so they are made (checked) first.
+`.js` / `.d.ts` of the skill are originals of the `skills/` copies, so they are made (checked) first.
 
 ## 5. Structure of the site
 
@@ -203,7 +203,7 @@ settings), so reload, back / forward and sharing a link restore the exact state,
 
 Install: `npx skills add stopsopa/popover`. Details for users of the skill are in `SKILL.md`, not here.
 
-## 9. Small skills: the big one split per UI component (`_skills/`)
+## 9. Small skills: the big one split per UI component (`skills/`)
 
 Written so that someone (or an agent) without the conversation which produced it can continue the work.
 
@@ -222,9 +222,9 @@ Written so that someone (or an agent) without the conversation which produced it
 ### Layout and naming (decided by the owner of the project)
 
 ```
-_skills/vanilla/popover-vanilla-<component>/SKILL.md   + the files that component needs
-_skills/react/popover-react-<component>/SKILL.md       + the files that component needs
-_skills/common.md                                      text shared by all of them
+skills/vanilla/popover-vanilla-<component>/SKILL.md   + the files that component needs
+skills/react/popover-react-<component>/SKILL.md       + the files that component needs
+skills/common.md                                      text shared by all of them
 ```
 
 `name:` in the front matter = the name of the directory = `popover-<vanilla|react>-<component>`.
@@ -289,7 +289,7 @@ replacement (a copy is never missing), and every other project using the tool ge
 shrank to that one line and was removed: `xx hardlink` calls the tool. A `--check` mode went with it: the plain
 run of the tool (CI) is that check.
 
-A change made directly in a copy in `_skills/` is lost on the next `xx hardlink`: edit the original.
+A change made directly in a copy in `skills/` is lost on the next `xx hardlink`: edit the original.
 
 ### `common.md`
 
@@ -298,7 +298,7 @@ siblings, a file with the same name in two of them is the same file, changes to 
 Kept very short on purpose: it is repeated in every skill, and an agent given three skills reads it three
 times.
 
-`_skills/common.sh` (`xx skills`) puts it at the end of every `SKILL.md` found in `_skills/`. The section is
+`skills/common.sh` (`xx skills`) puts it at the end of every `SKILL.md` found in `skills/`. The section is
 found by its header, the first line of `common.md` (`## This skill is one of a family`): everything from that
 line to the end of the `SKILL.md` is replaced with the current `common.md`, no header = appended. So edit
 `common.md`, run, all 34 are updated; a file which is already right is not touched. Only the header has to stay
@@ -309,7 +309,7 @@ dropped, the header is enough and the script belongs next to what it serves.)
 
 ### Discovery by the `skills` CLI
 
-`skills.sh.json` in the root lists `./popover/skills` and `./_skills`. Without it the CLI found everything
+`skills.sh.json` in the root lists `./popover/skills` and `./skills`. Without it the CLI found everything
 only through its last-resort search of the whole repository, which stops working the day anything appears in
 one of the standard folders (`skills/`, `.claude/skills/` ...). Verified with
 `pnpm dlx skills add . --list`: 35 skills (34 + `popover`).
@@ -334,12 +334,12 @@ The "UI components" table has a last column, "skill": links to the two directori
 
 | Change                                                    | Do                                                                                         |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| a file of the big skill (`.ts`, `.css`, `.tsx`)           | `pnpm run transpile`, then `xx hardlink` (the edit may have broken the link), commit `_skills/` too |
+| a file of the big skill (`.ts`, `.css`, `.tsx`)           | `pnpm run transpile`, then `xx hardlink` (the edit may have broken the link), commit `skills/` too |
 | after `git pull` / `checkout` / `merge`                   | `xx hardlink`                                                                              |
 | behaviour or API described in the big `SKILL.md`          | the same change in every small skill which describes it (both technologies)                |
 | a small skill needs one more file                         | a pair in `hardlink.md`, `xx hardlink`, a row in the Files table of its `SKILL.md`         |
 | a new UI component                                        | two directories + `SKILL.md`, pairs in `hardlink.md`, its name in `common.md`, `xx hardlink`, `xx skills`, `skill:` of its row in `useCases.ts` |
-| text shared by all                                        | `_skills/common.md`, then `xx skills`                                                      |
+| text shared by all                                        | `skills/common.md`, then `xx skills`                                                      |
 
 ### Open
 

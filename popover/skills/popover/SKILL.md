@@ -460,6 +460,9 @@ Same markup, same files: `import "./popover.css"; import "./popover.js";` once i
 - `interestfor` polyfill: `import "interestfor";` ([hover]).
 - Events: `onBeforeToggle`, `onToggle`. Methods through a ref: `ref.current.showPopover({ source })`.
 - Other frameworks: the same html, load the files the way the framework loads css / modules.
+- `popover.css` is a universal file, downloaded from https://github.com/stopsopa/popover
+  (`popover/skills/popover/popover.css`). Other skills, also of other repositories, carry a copy of it: it is
+  the same file, so when the project already has it (or two skills bring it) keep and load one copy.
 
 ## [report-tweaks] Changes to the files of this skill
 

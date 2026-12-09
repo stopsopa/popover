@@ -23,6 +23,11 @@ Principles of the content:
 - **Every example is complete**: what it presents, its code, and how to use it in your own project.
 - **The skill's files are the source of truth**: the demos load them from the skill directory, nothing is
   duplicated.
+- **`popover.css` is a universal file, downloaded from this repository** (https://github.com/stopsopa/popover,
+  `popover/skills/popover/popover.css`). It is not bound to the `popover` skill: the small skills of `skills/`
+  carry it, and so may skills of other repositories (like https://github.com/stopsopa/link-popup). Everywhere it
+  is the same file, and the place to change it is here. That is why it is said in three places: the header
+  comment of the file itself (it travels with every copy), the big `SKILL.md` (Files) and `skills/common.md`.
 
 ## 2. Where things are
 

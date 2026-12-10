@@ -467,6 +467,10 @@ a.broken {
   font-weight: 500;
   color: #3c4043;
 }
+/* Example.press: plain buttons in the place of the example, the one whose code is shown is marked */
+.knobs.press button[aria-pressed="true"] {
+  font-weight: bold;
+}
 .knob-note {
   font-size: 12px;
   color: #5f6368;

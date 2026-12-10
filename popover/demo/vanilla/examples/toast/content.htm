@@ -1,57 +1,56 @@
 <link rel="stylesheet" href="../../skills/popover/toast.css" />
 
-<button id="toa-text">text</button>
-<button id="toa-html">HTML</button>
-<button id="toa-node">your own buttons</button>
-<button id="toa-action">action</button>
-
-<pre id="toa-content-log" class="log"></pre>
-
 <script type="module">
   import { show } from "../../skills/popover/toast.js";
 
-  const log = (text) =>
-    document.getElementById("toa-content-log").prepend(`${text}\n`);
-
+  // knob-if content=text
   // message: text, never interpreted as HTML (safe for input of the user)
-  document.getElementById("toa-text").addEventListener("click", () => {
-    show({ message: "<b>not bold</b>: text is shown as it is" });
-  });
+  show({ message: "<b>not bold</b>: text is shown as it is" });
+  // knob-end
 
+  // knob-if content=HTML
   // html: markup
-  document.getElementById("toa-html").addEventListener("click", () => {
-    show({
-      html: 'Saved to <b>reports/2026.pdf</b>, <a href="#content">open</a>',
-      intent: "success",
-    });
+  show({
+    html: 'Saved to <b>reports/2026.pdf</b>, <a href="#content">open</a>',
+    intent: "success",
   });
+  // knob-end
 
+  // knob-if content=your own buttons
   // message: any DOM node, listeners included
-  document.getElementById("toa-node").addEventListener("click", () => {
-    const node = document.createElement("div");
-    node.innerHTML = `Your session expires in 5 minutes <button>Extend</button> <button>Sign out</button>`;
-    const [extend, signOut] = node.querySelectorAll("button");
-    const toast = show({ message: node, intent: "warning", timeout: 0 });
-    extend.addEventListener("click", () => {
-      log("Extend clicked");
-      toast.update({
-        message: "Session extended",
-        intent: "success",
-        timeout: 3000,
-      });
-    });
-    signOut.addEventListener("click", () => {
-      log("Sign out clicked");
-      toast.dismiss();
-    });
-  });
+  const node = document.createElement("div");
+  node.innerHTML = `Your session expires in 5 minutes <button>Extend</button> <button>Sign out</button>`;
+  const [extend, signOut] = node.querySelectorAll("button");
 
-  // action: a button on the right, dismisses the toast after onClick (dismiss: false keeps it)
-  document.getElementById("toa-action").addEventListener("click", () => {
-    show({
-      message: "3 files deleted",
-      action: { text: "Undo", onClick: () => log("Undo clicked") },
-      onDismiss: (expired) => log(`dismissed, expired: ${expired}`),
+  const toast = show({ message: node, intent: "warning", timeout: 0 });
+
+  extend.addEventListener("click", () => {
+    toast.update({
+      message: "Session extended",
+      intent: "success",
+      timeout: 3000,
     });
   });
+  signOut.addEventListener("click", () => {
+    toast.dismiss();
+  });
+  // knob-end
+
+  // knob-if content=action
+  // action: a button on the right, dismisses the toast after onClick (dismiss: false keeps it)
+  show({
+    message: "3 files deleted",
+    action: { text: "Undo", onClick: () => console.log("Undo clicked") },
+    onDismiss: (expired) => console.log(`dismissed, expired: ${expired}`),
+  });
+  // knob-end
+
+  // knob-if content=a long message
+  // a long message wraps
+  show({
+    message:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut eu arcu tempus, aliquam neque vitae, tempus lacus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
+    intent: "primary",
+  });
+  // knob-end
 </script>

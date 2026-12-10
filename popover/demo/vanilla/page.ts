@@ -102,6 +102,21 @@ const linkOtherFlavour = () => {
 onLocationChange(linkOtherFlavour);
 linkOtherFlavour();
 
+/** Example.press: the knobs as plain buttons, shown in the place of the example */
+function pressHtml(n: number, knobs: Knob[]) {
+  return `<div class="knobs press">${knobs
+    .map(
+      (knob) =>
+        `<div class="knob"><span class="knob-label">${knob.label ?? knob.name}</span>${knob.values
+          .map(
+            (value) =>
+              `<button type="button" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}">${knobLabel(knob, value)}</button>`,
+          )
+          .join("")}${knob.omitDefault ? `<small class="knob-note">${KNOB_DEFAULT_NOTE}</small>` : ""}</div>`,
+    )
+    .join("")}</div>`;
+}
+
 /** radios of the knobs of an example (gcp-css), the same markup as react/Page.tsx renders */
 function knobsHtml(n: number, knobs: Knob[]) {
   return `<div class="gcp-css knobs">${knobs
@@ -135,9 +150,13 @@ ${
 </div>`
     : ""
 }
-${example.knobs ? knobsHtml(i + 1, example.knobs) : ""}
+${example.knobs && !example.press ? knobsHtml(i + 1, example.knobs) : ""}
 <div class="columns">
-  <div class="live"></div>
+  ${
+    example.knobs && example.press
+      ? `<div class="live">${pressHtml(i + 1, example.knobs)}<div class="run"></div></div>`
+      : `<div class="live"></div>`
+  }
   ${
     example.code === false
       ? ""
@@ -308,7 +327,10 @@ for (const [i, example] of demo.examples.entries()) {
     );
   const html = files[0];
 
-  const area = section.querySelector<HTMLElement>(".live")!;
+  // Example.press: the buttons stay, the snippet is run next to them
+  const area = section.querySelector<HTMLElement>(
+    example.press ? ".live > .run" : ".live",
+  )!;
   if (example.height) {
     area.style.minHeight = `${example.height}px`;
   }
@@ -321,7 +343,8 @@ for (const [i, example] of demo.examples.entries()) {
   const live = isLive(html);
 
   // a live example is rendered from the editor, the other ones always run the file
-  render(area, live ? current() : original());
+  // Example.press: nothing runs before a button is pressed
+  if (!example.press) render(area, live ? current() : original());
 
   const demoCode = section.querySelector<HTMLElement>(
     ":scope > .columns > .code-tabs [data-code='demo']",
@@ -329,7 +352,9 @@ for (const [i, example] of demo.examples.entries()) {
   if (demoCode) {
     const refresh = bindEditor(demoCode, codeStore, "html", original, {
       live,
-      cue: live
+      cue: example.press
+        ? "the whole code of the button pressed on the left, nothing more is needed"
+        : live
         ? "live: edit the code, the example on the left follows"
         : "not live: this example has JavaScript, edits are not run",
       // a live example follows the editor
@@ -356,37 +381,55 @@ for (const [i, example] of demo.examples.entries()) {
     }
 
     if (example.knobs) {
-      const radios = [
-        ...section.querySelectorAll<HTMLInputElement>(":scope > .knobs input"),
+      const box = section.querySelector<HTMLElement>(".knobs")!;
+      // radios, or buttons of Example.press
+      const controls = [
+        ...box.querySelectorAll<HTMLInputElement | HTMLButtonElement>(
+          "input, button",
+        ),
       ];
       const sync = () => {
         const values = knobs();
-        for (const radio of radios) {
-          radio.checked =
-            String(values[radio.name.replace(`knob-${i + 1}-`, "")]) ===
-            radio.value;
+        for (const control of controls) {
+          const chosen =
+            String(values[control.name.replace(`knob-${i + 1}-`, "")]) ===
+            control.value;
+          if (control instanceof HTMLInputElement) control.checked = chosen;
+          else control.setAttribute("aria-pressed", String(chosen));
         }
       };
       sync();
-      // radios -> url. Edits of the code were made for other values: dropped
-      section
-        .querySelector(":scope > .knobs")!
-        .addEventListener("change", (e) => {
-          const radio = e.target as HTMLInputElement;
-          const name = radio.name.replace(`knob-${i + 1}-`, "");
-          const knob = example.knobs!.find((k) => k.name === name)!;
-          const value = knob.values.find((v) => String(v) === radio.value)!;
-          codeStore.setParam("html", null);
-          knobStore.setParam(
-            "knobs",
-            encodeKnobs(example.knobs!, { ...knobs(), [name]: value }),
-          );
+      // control -> url. Edits of the code were made for other values: dropped
+      const choose = (control: HTMLInputElement | HTMLButtonElement) => {
+        const name = control.name.replace(`knob-${i + 1}-`, "");
+        const knob = example.knobs!.find((k) => k.name === name)!;
+        const value = knob.values.find((v) => String(v) === control.value)!;
+        codeStore.setParam("html", null);
+        knobStore.setParam(
+          "knobs",
+          encodeKnobs(example.knobs!, { ...knobs(), [name]: value }),
+        );
+      };
+      if (example.press) {
+        // every press runs the code shown, also of the button pressed already
+        box.addEventListener("click", (e) => {
+          const button = (e.target as Element).closest("button");
+          if (!button) return;
+          choose(button);
+          sync();
+          refresh();
+          render(area, original());
         });
-      // url -> radios, editor, example (also back / forward)
+      } else {
+        box.addEventListener("change", (e) =>
+          choose(e.target as HTMLInputElement),
+        );
+      }
+      // url -> controls, editor, example (also back / forward, which do not press anything)
       knobStore.subscribe(() => {
         sync();
         refresh();
-        if (!live) render(area, original());
+        if (!live && !example.press) render(area, original());
       });
     }
 

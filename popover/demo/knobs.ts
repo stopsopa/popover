@@ -16,6 +16,12 @@
  * "no attribute" and "attribute with a value".
  * Its first radio is marked "(default)" and a note next to the radios says why the attribute is gone.
  *
+ * Blocks: lines between a line with "knob-if name=value" and a line with "knob-end" (both in a comment of the
+ * language, both removed) stay only when that value is chosen: one file, a different snippet for each value.
+ *
+ * Example.press: buttons instead of radios, in the place of the example. The file is only the final snippet
+ * (no buttons, no listeners): a press writes the value into it and runs it.
+ *
  * The url: ?k2=bottom-left,3000 (values of the knobs of example 2, in their order), none = defaults.
  */
 export type Knob = {
@@ -74,6 +80,22 @@ function omitAttribute(source: string, name: string) {
     .replace(new RegExp(`\\s+${attribute}`, "g"), "");
 }
 
+/** knob-if name=value ... knob-end: only the blocks of the chosen values stay, the marker lines go away */
+function chooseBlocks(source: string, values: KnobValues) {
+  if (!source.includes("knob-if")) return source;
+  let keep = true;
+  let ended = false; // the empty lines after a block go away with it
+  const lines: string[] = [];
+  for (const line of source.split("\n")) {
+    const start = line.match(/knob-if (\w+)=(.*?)\s*(?:\*\/\}?)?\s*$/);
+    if (start) keep = String(values[start[1]]) === start[2];
+    else if (line.includes("knob-end")) keep = ended = true;
+    else if (keep && !(ended && !line.trim())) lines.push(line);
+    if (line.trim() && !line.includes("knob-end")) ended = false;
+  }
+  return lines.join("\n");
+}
+
 /** the file with the values written in, see the top of this file */
 export function applyKnobs(
   source: string,
@@ -84,7 +106,10 @@ export function applyKnobs(
     name in values ? values[name] : `{{${name}}}`;
   return knobs
     .filter((knob) => knob.omitDefault && values[knob.name] === knob.values[0])
-    .reduce((text, knob) => omitAttribute(text, knob.name), source)
+    .reduce(
+      (text, knob) => omitAttribute(text, knob.name),
+      chooseBlocks(source, values),
+    )
     .split("\n")
     .filter((line) => !line.includes("useKnobs"))
     .join("\n")

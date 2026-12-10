@@ -1,32 +1,20 @@
 import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
-import type { Intent } from "../../../../skills/popover/ToasterContextProvider.tsx";
-
-const intents: Intent[] = ["none", "primary", "success", "warning", "danger"];
+import { useKnobs } from "../../knobs.tsx";
 
 export default function Basic() {
   const { show } = useToaster();
+  const knob = useKnobs();
 
   return (
-    <>
-      {intents.map((intent) => (
-        <button
-          key={intent}
-          onClick={() => show({ message: `Intent: ${intent}`, intent })}
-        >
-          {intent}
-        </button>
-      ))}
-      <button
-        onClick={() =>
-          show({
-            message:
-              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut eu arcu tempus, aliquam neque vitae, tempus lacus. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae.",
-            intent: "primary",
-          })
-        }
-      >
-        a long message
-      </button>
-    </>
+    <button
+      onClick={() =>
+        show({
+          message: `Intent: ${knob("intent")}`,
+          intent: knob("intent"),
+        })
+      }
+    >
+      show()
+    </button>
   );
 }

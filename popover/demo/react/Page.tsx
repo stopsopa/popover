@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
 import LZString from "lz-string";
@@ -147,6 +147,20 @@ function ExampleBody({
   const knobs = example.knobs || [];
   const values = knobValues(knobs, knobParams.knobs);
 
+  // Example.press: a press of a knob button waits here until the component has its value, then clicks its button
+  const hidden = useRef<HTMLDivElement>(null);
+  const pressed = useRef<string | null | undefined>(undefined);
+  const [, again] = useState(0);
+  useEffect(() => {
+    if (pressed.current !== encodeKnobs(knobs, values)) return;
+    pressed.current = undefined;
+    // one button, or one for each value of the first knob (knob-if blocks): the one of the chosen value
+    const buttons =
+      hidden.current?.querySelectorAll<HTMLElement>(":scope > button") ?? [];
+    const index = knobs[0].values.indexOf(values[knobs[0].name]);
+    (buttons.length > 1 ? buttons[index] : buttons[0])?.click();
+  });
+
   return (
     <section className="example" id={example.name}>
       <div
@@ -168,7 +182,7 @@ function ExampleBody({
           <label htmlFor={`variant-${number}`}>{example.variant.label}</label>
         </div>
       )}
-      {example.knobs && (
+      {example.knobs && !example.press && (
         <div className="gcp-css knobs">
           {knobs.map((knob) => (
             <div className="knob" key={knob.name}>
@@ -207,9 +221,41 @@ function ExampleBody({
           className="live"
           style={example.height ? { minHeight: example.height } : undefined}
         >
-          <KnobsContext.Provider value={values}>
-            <Component />
-          </KnobsContext.Provider>
+          {example.press && (
+            <div className="knobs press">
+              {knobs.map((knob) => (
+                <div className="knob" key={knob.name}>
+                  <span className="knob-label">{knob.label ?? knob.name}</span>
+                  {knob.values.map((value) => (
+                    <button
+                      type="button"
+                      key={String(value)}
+                      id={knobId(number, knob.name, value)}
+                      aria-pressed={values[knob.name] === value}
+                      onClick={() => {
+                        const next = { ...values, [knob.name]: value };
+                        pressed.current = encodeKnobs(knobs, next);
+                        setCode("tsx", null);
+                        setKnobs("knobs", pressed.current);
+                        again((n) => n + 1); // the same button again: no change of the url
+                      }}
+                    >
+                      {knobLabel(knob, value)}
+                    </button>
+                  ))}
+                  {knob.omitDefault && (
+                    <small className="knob-note">{KNOB_DEFAULT_NOTE}</small>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {/* Example.press: the component is its code, the buttons above click its button */}
+          <div ref={hidden} hidden={example.press}>
+            <KnobsContext.Provider value={values}>
+              <Component />
+            </KnobsContext.Provider>
+          </div>
         </div>
         {example.code !== false && (
           // the open sub-tab is the same for every example, kept in the url (?c=1)
@@ -225,6 +271,8 @@ function ExampleBody({
                 source={applyKnobs(source.trim(), values, knobs)}
                 param="tsx"
               >
+                {example.press &&
+                  "the whole code of the button pressed on the left. "}
                 not live: source of the component. To edit and see the result
                 use{" "}
                 <a href={`../vanilla/${demo.slug}.html${search}`}>

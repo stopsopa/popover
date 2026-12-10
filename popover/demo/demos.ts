@@ -25,6 +25,13 @@ export type Example = {
   variant?: { name: string; label: string };
   /** radios above the example which change values in its code (see knobs.ts) */
   knobs?: Knob[];
+  /**
+   * the knobs are buttons in the place of the example, and the file is nothing but the final snippet: a press
+   * writes the value into the code and runs exactly that code (native JS), nothing runs when the page loads.
+   * React: the component is not shown, the press clicks its button (several buttons, one for each value of
+   * the first knob in "knob-if" blocks: the one of the chosen value)
+   */
+  press?: boolean;
   /** native features this example presents, keys of `features` below: links to caniuse and MDN compat tables */
   compat?: Feature[];
 };
@@ -775,16 +782,38 @@ export const demos: Demo[] = [
         name: "basic",
         title: "show({ message, intent })",
         compat: ["popover", "startingStyle"],
-        text: `<p>Intents: <code>none</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>: the icon and its color. The countdown waits while the mouse is over a toast.</p>`,
+        knobs: [
+          {
+            name: "intent",
+            values: ["none", "primary", "success", "warning", "danger"],
+            omitDefault: true,
+          },
+        ],
+        press: true,
+        text: `<p>Intents: <code>none</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>: the icon and its color. Press one: the code is all it takes to show that toast. The countdown waits while the mouse is over a toast.</p>`,
       },
       {
         name: "content",
         title: "Text, HTML, your own buttons, actions",
+        knobs: [
+          {
+            name: "content",
+            values: [
+              "text",
+              "HTML",
+              "your own buttons",
+              "action",
+              "a long message",
+            ],
+          },
+        ],
+        press: true,
         text: `
 <p>
   <code>message</code> as a string is text: safe for anything typed by the user. <code>html</code> is markup.
   <code>message</code> as a DOM node (native JS) or any React node (React, rendered with a portal) can hold your
   own buttons with their handlers. <code>action</code> adds text buttons on the right, in the Google Cloud style.
+  Press one: the code is all it takes to show that toast.
 </p>`,
       },
       {

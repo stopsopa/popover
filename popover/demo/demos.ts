@@ -811,11 +811,13 @@ export const demos: Demo[] = [
               "bottom",
               "bottom-right",
             ],
+            omitDefault: true,
           },
           {
             name: "timeout",
             label: "timeout (ms)",
             values: [5000, 2000, 10000, 0],
+            omitDefault: true,
           },
         ],
         text: `<p>Six positions, one stack each: toasts with different positions can be on the screen at once. Both options win over the defaults of the toaster. The radios write the values into the code. <code>timeout: 0</code>: until dismissed.</p>`,
@@ -827,6 +829,7 @@ export const demos: Demo[] = [
           {
             name: "theme",
             values: ["light", "dark", "auto", "tinted", "accent", "brand"],
+            omitDefault: true,
           },
         ],
         text: `

@@ -254,7 +254,7 @@ function ExampleBody({
             </div>
           )}
           {/* Example.press: the component is its code, the buttons above click its button */}
-          <div ref={hidden} hidden={example.press}>
+          <div ref={hidden} className="run" hidden={example.press}>
             <KnobsContext.Provider value={values}>
               <Component />
             </KnobsContext.Provider>

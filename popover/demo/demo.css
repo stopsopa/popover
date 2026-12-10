@@ -111,6 +111,65 @@ kbd {
   gap: 24px;
   align-items: start;
 }
+/*
+  An example with code: two columns. Left: the explanation (alerts), the controls and the example, right: the
+  editor, from the top of the tab (it was pushed down by the texts above it). .columns stays in the markup
+  but makes no box, so its two children are placed by this grid. The last row takes what the editor adds.
+*/
+@media (min-width: 900px) {
+  .example:has(> .columns > .code-tabs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+  }
+  .example:has(> .columns > .code-tabs) > .columns {
+    display: contents;
+  }
+  .example:has(> .columns > .code-tabs) > *,
+  .example:has(> .columns > .code-tabs) > .columns > .live {
+    grid-column: 1;
+  }
+  .example:has(> .columns > .code-tabs) > .columns > .code-tabs {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+/*
+  An example which brings its own editor (.code inside of .live: "The grid" of positions): the same two
+  columns, the alerts and its controls on the left, its editor on the right. .live makes no box there, so the
+  draggable boxes are placed from the corner of the whole example (at every width: one set of positions).
+*/
+.example:has(> .columns > .live .code) {
+  position: relative;
+}
+.example:has(> .columns > .live .code) > .columns > .live {
+  position: static;
+}
+@media (min-width: 900px) {
+  .example:has(> .columns > .live .code) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+    min-height: 600px; /* room for the draggable boxes and their popovers */
+  }
+  .example:has(> .columns > .live .code) > .columns,
+  .example:has(> .columns > .live .code) > .columns > .live,
+  .example:has(> .columns > .live .code) > .columns > .live > .run {
+    display: contents;
+  }
+  .example:has(> .columns > .live .code) > .text,
+  .example:has(> .columns > .live .code) .grid-controls {
+    grid-column: 1;
+  }
+  .example:has(> .columns > .live .code) .live .code {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
 /* where the example is rendered. position: relative: draggable boxes are absolute inside of it */
 .live {
   position: relative;

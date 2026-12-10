@@ -152,7 +152,7 @@ page.innerHTML = `
       <p>
         The names people use for UI components (in design systems, issue trackers, job ads) and which pieces of
         these demos build them. The last column: a small agent skill for that one component, one for plain HTML / JS
-        and one for React (the big <code>popover</code> skill has all of them in one file; the last row: a skill of another repository), then the command which installs it: "local" copies it as shown (into your project), "global" with <code>-g</code> at the end (for all your projects). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows.
+        and one for React (the big <code>popover</code> skill has all of them in one file; the last row: a skill of another repository), then the command which installs it: "local" copies it as shown (into your project), "global" with <code>-g</code> at the end (for all your projects). Press the icon next to a name to see what the component does (press it again to close), then arrow up / down to go through the rows (page up / down: 5 rows, home / end: the first / last row).
       </p>
       <table class="compare">
         <thead>

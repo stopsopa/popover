@@ -49,6 +49,9 @@ export type PreviewOptions = {
   home: readonly number[];
 };
 
+/** rows of one page up / page down */
+const PAGE = 5;
+
 const escape = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -56,7 +59,7 @@ const escape = (text: string) =>
 export function icon(name: string) {
   const id = slug(name);
   if (!has(id)) return "";
-  return `<button type="button" class="anim-icon" data-anim="${id}" data-anim-name="${escape(name)}" aria-pressed="false" aria-controls="${ID}" title="show the animation (then: arrow up / down)" aria-label="animation: ${escape(name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 6.4v7.2l5.8-3.6z" fill="currentColor" /></svg></button>`;
+  return `<button type="button" class="anim-icon" data-anim="${id}" data-anim-name="${escape(name)}" aria-pressed="false" aria-controls="${ID}" title="show the animation (then: arrow up / down, page up / down, home / end)" aria-label="animation: ${escape(name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 6.4v7.2l5.8-3.6z" fill="currentColor" /></svg></button>`;
 }
 
 export function preview({ get, set, speed, home }: PreviewOptions) {
@@ -81,7 +84,7 @@ export function preview({ get, set, speed, home }: PreviewOptions) {
       <output></output>
     </label>
     <datalist id="${ID}-speeds"><option value="1"></option></datalist>
-    <small>arrow up / down: previous / next component</small>`;
+    <small>arrow up / down: previous / next component, page up / down: ${PAGE} rows, home / end: first / last</small>`;
   document.body.append(popover);
 
   const title = popover.querySelector("h3")!;
@@ -177,9 +180,19 @@ export function preview({ get, set, speed, home }: PreviewOptions) {
     set({ anim: id === get().anim ? "" : id });
   });
 
-  // arrow up / down: the previous / next row
+  // arrow up / down: the previous / next row, page up / down: a few rows, home / end: the first / last.
+  // No wrapping: on the first and on the last row it stays there
+  const moves: Record<string, (index: number, last: number) => number> = {
+    ArrowDown: (index) => index + 1,
+    ArrowUp: (index) => index - 1,
+    PageDown: (index) => index + PAGE,
+    PageUp: (index) => index - PAGE,
+    Home: () => 0,
+    End: (_, last) => last,
+  };
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const move = moves[event.key];
+    if (!move) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
       return;
     }
@@ -196,8 +209,11 @@ export function preview({ get, set, speed, home }: PreviewOptions) {
     if (!from) return;
     event.preventDefault();
     const index = list.findIndex((button) => button.dataset.anim === from);
-    const step = event.key === "ArrowDown" ? 1 : -1;
-    const next = list[(index + step + list.length) % list.length];
+    const last = list.length - 1;
+    // the one which plays is in another tab (index -1): any key starts from the first row here
+    const to = index < 0 ? 0 : Math.min(Math.max(move(index, last), 0), last);
+    if (to === index) return;
+    const next = list[to];
     set({ anim: next.dataset.anim! });
     next.focus({ preventScroll: true });
     next.closest("tr")?.scrollIntoView({ block: "nearest" });

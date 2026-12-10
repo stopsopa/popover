@@ -1,49 +1,28 @@
 <link rel="stylesheet" href="../../skills/popover/toast.css" />
 
-<!-- the theme of all toasts of this toaster (the radios above write it here). Also: per toast show({ theme }),
+<!-- the theme of all toasts of this toaster. Also: per toast show({ theme }),
      for every toaster: import { defaults } from "toast.js"; defaults.theme = "dark" -->
-<popover-toaster
-  id="toa-themed"
-  theme="{{theme}}"
-  position="bottom-right"
-></popover-toaster>
-
-<button data-intent="none">none</button>
-<button data-intent="primary">primary</button>
-<button data-intent="success">success</button>
-<button data-intent="warning">warning</button>
-<button data-intent="danger">danger</button>
-<button id="toa-colors">own colors</button>
+<popover-toaster id="toa-themed" theme="{{theme}}"></popover-toaster>
 
 <script type="module">
   import "../../skills/popover/toast.js";
 
   const toaster = document.getElementById("toa-themed");
 
-  document.querySelectorAll("#toa-themed ~ [data-intent]").forEach((button) => {
-    button.addEventListener("click", () => {
-      toaster.show({
-        message: `Intent: ${button.dataset.intent}`,
-        intent: button.dataset.intent,
-        action: { text: "Undo", onClick: () => {} },
-      });
-    });
-  });
-
-  // single colors over the theme: any of background, color, border, action, hover, primary, success,
-  // warning, danger, accent (custom properties --toast-<name> of toast.css)
-  document.getElementById("toa-colors").addEventListener("click", () => {
-    toaster.show({
-      message: "Colors of your brand",
-      intent: "success",
-      colors: {
-        background: "#fff8e1",
-        color: "#5d4037",
-        border: "#ffe082",
-        action: "#e65100",
-        success: "#2e7d32",
-      },
-      action: { text: "Got it", onClick: () => {} },
-    });
+  toaster.show({
+    message: "Intent: {{intent}}",
+    intent: knob("intent"),
+    // knob-if colors=own colors
+    // single colors over the theme: any of background, color, border, action, hover, primary, success,
+    // warning, danger, accent (custom properties --toast-<name> of toast.css)
+    colors: {
+      background: "#fff8e1",
+      color: "#5d4037",
+      border: "#ffe082",
+      action: "#e65100",
+      success: "#2e7d32",
+    },
+    // knob-end
+    action: { text: "Undo", onClick: () => {} },
   });
 </script>

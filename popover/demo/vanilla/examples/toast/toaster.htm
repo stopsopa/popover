@@ -1,5 +1,6 @@
 <link rel="stylesheet" href="../../skills/popover/toast.css" />
 
+<!-- knob-if code=defaults of a toaster -->
 <!--
   a toaster with its own defaults (any number of them on a page). Attributes: position, timeout, intent,
   max-toasts. Property .defaults: any option of show(), wins over the attributes
@@ -11,26 +12,27 @@
   max-toasts="3"
 ></popover-toaster>
 
-<button id="toa-mine-show">toaster.show()</button>
-<button id="toa-global">change defaults of all toasters</button>
-
 <script type="module">
-  import { defaults } from "../../skills/popover/toast.js";
+  import "../../skills/popover/toast.js";
 
   const toaster = document.getElementById("toa-mine");
-  let n = 0;
 
-  // bottom-left, 8 s, at most 3 at once: the oldest goes
-  document.getElementById("toa-mine-show").addEventListener("click", () => {
-    toaster.show({ message: `toast ${++n} of the toaster #toa-mine` });
-  });
+  // bottom-left, 8 s, at most 3 at once: the oldest goes, so "toast 1" is not there
+  for (const n of [1, 2, 3, 4]) {
+    toaster.show({ message: `toast ${n} of the toaster #toa-mine` });
+  }
+</script>
+<!-- knob-end -->
+<!-- knob-if code=defaults of all toasters -->
+<script type="module">
+  import { show, defaults } from "../../skills/popover/toast.js";
 
   // the module defaults: below the settings of every toaster (built in: top-right, 5000 ms, intent "none")
-  document.getElementById("toa-global").addEventListener("click", () => {
-    defaults.intent = "primary";
-    toaster.show({
-      message:
-        'defaults.intent = "primary": used by every toaster which does not set its own',
-    });
+  defaults.intent = "primary";
+
+  show({
+    message:
+      'defaults.intent = "primary": used by every toaster which does not set its own',
   });
 </script>
+<!-- knob-end -->

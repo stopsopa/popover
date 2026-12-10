@@ -154,10 +154,13 @@ function ExampleBody({
   useEffect(() => {
     if (pressed.current !== encodeKnobs(knobs, values)) return;
     pressed.current = undefined;
-    // one button, or one for each value of the first knob (knob-if blocks): the one of the chosen value
+    // one button, or one for each value of the knob of the knob-if blocks: the one of the chosen value
     const buttons =
       hidden.current?.querySelectorAll<HTMLElement>(":scope > button") ?? [];
-    const index = knobs[0].values.indexOf(values[knobs[0].name]);
+    const blocks =
+      knobs.find((knob) => source.includes(`knob-if ${knob.name}=`)) ??
+      knobs[0];
+    const index = blocks.values.indexOf(values[blocks.name]);
     (buttons.length > 1 ? buttons[index] : buttons[0])?.click();
   });
 

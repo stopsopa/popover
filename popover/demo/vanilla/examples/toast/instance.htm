@@ -1,67 +1,65 @@
 <link rel="stylesheet" href="../../skills/popover/toast.css" />
 
-<button id="toa-upload">upload</button>
-<button id="toa-dismiss" disabled>instance.dismiss()</button>
-<button id="toa-many">3 toasts</button>
-<button id="toa-key">key: "clicks"</button>
-<button id="toa-clear">clear()</button>
-<span id="toa-count"></span>
-
 <script type="module">
-  import { show, clear, getToasts } from "../../skills/popover/toast.js";
+  // knob-if code=update()
+  import { show } from "../../skills/popover/toast.js";
 
-  let instance;
-  const dismissButton = document.getElementById("toa-dismiss");
-
-  document.getElementById("toa-upload").addEventListener("click", () => {
-    instance?.dismiss();
-    // timeout: 0 - stays until dismissed
-    instance = show({
-      message: "Uploading 0%",
-      timeout: 0,
-      closeButton: false,
-      onDismiss: () => (dismissButton.disabled = true),
-    });
-    dismissButton.disabled = false;
-    let percent = 0;
-    const timer = setInterval(() => {
-      percent += 20;
-      if (percent < 100) {
-        instance.update({ message: `Uploading ${percent}%` }); // in place, no new toast
-        return;
-      }
-      clearInterval(timer);
-      instance.update({
-        message: "Uploaded",
-        intent: "success",
-        timeout: 3000,
-        closeButton: true,
-      });
-    }, 700);
+  // timeout: 0 - stays until dismissed
+  const toast = show({
+    message: "Uploading 0%",
+    timeout: 0,
+    closeButton: false,
   });
 
-  dismissButton.addEventListener("click", () => instance?.dismiss()); // animated, returns a promise
+  let percent = 0;
+  const timer = setInterval(() => {
+    percent += 20;
+    if (percent < 100) {
+      toast.update({ message: `Uploading ${percent}%` }); // in place, no new toast
+      return;
+    }
+    clearInterval(timer);
+    toast.update({
+      message: "Uploaded",
+      intent: "success",
+      timeout: 3000,
+      closeButton: true,
+    });
+  }, 700);
+  // knob-end
+  // knob-if code=dismiss()
+  import { show } from "../../skills/popover/toast.js";
+
+  const toast = show({ message: "Dismissed from code in 2 seconds", timeout: 0 });
+
+  // animated, returns a promise
+  setTimeout(() => toast.dismiss(), 2000);
+  // knob-end
+  // knob-if code=key
+  import { show } from "../../skills/popover/toast.js";
+
+  // the same key: updates the toast which is on the screen instead of adding another one (press again)
+  show({
+    key: "saved",
+    message: `Saved at ${new Date().toLocaleTimeString()}, still one toast`,
+  });
+  // knob-end
+  // knob-if code=3 toasts
+  import { show } from "../../skills/popover/toast.js";
 
   // three which stay, for clear()
-  document.getElementById("toa-many").addEventListener("click", () => {
-    for (const n of [1, 2, 3]) show({ message: `toast ${n}`, timeout: 0 });
-  });
+  for (const n of [1, 2, 3]) show({ message: `toast ${n}`, timeout: 0 });
+  // knob-end
+  // knob-if code=clear()
+  import { clear } from "../../skills/popover/toast.js";
 
-  // the same key: updates the toast which is on the screen instead of adding another one
-  let clicks = 0;
-  document.getElementById("toa-key").addEventListener("click", () => {
-    show({
-      key: "clicks",
-      message: `clicked ${++clicks} times, still one toast`,
-    });
-  });
+  // dismisses all toasts
+  clear();
+  // knob-end
+  // knob-if code=getToasts()
+  import { show, getToasts } from "../../skills/popover/toast.js";
 
-  document.getElementById("toa-clear").addEventListener("click", () => clear());
-
-  setInterval(
-    () =>
-      (document.getElementById("toa-count").textContent =
-        `getToasts(): ${getToasts().length}`),
-    300,
-  );
+  // the toasts which are on the screen
+  show({ message: `getToasts(): ${getToasts().length} on the screen` });
+  // knob-end
 </script>

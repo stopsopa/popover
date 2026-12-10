@@ -18,6 +18,7 @@
  *
  * Blocks: lines between a line with "knob-if name=value" and a line with "knob-end" (both in a comment of the
  * language, both removed) stay only when that value is chosen: one file, a different snippet for each value.
+ * "knob-hide" ... "knob-end": never shown (React: what only the demo page needs to run all the blocks).
  *
  * Example.press: buttons instead of radios, in the place of the example. The file is only the final snippet
  * (no buttons, no listeners): a press writes the value into it and runs it.
@@ -82,13 +83,14 @@ function omitAttribute(source: string, name: string) {
 
 /** knob-if name=value ... knob-end: only the blocks of the chosen values stay, the marker lines go away */
 function chooseBlocks(source: string, values: KnobValues) {
-  if (!source.includes("knob-if")) return source;
+  if (!/knob-(if|hide)/.test(source)) return source;
   let keep = true;
   let ended = false; // the empty lines after a block go away with it
   const lines: string[] = [];
   for (const line of source.split("\n")) {
-    const start = line.match(/knob-if (\w+)=(.*?)\s*(?:\*\/\}?)?\s*$/);
+    const start = line.match(/knob-if (\w+)=(.*?)\s*(?:\*\/\}?|-->)?\s*$/);
     if (start) keep = String(values[start[1]]) === start[2];
+    else if (line.includes("knob-hide")) keep = false;
     else if (line.includes("knob-end")) keep = ended = true;
     else if (keep && !(ended && !line.trim())) lines.push(line);
     if (line.trim() && !line.includes("knob-end")) ended = false;

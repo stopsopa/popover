@@ -29,7 +29,7 @@ export type Example = {
    * the knobs are buttons in the place of the example, and the file is nothing but the final snippet: a press
    * writes the value into the code and runs exactly that code (native JS), nothing runs when the page loads.
    * React: the component is not shown, the press clicks its button (several buttons, one for each value of
-   * the first knob in "knob-if" blocks: the one of the chosen value)
+   * the knob of its "knob-if" blocks: the one of the chosen value)
    */
   press?: boolean;
   /** native features this example presents, keys of `features` below: links to caniuse and MDN compat tables */
@@ -819,11 +819,26 @@ export const demos: Demo[] = [
       {
         name: "instance",
         title: "instance.update(), dismiss(), keys, clear()",
+        knobs: [
+          {
+            name: "code",
+            values: [
+              "update()",
+              "dismiss()",
+              "key",
+              "3 toasts",
+              "clear()",
+              "getToasts()",
+            ],
+          },
+        ],
+        press: true,
         text: `
 <p>
   <code>timeout: 0</code> keeps the toast until it is dismissed. <code>update()</code> changes it in place, as does
   <code>show()</code> with the <code>key</code> of a toast on the screen. <code>dismiss()</code> plays the exit
-  animation and returns a promise.
+  animation and returns a promise. <code>clear()</code> dismisses all of them ("3 toasts" first),
+  <code>getToasts()</code> returns those on the screen. Press one: the code is all it takes.
 </p>`,
       },
       {
@@ -860,25 +875,44 @@ export const demos: Demo[] = [
             values: ["light", "dark", "auto", "tinted", "accent", "brand"],
             omitDefault: true,
           },
+          {
+            name: "intent",
+            values: ["none", "primary", "success", "warning", "danger"],
+            omitDefault: true,
+          },
+          {
+            name: "colors",
+            values: ["of the theme", "own colors"],
+            omitDefault: true,
+          },
         ],
+        press: true,
         text: `
 <p>
   Light by default. Presets: <code>dark</code>, <code>auto</code> (light or dark, as the system of the user),
   <code>tinted</code> (background in the color of the intent), <code>accent</code> (a stripe of that color),
   <code>brand</code> (filled blue). Your own: <code>.toast[data-theme="mine"] { --toast-background: ... }</code>.
   <code>colors</code> sets single colors over any theme ("own colors"). Both are settings like the others: per
-  toast, per toaster / provider (this example: its own, bottom-right), or <code>defaults.theme</code> for all.
+  toast, per toaster / provider (this example: its own), or <code>defaults.theme</code> for all. Press one: the
+  code is all it takes to show that toast.
 </p>`,
       },
       {
         name: "toaster",
         title: "Defaults of a toaster, defaults of all",
+        knobs: [
+          {
+            name: "code",
+            values: ["defaults of a toaster", "defaults of all toasters"],
+          },
+        ],
+        press: true,
         text: `
 <p>
   Native JS: a <code>&lt;popover-toaster&gt;</code> element with attributes, and its methods. React: a
   <code>&lt;ToasterContextProvider&gt;</code> with props (providers can be nested, <code>useToaster()</code> gives
-  the closest). This one: bottom-left, 8 seconds, at most 3 toasts. The page has its own provider too, in
-  <code>main.tsx</code>.
+  the closest). This one: bottom-left, 8 seconds, at most 3 toasts (4 are shown, the oldest goes). The page has
+  its own provider too, in <code>main.tsx</code>. Press one: the code is all it takes.
 </p>`,
       },
     ],

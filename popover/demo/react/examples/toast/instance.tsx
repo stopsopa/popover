@@ -1,82 +1,103 @@
-import { useEffect, useRef, useState } from "react";
-
 import { useToaster } from "../../../../skills/popover/ToasterContextProvider.tsx"; // the provider wraps the whole page: demo/react/main.tsx
-import type { ReactToastInstance } from "../../../../skills/popover/ToasterContextProvider.tsx";
 
 export default function Instance() {
-  const { show, clear, getToasts } = useToaster();
-  const instance = useRef<ReactToastInstance | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [count, setCount] = useState(0);
-  const clicks = useRef(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => setCount(getToasts().length), 300);
-    return () => clearInterval(timer);
-  }, [getToasts]);
-
-  function upload() {
-    instance.current?.dismiss();
-    // timeout: 0 - stays until dismissed
-    const toast = show({
-      message: "Uploading 0%",
-      timeout: 0,
-      closeButton: false,
-      onDismiss: () => setUploading(false),
-    });
-    instance.current = toast;
-    setUploading(true);
-    let percent = 0;
-    const timer = setInterval(() => {
-      percent += 20;
-      if (percent < 100) {
-        toast.update({
-          message: (
-            <>
-              Uploading <b>{percent}%</b>
-            </>
-          ),
-        }); // in place, no new toast
-        return;
-      }
-      clearInterval(timer);
-      toast.update({
-        message: "Uploaded",
-        intent: "success",
-        timeout: 3000,
-        closeButton: true,
-      });
-    }, 700);
-  }
+  const toaster = useToaster();
 
   return (
     <>
-      <button onClick={upload}>upload</button>
-      {/* animated, returns a promise */}
-      <button disabled={!uploading} onClick={() => instance.current?.dismiss()}>
-        instance.dismiss()
+      {/* knob-if code=update() */}
+      <button
+        onClick={() => {
+          // timeout: 0 - stays until dismissed
+          const toast = toaster.show({
+            message: "Uploading 0%",
+            timeout: 0,
+            closeButton: false,
+          });
+
+          let percent = 0;
+          const timer = setInterval(() => {
+            percent += 20;
+            if (percent < 100) {
+              // in place, no new toast
+              toast.update({
+                message: (
+                  <>
+                    Uploading <b>{percent}%</b>
+                  </>
+                ),
+              });
+              return;
+            }
+            clearInterval(timer);
+            toast.update({
+              message: "Uploaded",
+              intent: "success",
+              timeout: 3000,
+              closeButton: true,
+            });
+          }, 700);
+        }}
+      >
+        upload
       </button>
+      {/* knob-end */}
+      {/* knob-if code=dismiss() */}
+      <button
+        onClick={() => {
+          const toast = toaster.show({
+            message: "Dismissed from code in 2 seconds",
+            timeout: 0,
+          });
+
+          // animated, returns a promise
+          setTimeout(() => toast.dismiss(), 2000);
+        }}
+      >
+        show, then dismiss()
+      </button>
+      {/* knob-end */}
+      {/* knob-if code=key */}
+      {/* the same key: updates the toast which is on the screen instead of adding another one (press again) */}
+      <button
+        onClick={() =>
+          toaster.show({
+            key: "saved",
+            message: `Saved at ${new Date().toLocaleTimeString()}, still one toast`,
+          })
+        }
+      >
+        save
+      </button>
+      {/* knob-end */}
+      {/* knob-if code=3 toasts */}
       {/* three which stay, for clear() */}
       <button
         onClick={() =>
-          [1, 2, 3].forEach((n) => show({ message: `toast ${n}`, timeout: 0 }))
+          [1, 2, 3].forEach((n) =>
+            toaster.show({ message: `toast ${n}`, timeout: 0 }),
+          )
         }
       >
         3 toasts
       </button>
-      {/* the same key: updates the toast which is on the screen instead of adding another one */}
+      {/* knob-end */}
+      {/* knob-if code=clear() */}
+      {/* dismisses all toasts */}
+      <button onClick={() => toaster.clear()}>clear()</button>
+      {/* knob-end */}
+      {/* knob-if code=getToasts() */}
+      {/* the toasts which are on the screen */}
       <button
         onClick={() =>
-          show({
-            key: "clicks",
-            message: `clicked ${++clicks.current} times, still one toast`,
+          toaster.show({
+            message: `getToasts(): ${toaster.getToasts().length} on the screen`,
           })
         }
       >
-        key: "clicks"
+        getToasts()
       </button>
-      <button onClick={() => clear()}>clear()</button>{" "}
-      <span>getToasts(): {count}</span>
+      {/* knob-end */}
     </>
   );
 }

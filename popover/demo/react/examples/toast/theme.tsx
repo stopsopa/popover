@@ -2,37 +2,36 @@ import {
   ToasterContextProvider,
   useToaster,
 } from "../../../../skills/popover/ToasterContextProvider.tsx";
-import type { Intent } from "../../../../skills/popover/ToasterContextProvider.tsx";
+import type { Intent } from "../../../../skills/popover/ToasterContextProvider.tsx"; // useKnobs: the type is for the demo page only
 import { useKnobs } from "../../knobs.tsx";
 
-const intents: Intent[] = ["none", "primary", "success", "warning", "danger"];
-
-function Buttons() {
+function Show() {
   const { show } = useToaster();
+  const knob = useKnobs();
 
   return (
     <>
-      {intents.map((intent) => (
-        <button
-          key={intent}
-          onClick={() =>
-            show({
-              message: `Intent: ${intent}`,
-              intent,
-              action: { text: "Undo", onClick: () => {} },
-            })
-          }
-        >
-          {intent}
-        </button>
-      ))}
-      {/* single colors over the theme: any of background, color, border, action, hover, primary, success,
-          warning, danger, accent (custom properties --toast-<name> of toast.css) */}
+      {/* knob-if colors=of the theme */}
       <button
         onClick={() =>
           show({
-            message: "Colors of your brand",
-            intent: "success",
+            message: `Intent: ${knob("intent")}`,
+            intent: knob<Intent>("intent"),
+            action: { text: "Undo", onClick: () => {} },
+          })
+        }
+      >
+        show()
+      </button>
+      {/* knob-end */}
+      {/* knob-if colors=own colors */}
+      <button
+        onClick={() =>
+          show({
+            message: `Intent: ${knob("intent")}`,
+            intent: knob<Intent>("intent"),
+            // single colors over the theme: any of background, color, border, action, hover, primary, success,
+            // warning, danger, accent (custom properties --toast-<name> of toast.css)
             colors: {
               background: "#fff8e1",
               color: "#5d4037",
@@ -40,24 +39,24 @@ function Buttons() {
               action: "#e65100",
               success: "#2e7d32",
             },
-            action: { text: "Got it", onClick: () => {} },
+            action: { text: "Undo", onClick: () => {} },
           })
         }
       >
-        own colors
+        show()
       </button>
+      {/* knob-end */}
     </>
   );
 }
 
-// the theme of all toasts of this provider (the radios above write it here). Also: per toast show({ theme }),
+// the theme of all toasts of this provider. Also: per toast show({ theme }),
 // for every provider: import { defaults } from "toast.js"; defaults.theme = "dark"
 export default function Theme() {
   const knob = useKnobs();
-
   return (
-    <ToasterContextProvider theme={knob("theme")} position="bottom-right">
-      <Buttons />
+    <ToasterContextProvider theme={knob("theme")}>
+      <Show />
     </ToasterContextProvider>
   );
 }

@@ -8,8 +8,8 @@
  * KEEP IT UP TO DATE: a new demo, example or way of using it = a new / changed entry here.
  *
  * Links to the demos: to("slug/name", "text") - the tab of that example, to("slug", "text") - the page,
- * to("slug/name", "text", true) - the tab with "Use it in your project" open. The flavour (native JS /
- * React) is chosen on the guide page. A link to a demo or example which does not exist is shown in red.
+ * to("slug/name", "text", true) - the tab with "Use it in your project" open. They open the native JS flavour
+ * (every demo page links to its React twin). A link to a demo or example which does not exist is shown in red.
  */
 export const to = (target: string, text: string, use = false) =>
   `<a data-to="${target}"${use ? " data-use" : ""}>${text}</a>`;
@@ -814,6 +814,6 @@ export const useCases: UseCase[] = [
   {
     title: "React project",
     situation: "The same in a React + TypeScript application.",
-    solution: `Every example has its React flavour (switch above). Import popover.css / popover.js once in main.tsx and copy popover-react.d.ts for the types of interestfor: ${to("hover/interestfor", "example", true)}.`,
+    solution: `Every example has its React flavour (the link "the same in React" on the demo page). Import popover.css / popover.js once in main.tsx and copy popover-react.d.ts for the types of interestfor: ${to("hover/interestfor", "example", true)}.`,
   },
 ];

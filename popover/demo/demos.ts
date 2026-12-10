@@ -961,11 +961,12 @@ export const demos: Demo[] = [
         name: "backdrop",
         title: "Backdrop: blocking or not, click to dismiss",
         knobs: [
-          { name: "backdrop", values: [true, false] },
+          { name: "backdrop", values: [true, false], omitDefault: true },
           {
             name: "dismiss",
             label: "light-dismiss (a click on the backdrop closes)",
             values: [false, true],
+            omitDefault: true,
           },
         ],
         text: `
@@ -979,7 +980,13 @@ export const demos: Demo[] = [
       {
         name: "width",
         title: "Width: one attribute",
-        knobs: [{ name: "width", values: ["500px", "320px", "90%", "60rem"] }],
+        knobs: [
+          {
+            name: "width",
+            values: ["500px", "320px", "90%", "60rem"],
+            omitDefault: true,
+          },
+        ],
         text: `
 <p>
   Any css length, <code>500px</code> when not given. Percents are of the window. The modal is never wider than
@@ -1005,6 +1012,7 @@ export const demos: Demo[] = [
           {
             name: "animation",
             values: ["none", "scale", "fade", "slide-up", "slide-down"],
+            omitDefault: true,
           },
         ],
         text: `
@@ -1020,7 +1028,11 @@ export const demos: Demo[] = [
         name: "buttons",
         title: "Any buttons, on the left or on the right",
         knobs: [
-          { name: "buttons", values: ["right", "left", "center", "between"] },
+          {
+            name: "buttons",
+            values: ["right", "left", "center", "between"],
+            omitDefault: true,
+          },
         ],
         text: `
 <p>
@@ -1033,7 +1045,12 @@ export const demos: Demo[] = [
         name: "header",
         title: "Header: text, markup, long titles, no ×",
         knobs: [
-          { name: "close", label: "close-button", values: [true, false] },
+          {
+            name: "close",
+            label: "close-button",
+            values: [true, false],
+            omitDefault: true,
+          },
         ],
         text: `
 <p>

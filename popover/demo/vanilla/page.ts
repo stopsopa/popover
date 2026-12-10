@@ -15,7 +15,14 @@ import {
   pageConfig,
   variantConfig,
 } from "../urlState.ts";
-import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
+import {
+  applyKnobs,
+  encodeKnobs,
+  knobId,
+  knobLabel,
+  knobValues,
+  KNOB_DEFAULT_NOTE,
+} from "../knobs.ts";
 import type { Knob } from "../knobs.ts";
 import bindDrag from "../bindDrag.ts";
 import urlBar from "./urlBar.ts";
@@ -103,9 +110,9 @@ function knobsHtml(n: number, knobs: Knob[]) {
         `<div class="knob"><span class="knob-label">${knob.label ?? knob.name}</span>${knob.values
           .map(
             (value) =>
-              `<div class="radio-wrapper"><input type="radio" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}" /><label for="${knobId(n, knob.name, value)}">${value}</label></div>`,
+              `<div class="radio-wrapper"><input type="radio" name="knob-${n}-${knob.name}" id="${knobId(n, knob.name, value)}" value="${value}" /><label for="${knobId(n, knob.name, value)}">${knobLabel(knob, value)}</label></div>`,
           )
-          .join("")}</div>`,
+          .join("")}${knob.omitDefault ? `<small class="knob-note">${KNOB_DEFAULT_NOTE}</small>` : ""}</div>`,
     )
     .join("")}</div>`;
 }
@@ -297,6 +304,7 @@ for (const [i, example] of demo.examples.entries()) {
     applyKnobs(
       files[example.variant && variantStore.getParams().variant ? 1 : 0],
       knobs(),
+      example.knobs,
     );
   const html = files[0];
 

@@ -20,7 +20,14 @@ import {
   pageConfig,
   variantConfig,
 } from "../urlState.ts";
-import { applyKnobs, encodeKnobs, knobId, knobValues } from "../knobs.ts";
+import {
+  applyKnobs,
+  encodeKnobs,
+  knobId,
+  knobLabel,
+  knobValues,
+  KNOB_DEFAULT_NOTE,
+} from "../knobs.ts";
 import { KnobsContext } from "./knobs.tsx";
 import UrlBar from "./UrlBar.tsx";
 import { techIcons, techNames } from "../techIcons.ts";
@@ -184,10 +191,13 @@ function ExampleBody({
                     }}
                   />
                   <label htmlFor={knobId(number, knob.name, value)}>
-                    {String(value)}
+                    {knobLabel(knob, value)}
                   </label>
                 </div>
               ))}
+              {knob.omitDefault && (
+                <small className="knob-note">{KNOB_DEFAULT_NOTE}</small>
+              )}
             </div>
           ))}
         </div>
@@ -212,7 +222,7 @@ function ExampleBody({
               {/* a component can not be run from its text in the browser: only the native JS flavour is live */}
               <Code
                 number={number}
-                source={applyKnobs(source.trim(), values)}
+                source={applyKnobs(source.trim(), values, knobs)}
                 param="tsx"
               >
                 not live: source of the component. To edit and see the result
@@ -286,8 +296,7 @@ export default function Page({
         <a href="../../" className="gcp-css secondary">
           up ..
         </a>
-        {/* the guide opens its demo links in this flavour (?f=react, guideConfig in ../urlState.ts) */}
-        <a href="../../guide.html?f=react" className="gcp-css secondary" data-testid="guide">
+        <a href="../../guide.html" className="gcp-css secondary" data-testid="guide">
           guide
         </a>
         <a

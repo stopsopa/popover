@@ -13,8 +13,8 @@
  *   ?x2=N4Ig...     code of example 2 edited in the React flavour (tsx)
  *                   Two keys: the two flavours show different code, each page restores its own.
  *   ?u2=... ?v2=... code of "Use it in your project" of example 2 edited: native JS (u), React (v)
- *   ?f=react        guide page (guide.html): flavour of the demo links           (demo/guide.ts)
- *   ?an=toast       ... the animation playing in the preview of "UI components"  (demo/animations/preview.ts)
+ *   ?an=toast       guide page (guide.html): the animation playing in the preview of "UI components"
+ *                   (demo/animations/preview.ts)
  *   ?sp=0.4         ... and the speed of the animations: 0.2, 0.4 ... 6 (1 = normal, default 5)
  *   ?ap=40.120      ... and where that preview was dragged to: left.top of its top left corner (none: where it
  *                   starts, PREVIEW_POS). ?ap=dock: docked to the right edge of the window
@@ -57,13 +57,6 @@ export const pageConfig = {
 };
 
 export const guideConfig = {
-  flavour: {
-    default: "vanilla" as "vanilla" | "react",
-    key: "f",
-    encode: (value: string) => value,
-    decode: (value: string) =>
-      value === "react" ? ("react" as const) : ("vanilla" as const),
-  },
   // slug of the animation open in the preview, "" = closed
   anim: {
     default: "",

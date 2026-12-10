@@ -13,7 +13,7 @@ import urlBar from "./vanilla/urlBar.ts";
 
 /**
  * The guide page (../guide.html): tabs UI components | Glossary | Use cases, texts from ./useCases.ts.
- * In the url: the open tab (?t=1), the flavour the demo links open (?f=react), the animation playing in the
+ * In the url: the open tab (?t=1), the animation playing in the
  * preview of "UI components" and its speed (?an=toast&sp=0.4).
  */
 const store = createLocationStore(
@@ -132,18 +132,6 @@ page.innerHTML = `
   <h1>UI components, glossary, use cases</h1>
   <a href="./guide.html" class="gcp-css" data-testid="reset">reset</a>
   <a href="./" class="gcp-css secondary">up ..</a>
-  <span class="spacer"></span>
-  <div class="gcp-css guide-flavour">
-    <span>demo links open:</span>
-    <div class="radio-wrapper">
-      <input type="radio" id="flavour-vanilla" name="flavour" value="vanilla" />
-      <label for="flavour-vanilla">native JS</label>
-    </div>
-    <div class="radio-wrapper">
-      <input type="radio" id="flavour-react" name="flavour" value="react" />
-      <label for="flavour-react">React</label>
-    </div>
-  </div>
 </nav>
 <div data-vanilla-tabs id="tabs">
   <div data-buttons>${tabs.map((tab) => `<span>${tab}</span>`).join("")}</div>
@@ -236,9 +224,8 @@ const renderPreview = preview({
   home: PREVIEW_POS,
 });
 
-/** a[data-to="slug/name"] (+ data-use) -> url of that tab of the demo in the chosen flavour */
+/** a[data-to="slug/name"] (+ data-use) -> url of that tab of the demo (native JS, the page links to its React twin) */
 function links() {
-  const { flavour } = store.getParams();
   page.querySelectorAll<HTMLAnchorElement>("a[data-to]").forEach((link) => {
     const [slug, name] = link.dataset.to!.split("/");
     const demo = demos.find((demo) => demo.slug === slug);
@@ -255,7 +242,7 @@ function links() {
     const search = new URLSearchParams();
     if (index >= 0) search.set("t", String(index + 1)); // tab 0 is "About"
     if (link.hasAttribute("data-use")) search.set("c", "1"); // "Use it in your project"
-    link.href = `./demo/${flavour}/${slug}.html${search.size ? `?${search}` : ""}`;
+    link.href = `./demo/vanilla/${slug}.html${search.size ? `?${search}` : ""}`;
   });
 }
 
@@ -297,17 +284,7 @@ page.addEventListener("click", async (event) => {
   hideCopied = setTimeout(() => copied.hidePopover(), 1200);
 });
 
-page.querySelector(".guide-flavour")!.addEventListener("change", (event) => {
-  store.setParam(
-    "flavour",
-    (event.target as HTMLInputElement).value as "vanilla" | "react",
-  );
-});
-
 function render() {
-  page.querySelector<HTMLInputElement>(
-    `#flavour-${store.getParams().flavour}`,
-  )!.checked = true;
   vanillaTabs.activeByIndex(tabsElement, openTab());
   links();
   renderPreview();

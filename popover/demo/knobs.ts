@@ -11,6 +11,10 @@
  * Lines with useKnobs (the import, const knob = useKnobs()) are removed: React runs the file itself and
  * reads the values with the hook (react/knobs.tsx), the code shown has the values written in.
  *
+ * Knob.omitDefault: with the default value chosen the whole attribute (attr="{{name}}", attr={knob("name")})
+ * is not in the code at all, so the radios switch between "no attribute" and "attribute with a value".
+ * Its first radio is marked "(default)" and a note next to the radios says why the attribute is gone.
+ *
  * The url: ?k2=bottom-left,3000 (values of the knobs of example 2, in their order), none = defaults.
  */
 export type Knob = {
@@ -19,6 +23,11 @@ export type Knob = {
   label?: string;
   /** the first one is the default */
   values: (string | number | boolean)[];
+  /**
+   * the default is what the component does with no attribute: then the attribute is not written at all.
+   * Only for an attribute which is nothing but the knob: attr="{{name}}", attr={knob("name")}
+   */
+  omitDefault?: boolean;
 };
 
 export type KnobValues = Record<string, string | number | boolean>;
@@ -40,13 +49,35 @@ export function encodeKnobs(knobs: Knob[], values: KnobValues): string | null {
   return knobs.map((knob) => String(values[knob.name])).join(",");
 }
 
+/** text of a radio: the default of a knob with omitDefault is marked */
+export const knobLabel = (knob: Knob, value: Knob["values"][number]) =>
+  `${value}${knob.omitDefault && value === knob.values[0] ? " (default)" : ""}`;
+
+/** shown after the radios of a knob with omitDefault */
+export const KNOB_DEFAULT_NOTE =
+  "default: the attribute is not needed, so it is not in the code";
+
 const call = String.raw`knob(?:<[^>]*>)?\("(\w+)"\)`;
 
+/** attr="{{name}}" / attr={knob("name")}: alone in its line (the line goes away) or among others */
+function omitAttribute(source: string, name: string) {
+  const attribute = String.raw`[\w-]+=(?:"\{\{${name}\}\}"|\{knob(?:<[^>]*>)?\("${name}"\)\})`;
+  return source
+    .replace(new RegExp(`^[ \\t]*${attribute}[ \\t]*\\n`, "gm"), "")
+    .replace(new RegExp(`\\s+${attribute}`, "g"), "");
+}
+
 /** the file with the values written in, see the top of this file */
-export function applyKnobs(source: string, values: KnobValues): string {
+export function applyKnobs(
+  source: string,
+  values: KnobValues,
+  knobs: Knob[] = [],
+): string {
   const value = (name: string) =>
     name in values ? values[name] : `{{${name}}}`;
-  return source
+  return knobs
+    .filter((knob) => knob.omitDefault && values[knob.name] === knob.values[0])
+    .reduce((text, knob) => omitAttribute(text, knob.name), source)
     .split("\n")
     .filter((line) => !line.includes("useKnobs"))
     .join("\n")
